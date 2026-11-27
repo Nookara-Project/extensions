@@ -40,7 +40,7 @@ Ember servers are communities on homeservers now. Every block that takes `[URL]`
 - Invite links are the homeserver's own page (`url_base` + `slug/code`); one-server instances keep the old Ember link.
 - DMs on homeservers are end-to-end encrypted (nke1) and a project holds no keys, so no block reads them; Nookara DM threads mark sealed messages `encrypted: true`.
 - Hosting plans are gone: "my hosted servers" answers an empty list with `hosting_plans: "retired"`.
-- New blocks: server address / homeserver of a server or user, public servers on a homeserver, personal emojis and server emojis (list, add, rename, delete, id / url / message text), channel permission overwrites (per role: VIEW, SEND, ATTACH), friends with their status.
+- New blocks: server address / homeserver of a server or user, public servers on a homeserver, personal emojis and server emojis (list, add, rename, delete, id / url / message text), channel and category permission overwrites for roles and members (every channel permission; older servers: roles and view / send / attach only), sync a channel with its category, a member's effective permissions, friends with their status.
 
 ## How the add-ons connect
 

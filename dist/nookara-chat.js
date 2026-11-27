@@ -246,9 +246,15 @@
           { opcode: 'hsServerEmojiProp', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of emoji [EMOJI] on [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'message text', menu: 'hsEmojiProps' }, EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { blockType: Scratch.BlockType.LABEL, text: 'Channel permissions' },
           { opcode: 'hsChannelOverwrites', blockType: Scratch.BlockType.REPORTER, text: 'permission overwrites of channel [CHANNEL] on [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsSetChannelPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in channel [CHANNEL] on [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'SEND' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsSetChannelPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in channel [CHANNEL] on [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'hsRemoveOverwrite', blockType: Scratch.BlockType.COMMAND, text: 'remove permission overwrite for [TARGET] in channel [CHANNEL] on [URL]', arguments: { TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsPermissionNames', blockType: Scratch.BlockType.REPORTER, text: '[KIND] permission names as JSON', arguments: { KIND: { type: Scratch.ArgumentType.STRING, defaultValue: 'channel', menu: 'hsPermKinds' } } },
+          { opcode: 'hsSyncChannel', blockType: Scratch.BlockType.COMMAND, text: 'sync permissions of channel [CHANNEL] with its category on [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsCategoryOverwrites', blockType: Scratch.BlockType.REPORTER, text: 'permission overwrites of category [CATEGORY] on [URL] as JSON', arguments: { CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsSetCategoryPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in category [CATEGORY] on [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsRemoveCategoryOverwrite', blockType: Scratch.BlockType.COMMAND, text: 'remove permission overwrite for [TARGET] in category [CATEGORY] on [URL]', arguments: { TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsEffectivePerms', blockType: Scratch.BlockType.REPORTER, text: 'permissions of member [USER] in channel [CHANNEL] on [URL] as JSON', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsMemberCan', blockType: Scratch.BlockType.BOOLEAN, text: 'can member [USER] [PERMISSION] in channel [CHANNEL] on [URL]?', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages', menu: 'hsChannelPerms' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsPermissionNames', blockType: Scratch.BlockType.REPORTER, text: '[KIND] permission names on [URL] as JSON', arguments: { KIND: { type: Scratch.ArgumentType.STRING, defaultValue: 'channel', menu: 'hsPermKinds' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'biBots', blockType: Scratch.BlockType.REPORTER, text: 'bots on [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'biCreateBotIds', blockType: Scratch.BlockType.REPORTER, text: 'create bot [NAME] description [DESCRIPTION] on instance [URL] server ID [SERVER] (shows the token once) as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'MyBot' }, DESCRIPTION: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
           { opcode: 'biCreateBot', blockType: Scratch.BlockType.REPORTER, text: 'create bot [NAME] description [DESCRIPTION] on [URL]', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'MyBot' }, DESCRIPTION: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
@@ -467,7 +473,7 @@
           biConnectionStates: { acceptReporters: true, items: ['connecting', 'connected', 'disconnected', 'error'] },
           biInstanceProps: { acceptReporters: true, items: ['name', 'description', { text: 'icon', value: 'icon url' }, 'version', 'commit', { text: 'build', value: 'build id' }, { text: 'build date', value: 'built at' }, 'protocol', { text: 'accounts', value: 'accounts mode' }, 'registration', 'member count', { text: 'who can join', value: 'join policy' }, { text: 'server name', value: 'community name' }, { text: 'server id', value: 'community id' }, 'read only', { text: 'plan', value: 'hosting plan' }, { text: 'upload limit (MB)', value: 'max upload MB' }, 'update available', 'JSON'] },
           biFeatures: { acceptReporters: true, items: ['voice', 'signing', 'uploads', 'youtube', 'minecraft', 'discord bridge', 'fluxer bridge', 'cloudlink bridge'] },
-          bfPermissions: { acceptReporters: true, items: [{ text: 'send messages', value: 'SEND' }, { text: 'manage channels', value: 'MANAGE_CHANNELS' }, { text: 'manage server', value: 'MANAGE_SERVER' }, { text: 'manage roles', value: 'MANAGE_ROLES' }, { text: 'kick', value: 'KICK' }, { text: 'ban', value: 'BAN' }, { text: 'manage messages', value: 'MANAGE_MESSAGES' }, { text: 'mention everyone', value: 'MENTION_EVERYONE' }, { text: 'attach files', value: 'ATTACH' }, { text: 'admin', value: 'ADMIN' }, { text: 'view', value: 'VIEW' }, { text: 'manage users', value: 'MANAGE_USERS' }, { text: 'unmarked aliases', value: 'UNMARKED_ALIASES' }, 'CHANGE_NICKNAME', 'MANAGE_NICKNAMES', 'CUSTOMIZE_PROFILE'] },
+          bfPermissions: { acceptReporters: true, items: [{ text: 'send messages', value: 'SEND' }, { text: 'manage channels', value: 'MANAGE_CHANNELS' }, { text: 'manage server', value: 'MANAGE_SERVER' }, { text: 'manage roles', value: 'MANAGE_ROLES' }, { text: 'kick', value: 'KICK' }, { text: 'ban', value: 'BAN' }, { text: 'manage messages', value: 'MANAGE_MESSAGES' }, { text: 'mention everyone', value: 'MENTION_EVERYONE' }, { text: 'attach files', value: 'ATTACH' }, { text: 'admin', value: 'ADMIN' }, { text: 'view', value: 'VIEW' }, { text: 'manage users', value: 'MANAGE_USERS' }, { text: 'unmarked aliases', value: 'UNMARKED_ALIASES' }, 'CHANGE_NICKNAME', 'MANAGE_NICKNAMES', 'CUSTOMIZE_PROFILE', 'ADD_REACTIONS', 'EMBED_LINKS', 'READ_HISTORY', 'USE_EXTERNAL_EMOJIS', 'PIN_MESSAGES', 'CONNECT', 'SPEAK', 'VIDEO', 'STREAM', 'USE_SOUNDBOARD'] },
           biRoleActions: { acceptReporters: false, items: ['add', 'remove'] },
           biChannelProps: { acceptReporters: true, items: ['id', 'name', 'type', 'topic', 'locked', 'can post', 'JSON'] },
           biChannelTypes: { acceptReporters: true, items: ['text', 'voice', 'logs', 'welcome', 'link', 'starboard'] },
@@ -475,7 +481,8 @@
           biLastProps: { acceptReporters: true, items: ['text', 'author name', 'author display name', 'author id', { text: 'bot name', value: 'alias name' }, { text: 'bot avatar', value: 'alias avatar' }, { text: 'bot name unmarked?', value: 'alias unmarked?' }, 'channel', 'id', 'reply to', 'signed', { text: 'verified', value: 'server says verified' }, 'attachments', 'JSON'] },
           hsEmojiProps: { acceptReporters: true, items: ['message text', 'id', 'name', 'url', 'animated', 'JSON'] },
           hsPermStates: { acceptReporters: true, items: ['allow', 'deny', 'inherit'] },
-          hsPermKinds: { acceptReporters: true, items: ['channel', 'all'] },
+          hsChannelPerms: { acceptReporters: true, items: ['view_channel', 'send_messages', 'attach_files', 'embed_links', 'add_reactions', 'mention_everyone', 'manage_messages', 'pin_messages', 'read_message_history', 'use_external_emojis', 'connect', 'speak', 'video', 'stream', 'use_soundboard', 'manage_channel', 'manage_permissions'] },
+          hsPermKinds: { acceptReporters: true, items: ['channel', 'role', 'all'] },
           biMethods: { acceptReporters: false, items: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] },
           bfEvents: { acceptReporters: true, items: ['any', 'chat_ready', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_pins_update', 'chat_starboard', 'chat_typing', 'chat_read', 'chat_server_update', 'chat_channels_update', 'chat_server_removed', 'chat_roles_update', 'chat_perms_changed', 'chat_member_update', 'chat_members_stale', 'chat_emojis_update', 'chat_voice_state', 'chat_call_state', 'chat_ephemeral', 'chat_error', 'presence_update', 'im_received', 'im_edited', 'im_reactions', 'im_deleted', 'im_pins_update', 'dm_typing', 'roomMessage', 'room_message_edited', 'room_message_reactions', 'room_message_deleted', 'room_pins_update', 'group_update', 'group_removed', 'modmail', 'modmail_staff', 'voice_sound', 'voice_sound_failed', 'game_status', 'game_console', 'game_linked', 'game_unlinked'] },
           bfGameProps: { acceptReporters: true, items: ['online', 'player count', 'max players', 'players (JSON)', 'MOTD', 'version', 'last seen', 'JSON'] },
@@ -3514,11 +3521,13 @@
     ]
   },
   ];
-  const VELORA_PERMS = { SEND: 1, MANAGE_CHANNELS: 2, MANAGE_SERVER: 4, MANAGE_ROLES: 8, KICK: 16, BAN: 32, MANAGE_MESSAGES: 64, MENTION_EVERYONE: 128, ATTACH: 256, ADMIN: 512, VIEW: 1024, MANAGE_USERS: 2048, UNMARKED_ALIASES: 4096, CHANGE_NICKNAME: 8192, MANAGE_NICKNAMES: 16384, CUSTOMIZE_PROFILE: 32768 };
+  const VELORA_PERMS = { SEND: 1, MANAGE_CHANNELS: 2, MANAGE_SERVER: 4, MANAGE_ROLES: 8, KICK: 16, BAN: 32, MANAGE_MESSAGES: 64, MENTION_EVERYONE: 128, ATTACH: 256, ADMIN: 512, VIEW: 1024, MANAGE_USERS: 2048, UNMARKED_ALIASES: 4096, CHANGE_NICKNAME: 8192, MANAGE_NICKNAMES: 16384, CUSTOMIZE_PROFILE: 32768,
+    ADD_REACTIONS: 65536, EMBED_LINKS: 131072, READ_HISTORY: 262144, USE_EXTERNAL_EMOJIS: 524288, PIN_MESSAGES: 1048576, CONNECT: 2097152, SPEAK: 4194304, VIDEO: 8388608, STREAM: 16777216, USE_SOUNDBOARD: 33554432 };
   const bfString = value => Scratch.Cast.toString(value);
   // ember permission numbers <-> names. BigInt so nothing breaks if the list ever passes 2^53. bits we don't know come out as BIT_n and go back in the same way
   const bfPermWord = name => bfString(name).trim().toUpperCase().replace(/[\s-]+/g, '_');
-  const bfPermAliases = { SEND_MESSAGES: 'SEND', KICK_MEMBERS: 'KICK', BAN_MEMBERS: 'BAN', ATTACH_FILES: 'ATTACH', ADMINISTRATOR: 'ADMIN', VIEW_CHANNEL: 'VIEW', UNMARKED_ALIAS: 'UNMARKED_ALIASES' };
+  const bfPermAliases = { SEND_MESSAGES: 'SEND', KICK_MEMBERS: 'KICK', BAN_MEMBERS: 'BAN', ATTACH_FILES: 'ATTACH', ADMINISTRATOR: 'ADMIN', VIEW_CHANNEL: 'VIEW', UNMARKED_ALIAS: 'UNMARKED_ALIASES',
+    READ_MESSAGE_HISTORY: 'READ_HISTORY', MANAGE_CHANNEL: 'MANAGE_CHANNELS', MANAGE_PERMISSIONS: 'MANAGE_ROLES', USE_EXTERNAL_EMOJI: 'USE_EXTERNAL_EMOJIS', PIN: 'PIN_MESSAGES' };
   const bfPermBig = value => {
     const text = bfString(value).trim().replace(/\.0+$/, '');
     if (!/^(\d+|0x[0-9a-f]+|0b[01]+)$/i.test(text)) throw new Error('Permissions must be a whole number, like 257. See nookara.cc/docs/ember-permissions');
@@ -5617,7 +5626,15 @@
   // Server blocks keep their [URL]: it can now also be one server of a homeserver (slug@domain, an invite link, an Ember link).
   // Personal emojis live on Nookara (/chat/personal-emojis); server emojis and channel settings on the server (PROTOCOL §6).
   // A custom emoji goes into message text as <:name:eid> (<a:name:eid> when animated), personal or not.
-  const HS_CHANNEL_PERMS = ['VIEW', 'SEND', 'ATTACH'];
+  // ember-server's permission names (GET /api/v1/permissions, PROTOCOL 6.5); used when a server is too old to answer that route
+  const HS_PERMS = {
+    channel: { view_channel: 1024, send_messages: 1, attach_files: 256, embed_links: 131072, add_reactions: 65536, mention_everyone: 128, manage_messages: 64, pin_messages: 1048576,
+      read_message_history: 262144, use_external_emojis: 524288, connect: 2097152, speak: 4194304, video: 8388608, stream: 16777216, use_soundboard: 33554432, manage_channel: 2, manage_permissions: 8 },
+    role: { administrator: 512, manage_server: 4, manage_channels: 2, manage_roles: 8, kick_members: 16, ban_members: 32, manage_users: 2048, unmarked_aliases: 4096, change_nickname: 8192,
+      manage_nicknames: 16384, customize_profile: 32768, view_channel: 1024, send_messages: 1, attach_files: 256, embed_links: 131072, add_reactions: 65536, mention_everyone: 128,
+      manage_messages: 64, pin_messages: 1048576, read_message_history: 262144, use_external_emojis: 524288, connect: 2097152, speak: 4194304, video: 8388608, stream: 16777216, use_soundboard: 33554432 },
+  };
+  const hsIsGone = error => error?.status === 404 && /^(not_found|HTTP 404)$/.test(error.message);
   const hsEmojiRef = value => bfString(value).trim().replace(/^<a?:([A-Za-z0-9_]{1,32}):(e[0-9a-f]{10})>$/, '$2').replace(/^:|:$/g, '');
   const hsEmojiText = e => `<${e.animated ? 'a' : ''}:${e.name}:${e.eid}>`;
   const hsFind = (list, value, what) => {
@@ -5716,64 +5733,152 @@
       const state = await this._instanceEnsure(URL);
       return hsEmojiProp(hsFind(await this._hsServerEmojiList(state), EMOJI, 'an emoji'), PROP);
     },
-    // ── channel permissions: per role (Ember has no per-member channel settings), VIEW / SEND / ATTACH only ──
+    // ── channel and category permission overwrites (PROTOCOL 6.5): roles and members, every channel permission ──
     async _hsChannelFresh(state, value) {
       state.detailAt = 0;
       const detail = await this._instanceDetail(state);
       const channel = await this._instanceChannel(state, value);
       return { detail, channel: (detail.channels || []).find(c => c.cid === channel.cid) || channel };
     },
-    _hsRole(detail, value) {
-      const ref = bfString(value).trim().replace(/^@(?!everyone$)/, '');
-      if (!ref) throw new Error('Enter a role name or id (@everyone for everyone).');
-      const roles = detail.roles || [];
-      if (/^@?everyone$/i.test(ref)) { const everyone = roles.find(r => r.is_default); if (everyone) return everyone; }
-      const role = roles.find(r => r.rid === ref) || roles.find(r => bfString(r.name).toLowerCase() === ref.toLowerCase());
-      if (role) return role;
-      if (INSTANCE_UID.test(ref)) throw new Error('Ember channel permissions are set per role, not per member: give the member a role and set it for that role.');
-      throw new Error('role_not_found');
+    // the server's permission names, else the built-in copy
+    async _hsPermTable(state) {
+      const cache = this._hsPermCache ||= new Map();
+      if (cache.has(state.origin)) return cache.get(state.origin);
+      let table = HS_PERMS;
+      try { const d = await this._instanceFetch(state.origin, '/api/v1/permissions'); if (d && d.channel && d.role) table = d; } catch { /* older server */ }
+      cache.set(state.origin, table);
+      return table;
     },
-    async hsChannelOverwrites({ CHANNEL, URL }) {
-      const state = await this._instanceEnsure(URL), { detail, channel } = await this._hsChannelFresh(state, CHANNEL);
-      return JSON.stringify((channel.overwrites || []).map(o => {
-        const role = (detail.roles || []).find(r => r.rid === o.rid);
-        return { rid: o.rid, role: role ? (role.is_default ? '@everyone' : role.name) : null, allow: Number(o.allow) || 0, deny: Number(o.deny) || 0, allow_names: bfPermNames(Number(o.allow) || 0), deny_names: bfPermNames(Number(o.deny) || 0) };
-      }));
+    // names (send_messages, "send messages", SEND, ["view_channel","send_messages"]) or a number -> bits
+    _hsBits(table, value) {
+      const text = bfString(value).trim();
+      if (/^\d+$/.test(text)) return Number(text);
+      let names;
+      try { names = text.startsWith('[') ? JSON.parse(text) : text.split(/\s*,\s*/); } catch { throw new Error('Enter permission names like send_messages or ["view_channel","send_messages"].'); }
+      let bits = 0;
+      for (const raw of (Array.isArray(names) ? names : [names]).map(n => bfString(n).trim()).filter(Boolean)) {
+        const key = raw.toLowerCase().replace(/[\s-]+/g, '_');
+        if (table.role[key] != null) bits |= Number(table.role[key]);
+        else if (table.channel[key] != null) bits |= Number(table.channel[key]);
+        else bits |= Number(bfPermNumber([raw]));
+      }
+      return bits;
     },
-    async _hsWriteOverwrites(state, channel, list) {
-      await this._instanceRequest(state, `/channels/${encodeURIComponent(channel.cid)}/perms`, 'PUT', { overwrites: list.filter(o => o.allow || o.deny).map(o => ({ rid: o.rid, allow: o.allow, deny: o.deny })) });
+    // a role (name, rid, @everyone) or a member (username, handle, display name, id; also l:5@b.example). "role:" / "member:" pick one
+    async _hsTarget(state, value) {
+      let ref = bfString(value).trim(), want = null;
+      const m = /^(role|member):(.+)$/i.exec(ref);
+      if (m) { want = m[1].toLowerCase(); ref = m[2].trim(); }
+      if (!ref) throw new Error('Enter a role (or @everyone) or a member.');
+      const detail = await this._instanceDetailCached(state), roles = detail.roles || [];
+      if (want !== 'member') {
+        if (/^@?everyone$/i.test(ref)) return { type: 'role', id: roles.find(r => r.is_default)?.rid || 'everyone' };
+        const name = ref.replace(/^@/, '').toLowerCase();
+        const role = roles.find(r => r.rid === ref) || roles.find(r => bfString(r.name).toLowerCase() === name);
+        if (role) return { type: 'role', id: role.rid };
+        if (want === 'role') throw new Error('role_not_found');
+      }
+      if (INSTANCE_UID.test(ref)) return { type: 'member', id: ref };
+      const members = (await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/members`)).members || [];
+      const who = ref.replace(/^@/, '').toLowerCase();
+      const hit = members.find(x => bfString(x.username).toLowerCase() === who) || members.find(x => bfString(x.handle).toLowerCase() === who) || members.find(x => bfString(x.display_name).toLowerCase() === who);
+      if (!hit) throw new Error(`No role or member called "${ref}".`);
+      return { type: 'member', id: hit.id };
+    },
+    _hsScopePath(state, scope) { return `/servers/${this._instanceSid(state)}/${scope.cid ? 'channels/' + encodeURIComponent(scope.cid) : 'categories/' + encodeURIComponent(scope.category)}/overwrites`; },
+    async _hsScope(state, { CHANNEL, CATEGORY }) {
+      if (CHANNEL !== undefined) return { cid: (await this._instanceChannel(state, CHANNEL)).cid };
+      const name = bfString(CATEGORY).trim();
+      if (!name) throw new Error('Enter a category name.');
+      return { category: name };
+    },
+    // { overwrites (those that apply), own, perms_synced, category }; each { type, id, name, allow, deny, allow_names, deny_names }
+    async _hsOverwrites(args) {
+      const state = await this._instanceEnsure(args.URL), scope = await this._hsScope(state, args);
+      try { return JSON.stringify(await this._instanceRequest(state, this._hsScopePath(state, scope))); }
+      catch (error) {
+        if (!scope.cid || !hsIsGone(error)) throw error;
+        const { channel } = await this._hsChannelFresh(state, scope.cid); // an older server: role overwrites from the channel view
+        const list = (channel.overwrites || []).map(o => ({ type: 'role', id: o.rid, allow: Number(o.allow) || 0, deny: Number(o.deny) || 0, allow_names: bfPermNames(Number(o.allow) || 0), deny_names: bfPermNames(Number(o.deny) || 0) }));
+        return JSON.stringify({ overwrites: list, own: list, perms_synced: false, category: channel.category || null });
+      }
+    },
+    async _hsSetPerm(args) {
+      const how = bfString(args.STATE).trim().toLowerCase();
+      if (!['allow', 'deny', 'inherit'].includes(how)) throw new Error('Choose allow, deny or inherit.');
+      const state = await this._instanceEnsure(args.URL), table = await this._hsPermTable(state);
+      const bits = this._hsBits(table, args.PERMISSIONS);
+      if (!bits) throw new Error('Enter at least one permission.');
+      const scope = await this._hsScope(state, args), target = await this._hsTarget(state, args.TARGET);
+      const path = this._hsScopePath(state, scope);
+      let current;
+      try { current = await this._instanceRequest(state, path); }
+      catch (error) { if (scope.cid && hsIsGone(error)) return this._hsSetPermOld(state, scope.cid, target, bits, how); throw error; }
+      const same = o => o.type === target.type && (o.id === target.id || (o.everyone && target.id === 'everyone'));
+      const now = (current.overwrites || []).find(same) || { allow: 0, deny: 0 };
+      let allow = (Number(now.allow) || 0) & ~bits, deny = (Number(now.deny) || 0) & ~bits;
+      if (how === 'allow') allow |= bits;
+      if (how === 'deny') deny |= bits;
+      await this._instanceRequest(state, `${path}/${target.type}/${encodeURIComponent(target.id)}`, 'PUT', { allow, deny });
       state.detailAt = 0; state.channels.clear();
     },
-    async hsSetChannelPerm({ PERMISSIONS, STATE, TARGET, CHANNEL, URL }) {
-      const text = bfString(PERMISSIONS).trim();
-      let bits;
-      if (/^\d+$/.test(text)) bits = Number(text);
-      else {
-        let names;
-        try { names = text.startsWith('[') ? JSON.parse(text) : text.split(/[\s,]+/); } catch { throw new Error('Enter permission names like SEND or ["VIEW","SEND"].'); }
-        bits = Number(bfPermNumber((Array.isArray(names) ? names : [names]).filter(n => bfString(n).trim())));
+    async _hsRemovePerm(args) {
+      const state = await this._instanceEnsure(args.URL), scope = await this._hsScope(state, args), target = await this._hsTarget(state, args.TARGET);
+      try { await this._instanceRequest(state, `${this._hsScopePath(state, scope)}/${target.type}/${encodeURIComponent(target.id)}`, 'DELETE'); }
+      catch (error) { if (scope.cid && hsIsGone(error)) return this._hsSetPermOld(state, scope.cid, target, -1, 'remove'); throw error; }
+      state.detailAt = 0; state.channels.clear();
+    },
+    // servers from before PROTOCOL 6.5: role overwrites only, view_channel / send_messages / attach_files, through PUT /channels/:cid/perms
+    async _hsSetPermOld(state, cid, target, bits, how) {
+      if (target.type !== 'role') throw new Error('This server is too old for per-member channel permissions: update it, or set it for a role.');
+      if (bits !== -1 && bits & ~(1024 | 1 | 256)) throw new Error('This server is too old for that: it can only allow or deny view_channel, send_messages and attach_files.');
+      const { channel } = await this._hsChannelFresh(state, cid);
+      const list = (channel.overwrites || []).map(o => ({ rid: o.rid, allow: Number(o.allow) || 0, deny: Number(o.deny) || 0 }));
+      if (how !== 'remove') {
+        let entry = list.find(o => o.rid === target.id);
+        if (!entry) list.push(entry = { rid: target.id, allow: 0, deny: 0 });
+        entry.allow &= ~bits; entry.deny &= ~bits;
+        if (how === 'allow') entry.allow |= bits;
+        if (how === 'deny') entry.deny |= bits;
       }
-      const mask = HS_CHANNEL_PERMS.reduce((n, name) => n | VELORA_PERMS[name], 0);
-      if (!bits || bits & ~mask) throw new Error('A channel can only allow or deny VIEW, SEND and ATTACH.');
-      const how = bfString(STATE).trim().toLowerCase();
-      if (!['allow', 'deny', 'inherit'].includes(how)) throw new Error('Choose allow, deny or inherit.');
-      const state = await this._instanceEnsure(URL), { detail, channel } = await this._hsChannelFresh(state, CHANNEL);
-      const role = this._hsRole(detail, TARGET);
-      const list = (channel.overwrites || []).map(o => ({ rid: o.rid, allow: Number(o.allow) || 0, deny: Number(o.deny) || 0 }));
-      let entry = list.find(o => o.rid === role.rid);
-      if (!entry) list.push(entry = { rid: role.rid, allow: 0, deny: 0 });
-      entry.allow &= ~bits; entry.deny &= ~bits;
-      if (how === 'allow') entry.allow |= bits;
-      if (how === 'deny') entry.deny |= bits;
-      await this._hsWriteOverwrites(state, channel, list);
+      const out = list.filter(o => (how !== 'remove' || o.rid !== target.id) && (o.allow || o.deny));
+      await this._instanceRequest(state, `/channels/${encodeURIComponent(cid)}/perms`, 'PUT', { overwrites: out });
+      state.detailAt = 0; state.channels.clear();
     },
-    async hsRemoveOverwrite({ TARGET, CHANNEL, URL }) {
-      const state = await this._instanceEnsure(URL), { detail, channel } = await this._hsChannelFresh(state, CHANNEL);
-      const role = this._hsRole(detail, TARGET);
-      const list = (channel.overwrites || []).map(o => ({ rid: o.rid, allow: Number(o.allow) || 0, deny: Number(o.deny) || 0 }));
-      await this._hsWriteOverwrites(state, channel, list.filter(o => o.rid !== role.rid));
+    hsChannelOverwrites({ CHANNEL, URL }) { return this._hsOverwrites({ CHANNEL, URL }); },
+    hsSetChannelPerm({ PERMISSIONS, STATE, TARGET, CHANNEL, URL }) { return this._hsSetPerm({ PERMISSIONS, STATE, TARGET, CHANNEL, URL }); },
+    hsRemoveOverwrite({ TARGET, CHANNEL, URL }) { return this._hsRemovePerm({ TARGET, CHANNEL, URL }); },
+    async hsSyncChannel({ CHANNEL, URL }) {
+      const state = await this._instanceEnsure(URL), cid = (await this._instanceChannel(state, CHANNEL)).cid;
+      await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/channels/${encodeURIComponent(cid)}/overwrites/sync`, 'POST', {});
+      state.detailAt = 0; state.channels.clear();
     },
-    hsPermissionNames({ KIND }) { return JSON.stringify(bfString(KIND).trim().toLowerCase() === 'all' ? Object.keys(VELORA_PERMS) : HS_CHANNEL_PERMS); },
+    hsCategoryOverwrites({ CATEGORY, URL }) { return this._hsOverwrites({ CATEGORY, URL }); },
+    hsSetCategoryPerm({ PERMISSIONS, STATE, TARGET, CATEGORY, URL }) { return this._hsSetPerm({ PERMISSIONS, STATE, TARGET, CATEGORY, URL }); },
+    hsRemoveCategoryOverwrite({ TARGET, CATEGORY, URL }) { return this._hsRemovePerm({ TARGET, CATEGORY, URL }); },
+    // what a member may do in a channel (yourself, or anyone when you manage the channel's permissions); blank USER = you
+    async _hsEffective(state, USER, CHANNEL) {
+      const cid = (await this._instanceChannel(state, CHANNEL)).cid;
+      const who = bfString(USER).trim() ? (await this._hsTarget(state, 'member:' + bfString(USER).trim())).id : state.user.id;
+      return this._instanceRequest(state, `/servers/${this._instanceSid(state)}/channels/${encodeURIComponent(cid)}/permissions/${encodeURIComponent(who)}`);
+    },
+    async hsEffectivePerms({ USER, CHANNEL, URL }) { return JSON.stringify(await this._hsEffective(await this._instanceEnsure(URL), USER, CHANNEL)); },
+    async hsMemberCan({ USER, PERMISSION, CHANNEL, URL }) {
+      const state = await this._instanceEnsure(URL), table = await this._hsPermTable(state);
+      const bits = this._hsBits(table, PERMISSION);
+      if (!bits) return false;
+      const p = await this._hsEffective(state, USER, CHANNEL);
+      if (p.owner || p.administrator) return true;
+      return (Number(p.allow) & bits) === bits;
+    },
+    // channel: what an overwrite can allow / deny; role: what a role can have; all: both. From the server, else the built-in list
+    async hsPermissionNames({ KIND, URL }) {
+      let table = HS_PERMS;
+      try { const known = this._instanceLookup(URL); table = await this._hsPermTable(known || { origin: (await this._instanceResolveRef(URL)).origin }); } catch { /* the built-in list */ }
+      const kind = bfString(KIND).trim().toLowerCase();
+      const names = kind === 'role' ? Object.keys(table.role) : kind === 'all' ? [...new Set([...Object.keys(table.role), ...Object.keys(table.channel)])] : Object.keys(table.channel);
+      return JSON.stringify(names);
+    },
   });
 
   const veloraExt = new NookaraExtension(Scratch.vm.runtime);
