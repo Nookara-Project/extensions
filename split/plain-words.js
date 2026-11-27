@@ -478,7 +478,7 @@ const MENUS = {
   arcadeBadgeProps: { 'image URL': 'image', 'badge id': 'id' },
   biInstanceProps: { 'icon url': 'icon', 'build id': 'build', 'built at': 'build date', 'accounts mode': 'accounts', 'join policy': 'who can join', 'community name': 'server name', 'community id': 'server id', 'hosting plan': 'plan', 'max upload MB': 'upload limit (MB)' },
   biLastProps: { 'alias name': 'bot name', 'alias avatar': 'bot avatar', 'alias unmarked?': 'bot name unmarked?', 'server says verified': 'verified' },
-  bfPermissions: { SEND: 'send messages', MANAGE_CHANNELS: 'manage channels', MANAGE_SERVER: 'manage server', MANAGE_ROLES: 'manage roles', KICK: 'kick', BAN: 'ban', MANAGE_MESSAGES: 'manage messages', MENTION_EVERYONE: 'mention everyone', ATTACH: 'attach files', ADMIN: 'admin', VIEW: 'view', MANAGE_USERS: 'manage users', UNMARKED_ALIASES: 'unmarked aliases' },
+  bfPermissions: { SEND: 'send messages', MANAGE_CHANNELS: 'manage channels', MANAGE_SERVER: 'manage server', MANAGE_ROLES: 'manage roles', KICK: 'kick', BAN: 'ban', MANAGE_MESSAGES: 'manage messages', MENTION_EVERYONE: 'mention everyone', ATTACH: 'attach files', ADMIN: 'admin', VIEW: 'view', MANAGE_USERS: 'manage users', UNMARKED_ALIASES: 'unmarked aliases', CHANGE_NICKNAME: 'change nickname', MANAGE_NICKNAMES: 'manage nicknames', CUSTOMIZE_PROFILE: 'customize profile', ADD_REACTIONS: 'add reactions', EMBED_LINKS: 'embed links', READ_HISTORY: 'read history', USE_EXTERNAL_EMOJIS: 'use external emojis', PIN_MESSAGES: 'pin messages', CONNECT: 'connect', SPEAK: 'speak', VIDEO: 'video', STREAM: 'stream', USE_SOUNDBOARD: 'use soundboard' },
 };
 
 // a menu that takes a dropped reporter should also take what the menu now says
