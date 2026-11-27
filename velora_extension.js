@@ -6524,7 +6524,7 @@
       bfPermissions: { acceptReporters: true, items: Object.keys(VELORA_PERMS) },
       bfCloudlinkProps: { acceptReporters: true, items: ['state', 'online count', 'online users (JSON)', 'url', 'room', 'error', 'JSON'] },
       bfGameProps: { acceptReporters: true, items: ['online', 'player count', 'max players', 'players (JSON)', 'MOTD', 'version', 'last seen', 'JSON'] },
-      bfEvents: { acceptReporters: true, items: ['any', 'chat_ready', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_pins_update', 'chat_starboard', 'chat_typing', 'chat_read', 'chat_server_update', 'chat_channels_update', 'chat_server_removed', 'chat_roles_update', 'chat_perms_changed', 'chat_member_update', 'chat_members_stale', 'chat_emojis_update', 'chat_voice_state', 'chat_call_state', 'chat_ephemeral', 'chat_error', 'presence_update', 'im_received', 'im_edited', 'im_reactions', 'im_deleted', 'im_pins_update', 'dm_typing', 'roomMessage', 'room_message_edited', 'room_message_reactions', 'room_message_deleted', 'room_pins_update', 'group_update', 'group_removed', 'modmail', 'modmail_staff', 'voice_sound', 'voice_sound_failed', 'game_status', 'game_console', 'game_linked', 'game_unlinked'] },
+      bfEvents: { acceptReporters: true, items: ['any', 'chat_ready', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_pins_update', 'chat_message_pinned', 'chat_starboard', 'chat_typing', 'chat_read', 'chat_server_update', 'chat_channels_update', 'chat_server_removed', 'chat_roles_update', 'chat_perms_changed', 'chat_member_update', 'chat_members_stale', 'chat_emojis_update', 'chat_voice_state', 'chat_call_state', 'chat_ephemeral', 'chat_error', 'presence_update', 'im_received', 'im_edited', 'im_reactions', 'im_deleted', 'im_pins_update', 'dm_typing', 'roomMessage', 'room_message_edited', 'room_message_reactions', 'room_message_deleted', 'room_pins_update', 'group_update', 'group_removed', 'modmail', 'modmail_staff', 'voice_sound', 'voice_sound_failed', 'game_status', 'game_console', 'game_linked', 'game_unlinked'] },
     };
     return info;
   };
@@ -7449,7 +7449,7 @@
       biChannelTypes: { acceptReporters: true, items: ['text', 'voice', 'logs', 'welcome', 'link', 'starboard'] },
       biChannelProps: { acceptReporters: true, items: ['id', 'name', 'type', 'topic', 'locked', 'can post', 'JSON'] },
       biMethods: { acceptReporters: false, items: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] },
-      biEvents: { acceptReporters: true, items: ['any', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_typing', 'chat_pins_update', 'chat_mention', 'chat_member_update', 'chat_channels_update', 'chat_roles_update', 'chat_server_update', 'chat_identity_update', 'chat_join_request', 'chat_join_result', 'chat_starboard', 'chat_stickers_update', 'chat_voice_state', 'instance_restarting', 'game_status', 'game_console'] },
+      biEvents: { acceptReporters: true, items: ['any', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_typing', 'chat_pins_update', 'chat_message_pinned', 'chat_mention', 'chat_member_update', 'chat_channels_update', 'chat_roles_update', 'chat_server_update', 'chat_identity_update', 'chat_join_request', 'chat_join_result', 'chat_starboard', 'chat_stickers_update', 'chat_voice_state', 'instance_restarting', 'game_status', 'game_console'] },
       biLastProps: { acceptReporters: true, items: ['text', 'author name', 'author display name', 'author id', 'alias name', 'alias avatar', 'alias unmarked?', 'channel', 'id', 'reply to', 'signed', 'server says verified', 'attachments', 'JSON'] },
     };
     return info;
@@ -7835,6 +7835,12 @@
           finally { this._instanceEvent = null; }
         }
         if (frame.type === 'chat_message_update' && frame.message) this._instanceRemember(state, frame.message);
+        // a pin seen by someone without read_message_history: { server, channel, id, pinned }, no message
+        if (frame.type === 'chat_message_pinned') {
+          const kept = state.messages.get(bfString(frame.id)); if (kept) kept.pinned = !!frame.pinned;
+          // projects waiting on "chat_pins_update" hear these pins too
+          state.eventFlags.add('chat_pins_update'); this._bfEvents.set('chat_pins_update', true);
+        }
         if (frame.type === 'chat_message_delete') state.messages.delete(bfString(frame.id));
         if (frame.type === 'chat_typing' && frame.channel) {
           const users = state.typing[frame.channel] || (state.typing[frame.channel] = Object.create(null));
@@ -9279,6 +9285,7 @@
     ['hsChannelOverwrites', 'REPORTER', 'permission overwrites of channel [CHANNEL] on [URL] as JSON', { CHANNEL: 'general', URL: U }],
     ['hsSetChannelPerm', 'COMMAND', 'set [PERMISSIONS] to [STATE] for [TARGET] in channel [CHANNEL] on [URL]', { PERMISSIONS: 'send_messages', STATE: ['deny', 'hsPermStates'], TARGET: '@everyone', CHANNEL: 'general', URL: U }],
     ['hsRemoveOverwrite', 'COMMAND', 'remove permission overwrite for [TARGET] in channel [CHANNEL] on [URL]', { TARGET: '@everyone', CHANNEL: 'general', URL: U }],
+    ['hsRenameCategory', 'COMMAND', 'rename category [OLD] to [NEW] on [URL]', { OLD: 'Text Channels', NEW: 'Chat', URL: U }],
     ['hsSyncChannel', 'COMMAND', 'sync permissions of channel [CHANNEL] with its category on [URL]', { CHANNEL: 'general', URL: U }],
     ['hsCategoryOverwrites', 'REPORTER', 'permission overwrites of category [CATEGORY] on [URL] as JSON', { CATEGORY: 'Text Channels', URL: U }],
     ['hsSetCategoryPerm', 'COMMAND', 'set [PERMISSIONS] to [STATE] for [TARGET] in category [CATEGORY] on [URL]', { PERMISSIONS: 'send_messages', STATE: ['deny', 'hsPermStates'], TARGET: '@everyone', CATEGORY: 'Text Channels', URL: U }],
@@ -9502,6 +9509,14 @@
     async hsSyncChannel({ CHANNEL, URL }) {
       const state = await this._instanceEnsure(URL), cid = (await this._instanceChannel(state, CHANNEL)).cid;
       await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/channels/${encodeURIComponent(cid)}/overwrites/sync`, 'POST', {});
+      state.detailAt = 0; state.channels.clear();
+    },
+    // keeps the category's overwrites, and its channels keep following it (PUT /servers/:sid/categories/:name)
+    async hsRenameCategory({ OLD, NEW, URL }) {
+      const from = bfString(OLD).trim(), to = bfString(NEW).trim();
+      if (!from || !to) throw new Error('Enter the category name and its new name.');
+      const state = await this._instanceEnsure(URL);
+      await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/categories/${encodeURIComponent(from)}`, 'PUT', { name: to });
       state.detailAt = 0; state.channels.clear();
     },
     hsCategoryOverwrites({ CATEGORY, URL }) { return this._hsOverwrites({ CATEGORY, URL }); },

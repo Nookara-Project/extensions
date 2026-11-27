@@ -248,6 +248,7 @@
           { opcode: 'hsChannelOverwrites', blockType: Scratch.BlockType.REPORTER, text: 'permission overwrites of channel [CHANNEL] on [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'hsSetChannelPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in channel [CHANNEL] on [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'hsRemoveOverwrite', blockType: Scratch.BlockType.COMMAND, text: 'remove permission overwrite for [TARGET] in channel [CHANNEL] on [URL]', arguments: { TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsRenameCategory', blockType: Scratch.BlockType.COMMAND, text: 'rename category [OLD] to [NEW] on [URL]', arguments: { OLD: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, NEW: { type: Scratch.ArgumentType.STRING, defaultValue: 'Chat' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'hsSyncChannel', blockType: Scratch.BlockType.COMMAND, text: 'sync permissions of channel [CHANNEL] with its category on [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'hsCategoryOverwrites', blockType: Scratch.BlockType.REPORTER, text: 'permission overwrites of category [CATEGORY] on [URL] as JSON', arguments: { CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'hsSetCategoryPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in category [CATEGORY] on [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
@@ -477,14 +478,14 @@
           biRoleActions: { acceptReporters: false, items: ['add', 'remove'] },
           biChannelProps: { acceptReporters: true, items: ['id', 'name', 'type', 'topic', 'locked', 'can post', 'JSON'] },
           biChannelTypes: { acceptReporters: true, items: ['text', 'voice', 'logs', 'welcome', 'link', 'starboard'] },
-          biEvents: { acceptReporters: true, items: ['any', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_typing', 'chat_pins_update', 'chat_mention', 'chat_member_update', 'chat_channels_update', 'chat_roles_update', 'chat_server_update', 'chat_identity_update', 'chat_join_request', 'chat_join_result', 'chat_starboard', 'chat_stickers_update', 'chat_voice_state', 'instance_restarting', 'game_status', 'game_console'] },
+          biEvents: { acceptReporters: true, items: ['any', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_typing', 'chat_pins_update', 'chat_message_pinned', 'chat_mention', 'chat_member_update', 'chat_channels_update', 'chat_roles_update', 'chat_server_update', 'chat_identity_update', 'chat_join_request', 'chat_join_result', 'chat_starboard', 'chat_stickers_update', 'chat_voice_state', 'instance_restarting', 'game_status', 'game_console'] },
           biLastProps: { acceptReporters: true, items: ['text', 'author name', 'author display name', 'author id', { text: 'bot name', value: 'alias name' }, { text: 'bot avatar', value: 'alias avatar' }, { text: 'bot name unmarked?', value: 'alias unmarked?' }, 'channel', 'id', 'reply to', 'signed', { text: 'verified', value: 'server says verified' }, 'attachments', 'JSON'] },
           hsEmojiProps: { acceptReporters: true, items: ['message text', 'id', 'name', 'url', 'animated', 'JSON'] },
           hsPermStates: { acceptReporters: true, items: ['allow', 'deny', 'inherit'] },
           hsChannelPerms: { acceptReporters: true, items: ['view_channel', 'send_messages', 'attach_files', 'embed_links', 'add_reactions', 'mention_everyone', 'manage_messages', 'pin_messages', 'read_message_history', 'use_external_emojis', 'connect', 'speak', 'video', 'stream', 'use_soundboard', 'manage_channel', 'manage_permissions'] },
           hsPermKinds: { acceptReporters: true, items: ['channel', 'role', 'all'] },
           biMethods: { acceptReporters: false, items: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] },
-          bfEvents: { acceptReporters: true, items: ['any', 'chat_ready', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_pins_update', 'chat_starboard', 'chat_typing', 'chat_read', 'chat_server_update', 'chat_channels_update', 'chat_server_removed', 'chat_roles_update', 'chat_perms_changed', 'chat_member_update', 'chat_members_stale', 'chat_emojis_update', 'chat_voice_state', 'chat_call_state', 'chat_ephemeral', 'chat_error', 'presence_update', 'im_received', 'im_edited', 'im_reactions', 'im_deleted', 'im_pins_update', 'dm_typing', 'roomMessage', 'room_message_edited', 'room_message_reactions', 'room_message_deleted', 'room_pins_update', 'group_update', 'group_removed', 'modmail', 'modmail_staff', 'voice_sound', 'voice_sound_failed', 'game_status', 'game_console', 'game_linked', 'game_unlinked'] },
+          bfEvents: { acceptReporters: true, items: ['any', 'chat_ready', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_pins_update', 'chat_message_pinned', 'chat_starboard', 'chat_typing', 'chat_read', 'chat_server_update', 'chat_channels_update', 'chat_server_removed', 'chat_roles_update', 'chat_perms_changed', 'chat_member_update', 'chat_members_stale', 'chat_emojis_update', 'chat_voice_state', 'chat_call_state', 'chat_ephemeral', 'chat_error', 'presence_update', 'im_received', 'im_edited', 'im_reactions', 'im_deleted', 'im_pins_update', 'dm_typing', 'roomMessage', 'room_message_edited', 'room_message_reactions', 'room_message_deleted', 'room_pins_update', 'group_update', 'group_removed', 'modmail', 'modmail_staff', 'voice_sound', 'voice_sound_failed', 'game_status', 'game_console', 'game_linked', 'game_unlinked'] },
           bfGameProps: { acceptReporters: true, items: ['online', 'player count', 'max players', 'players (JSON)', 'MOTD', 'version', 'last seen', 'JSON'] },
           bfCloudlinkProps: { acceptReporters: true, items: ['state', 'online count', 'online users (JSON)', 'url', 'room', 'error', 'JSON'] },
         },
@@ -4407,6 +4408,12 @@
           finally { this._instanceEvent = null; }
         }
         if (frame.type === 'chat_message_update' && frame.message) this._instanceRemember(state, frame.message);
+        // a pin seen by someone without read_message_history: { server, channel, id, pinned }, no message
+        if (frame.type === 'chat_message_pinned') {
+          const kept = state.messages.get(bfString(frame.id)); if (kept) kept.pinned = !!frame.pinned;
+          // projects waiting on "chat_pins_update" hear these pins too
+          state.eventFlags.add('chat_pins_update'); this._bfEvents.set('chat_pins_update', true);
+        }
         if (frame.type === 'chat_message_delete') state.messages.delete(bfString(frame.id));
         if (frame.type === 'chat_typing' && frame.channel) {
           const users = state.typing[frame.channel] || (state.typing[frame.channel] = Object.create(null));
@@ -5850,6 +5857,14 @@
     async hsSyncChannel({ CHANNEL, URL }) {
       const state = await this._instanceEnsure(URL), cid = (await this._instanceChannel(state, CHANNEL)).cid;
       await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/channels/${encodeURIComponent(cid)}/overwrites/sync`, 'POST', {});
+      state.detailAt = 0; state.channels.clear();
+    },
+    // keeps the category's overwrites, and its channels keep following it (PUT /servers/:sid/categories/:name)
+    async hsRenameCategory({ OLD, NEW, URL }) {
+      const from = bfString(OLD).trim(), to = bfString(NEW).trim();
+      if (!from || !to) throw new Error('Enter the category name and its new name.');
+      const state = await this._instanceEnsure(URL);
+      await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/categories/${encodeURIComponent(from)}`, 'PUT', { name: to });
       state.detailAt = 0; state.channels.clear();
     },
     hsCategoryOverwrites({ CATEGORY, URL }) { return this._hsOverwrites({ CATEGORY, URL }); },
