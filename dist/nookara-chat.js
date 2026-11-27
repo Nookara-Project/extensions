@@ -228,7 +228,27 @@
           { opcode: 'biDeleteSticker', blockType: Scratch.BlockType.COMMAND, text: 'delete sticker [STICKER] on [URL]', arguments: { STICKER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'biMessageSticker', blockType: Scratch.BlockType.REPORTER, text: 'sticker of message [ID] in channel [CHANNEL] on [URL] as JSON', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'biBotsIds', blockType: Scratch.BlockType.REPORTER, text: 'bots on instance [URL] server ID [SERVER] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { blockType: Scratch.BlockType.LABEL, text: 'Bots' },
+          { blockType: Scratch.BlockType.LABEL, text: 'Bonfire homeservers' },
+          { opcode: 'hsAddress', blockType: Scratch.BlockType.REPORTER, text: 'server address of [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsHomeserver', blockType: Scratch.BlockType.REPORTER, text: 'homeserver of [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsUserHomeserver', blockType: Scratch.BlockType.REPORTER, text: 'homeserver of user [USER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: 'alice@nookara.cc' } } },
+          { opcode: 'hsServersOn', blockType: Scratch.BlockType.REPORTER, text: 'public servers on homeserver [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { blockType: Scratch.BlockType.LABEL, text: 'Bonfire emojis' },
+          { opcode: 'hsMyEmojis', blockType: Scratch.BlockType.REPORTER, text: 'list of my personal emojis as JSON' },
+          { opcode: 'hsAddMyEmoji', blockType: Scratch.BlockType.REPORTER, text: 'add my personal emoji named [NAME] from file [FILE] filename [FILENAME] as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'myemoji' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji.png' } } },
+          { opcode: 'hsRenameMyEmoji', blockType: Scratch.BlockType.COMMAND, text: 'rename my personal emoji [EMOJI] to [NAME]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'myemoji' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'newname' } } },
+          { opcode: 'hsDeleteMyEmoji', blockType: Scratch.BlockType.COMMAND, text: 'delete my personal emoji [EMOJI]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'myemoji' } } },
+          { opcode: 'hsMyEmojiProp', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of my personal emoji [EMOJI]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'message text', menu: 'hsEmojiProps' }, EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'myemoji' } } },
+          { opcode: 'hsServerEmojis', blockType: Scratch.BlockType.REPORTER, text: 'emojis of [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsAddServerEmoji', blockType: Scratch.BlockType.REPORTER, text: 'add emoji named [NAME] from file [FILE] filename [FILENAME] on [URL] as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji.png' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsRenameServerEmoji', blockType: Scratch.BlockType.COMMAND, text: 'rename emoji [EMOJI] to [NAME] on [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'newname' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsDeleteServerEmoji', blockType: Scratch.BlockType.COMMAND, text: 'delete emoji [EMOJI] on [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsServerEmojiProp', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of emoji [EMOJI] on [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'message text', menu: 'hsEmojiProps' }, EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { blockType: Scratch.BlockType.LABEL, text: 'Bonfire channel permissions' },
+          { opcode: 'hsChannelOverwrites', blockType: Scratch.BlockType.REPORTER, text: 'permission overwrites of channel [CHANNEL] on [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsSetChannelPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in channel [CHANNEL] on [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'SEND' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsRemoveOverwrite', blockType: Scratch.BlockType.COMMAND, text: 'remove permission overwrite for [TARGET] in channel [CHANNEL] on [URL]', arguments: { TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsPermissionNames', blockType: Scratch.BlockType.REPORTER, text: '[KIND] permission names as JSON', arguments: { KIND: { type: Scratch.ArgumentType.STRING, defaultValue: 'channel', menu: 'hsPermKinds' } } },
           { opcode: 'biBots', blockType: Scratch.BlockType.REPORTER, text: 'bots on [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'biCreateBotIds', blockType: Scratch.BlockType.REPORTER, text: 'create bot [NAME] description [DESCRIPTION] on instance [URL] server ID [SERVER] (shows the token once) as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'MyBot' }, DESCRIPTION: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
           { opcode: 'biCreateBot', blockType: Scratch.BlockType.REPORTER, text: 'create bot [NAME] description [DESCRIPTION] on [URL]', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'MyBot' }, DESCRIPTION: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
@@ -447,12 +467,15 @@
           biConnectionStates: { acceptReporters: true, items: ['connecting', 'connected', 'disconnected', 'error'] },
           biInstanceProps: { acceptReporters: true, items: ['name', 'description', { text: 'icon', value: 'icon url' }, 'version', 'commit', { text: 'build', value: 'build id' }, { text: 'build date', value: 'built at' }, 'protocol', { text: 'accounts', value: 'accounts mode' }, 'registration', 'member count', { text: 'who can join', value: 'join policy' }, { text: 'server name', value: 'community name' }, { text: 'server id', value: 'community id' }, 'read only', { text: 'plan', value: 'hosting plan' }, { text: 'upload limit (MB)', value: 'max upload MB' }, 'update available', 'JSON'] },
           biFeatures: { acceptReporters: true, items: ['voice', 'signing', 'uploads', 'youtube', 'minecraft', 'discord bridge', 'fluxer bridge', 'cloudlink bridge'] },
-          bfPermissions: { acceptReporters: true, items: [{ text: 'send messages', value: 'SEND' }, { text: 'manage channels', value: 'MANAGE_CHANNELS' }, { text: 'manage server', value: 'MANAGE_SERVER' }, { text: 'manage roles', value: 'MANAGE_ROLES' }, { text: 'kick', value: 'KICK' }, { text: 'ban', value: 'BAN' }, { text: 'manage messages', value: 'MANAGE_MESSAGES' }, { text: 'mention everyone', value: 'MENTION_EVERYONE' }, { text: 'attach files', value: 'ATTACH' }, { text: 'admin', value: 'ADMIN' }, { text: 'view', value: 'VIEW' }, { text: 'manage users', value: 'MANAGE_USERS' }, { text: 'unmarked aliases', value: 'UNMARKED_ALIASES' }] },
+          bfPermissions: { acceptReporters: true, items: [{ text: 'send messages', value: 'SEND' }, { text: 'manage channels', value: 'MANAGE_CHANNELS' }, { text: 'manage server', value: 'MANAGE_SERVER' }, { text: 'manage roles', value: 'MANAGE_ROLES' }, { text: 'kick', value: 'KICK' }, { text: 'ban', value: 'BAN' }, { text: 'manage messages', value: 'MANAGE_MESSAGES' }, { text: 'mention everyone', value: 'MENTION_EVERYONE' }, { text: 'attach files', value: 'ATTACH' }, { text: 'admin', value: 'ADMIN' }, { text: 'view', value: 'VIEW' }, { text: 'manage users', value: 'MANAGE_USERS' }, { text: 'unmarked aliases', value: 'UNMARKED_ALIASES' }, 'CHANGE_NICKNAME', 'MANAGE_NICKNAMES', 'CUSTOMIZE_PROFILE'] },
           biRoleActions: { acceptReporters: false, items: ['add', 'remove'] },
           biChannelProps: { acceptReporters: true, items: ['id', 'name', 'type', 'topic', 'locked', 'can post', 'JSON'] },
           biChannelTypes: { acceptReporters: true, items: ['text', 'voice', 'logs', 'welcome', 'link', 'starboard'] },
           biEvents: { acceptReporters: true, items: ['any', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_typing', 'chat_pins_update', 'chat_mention', 'chat_member_update', 'chat_channels_update', 'chat_roles_update', 'chat_server_update', 'chat_identity_update', 'chat_join_request', 'chat_join_result', 'chat_starboard', 'chat_stickers_update', 'chat_voice_state', 'instance_restarting', 'game_status', 'game_console'] },
           biLastProps: { acceptReporters: true, items: ['text', 'author name', 'author display name', 'author id', { text: 'bot name', value: 'alias name' }, { text: 'bot avatar', value: 'alias avatar' }, { text: 'bot name unmarked?', value: 'alias unmarked?' }, 'channel', 'id', 'reply to', 'signed', { text: 'verified', value: 'server says verified' }, 'attachments', 'JSON'] },
+          hsEmojiProps: { acceptReporters: true, items: ['message text', 'id', 'name', 'url', 'animated', 'JSON'] },
+          hsPermStates: { acceptReporters: true, items: ['allow', 'deny', 'inherit'] },
+          hsPermKinds: { acceptReporters: true, items: ['channel', 'all'] },
           biMethods: { acceptReporters: false, items: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] },
           bfEvents: { acceptReporters: true, items: ['any', 'chat_ready', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_pins_update', 'chat_starboard', 'chat_typing', 'chat_read', 'chat_server_update', 'chat_channels_update', 'chat_server_removed', 'chat_roles_update', 'chat_perms_changed', 'chat_member_update', 'chat_members_stale', 'chat_emojis_update', 'chat_voice_state', 'chat_call_state', 'chat_ephemeral', 'chat_error', 'presence_update', 'im_received', 'im_edited', 'im_reactions', 'im_deleted', 'im_pins_update', 'dm_typing', 'roomMessage', 'room_message_edited', 'room_message_reactions', 'room_message_deleted', 'room_pins_update', 'group_update', 'group_removed', 'modmail', 'modmail_staff', 'voice_sound', 'voice_sound_failed', 'game_status', 'game_console', 'game_linked', 'game_unlinked'] },
           bfGameProps: { acceptReporters: true, items: ['online', 'player count', 'max players', 'players (JSON)', 'MOTD', 'version', 'last seen', 'JSON'] },
@@ -3491,7 +3514,7 @@
     ]
   },
   ];
-  const VELORA_PERMS = { SEND: 1, MANAGE_CHANNELS: 2, MANAGE_SERVER: 4, MANAGE_ROLES: 8, KICK: 16, BAN: 32, MANAGE_MESSAGES: 64, MENTION_EVERYONE: 128, ATTACH: 256, ADMIN: 512, VIEW: 1024, MANAGE_USERS: 2048, UNMARKED_ALIASES: 4096 };
+  const VELORA_PERMS = { SEND: 1, MANAGE_CHANNELS: 2, MANAGE_SERVER: 4, MANAGE_ROLES: 8, KICK: 16, BAN: 32, MANAGE_MESSAGES: 64, MENTION_EVERYONE: 128, ATTACH: 256, ADMIN: 512, VIEW: 1024, MANAGE_USERS: 2048, UNMARKED_ALIASES: 4096, CHANGE_NICKNAME: 8192, MANAGE_NICKNAMES: 16384, CUSTOMIZE_PROFILE: 32768 };
   const bfString = value => Scratch.Cast.toString(value);
   // ember permission numbers <-> names. BigInt so nothing breaks if the list ever passes 2^53. bits we don't know come out as BIT_n and go back in the same way
   const bfPermWord = name => bfString(name).trim().toUpperCase().replace(/[\s-]+/g, '_');
@@ -3523,7 +3546,7 @@
   };
   // Ember message text uses Discord's format: <@id> pings someone, <#cid> is a channel, <@&rid> a role, <:name:eid> an emoji.
   // A plain "@name" is only text and pings nobody. Ids on an Ember server look like v:42 (a Nookara account), l:3, b:7.
-  const bfUserTok = /<@!?((?:[vlb]:)?\d{1,20})>/g, bfChanTok = /<#(c[0-9a-f]{10})>/g, bfRoleTok = /<@&(r[0-9a-f]{10})>/g, bfEmojiTok = /<a?:([A-Za-z0-9_]{1,32}):e[0-9a-f]{10}>/g;
+  const bfUserTok = /<@!?((?:[vlb]:)?\d{1,20}(?:@[a-z0-9.-]+(?::\d{1,5})?)?)>/gi, bfChanTok = /<#(c[0-9a-f]{10})>/g, bfRoleTok = /<@&(r[0-9a-f]{10})>/g, bfEmojiTok = /<a?:([A-Za-z0-9_]{1,32}):e[0-9a-f]{10}>/g;
   const bfUniq = list => [...new Set(list)];
   const bfMentions = text => {
     const t = bfString(text);
@@ -4014,6 +4037,8 @@
     if (!/^\d{1,15}$/.test(id)) throw new Error('Invalid message id.');
     return id;
   };
+  // a member id: v:12 (Nookara), l:3 (local), b:7 (bot), and on homeservers someone from elsewhere: l:5@a.example
+  const INSTANCE_UID = /^[vlb]:\d+(?:@[a-z0-9.-]+(?::\d{1,5})?)?$/i;
   const instanceBody = value => bfString(value).replace(/\r\n/g, '\n').slice(0, 4000);
   // what a signed attachment is bound to: the upload's sha256, or the stored URL for hash-less link GIFs (PROTOCOL §8)
   const instanceAttachHash = item => item && item.sha256 ? bfString(item.sha256) : 'url:' + bfString(item && item.url).slice(0, 512);
@@ -4036,7 +4061,45 @@
     return list.map(instanceAttachment);
   };
   const instanceNumber = (value, fallback = 0) => { const n = Number(bfString(value).trim()); return Number.isFinite(n) ? n : fallback; };
-  // an invite can be pasted as a bare code or as a Nookara/Bonfire invite link (VELORA/chat#/i/<instance>/invite/<code>)
+  // homeservers (2.0.13): a server is slug@domain on a homeserver that hosts many. A [URL] can be the homeserver's url (its default
+  // server, as before) or one server: slug@domain, an Ember link (…#/s/slug@domain/…) or an invite page link (https://host/i/slug[/code]).
+  const HS_SLUG = /^[a-z0-9](?:[a-z0-9-]{1,30}[a-z0-9])$/;
+  const HS_DOMAIN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*(?::\d{1,5})?$/;
+  const HS_CODE = /^[A-Za-z0-9_-]{1,64}$/;
+  // 'slug@domain[/code]' -> { slug, domain, code } | null
+  const hsAddress = text => {
+    const m = /^([^@\s/]+)@([^@\s/]+)(?:\/([^/\s]*))?\/?$/.exec(bfString(text).trim());
+    if (!m) return null;
+    const slug = m[1].toLowerCase(), domain = m[2].toLowerCase(), code = m[3] || null;
+    if (!HS_SLUG.test(slug) || slug.includes('--') || !HS_DOMAIN.test(domain) || (code && !HS_CODE.test(code))) return null;
+    return { slug, domain, code };
+  };
+  // anything that names one server (and maybe an invite code) -> { slug, domain | null, origin | null, code | null } | null
+  const hsParse = value => {
+    const text = bfString(value).trim();
+    if (!text || /\s/.test(text)) return null;
+    const route = /#\/([si])\/([^/?#]+)(?:\/([^/?#]+))?/.exec(text); // Ember: #/s/slug@domain[/cid[/mid]] and #/i/slug@domain[/code]
+    if (route) {
+      let who = route[2];
+      try { who = decodeURIComponent(who); } catch { return null; }
+      const a = !/^https?:/i.test(who) && hsAddress(who);
+      if (a) return { slug: a.slug, domain: a.domain, origin: null, code: route[1] === 'i' && route[3] && HS_CODE.test(route[3]) ? route[3] : null };
+      return null;
+    }
+    if (/^https?:\/\//i.test(text)) {
+      let u;
+      try { u = new URL(text); } catch { return null; }
+      const m = /^(?:\/[^/]+)*\/i\/([^/]+)(?:\/([^/]+))?\/?$/.exec(u.pathname); // the homeserver's invite page
+      if (!m || u.username || u.password) return null;
+      const slug = m[1].toLowerCase();
+      if (!HS_SLUG.test(slug) || (m[2] && !HS_CODE.test(m[2]))) return null;
+      return { slug, domain: null, origin: u.origin, code: m[2] || null };
+    }
+    const a = hsAddress(text);
+    return a ? { slug: a.slug, domain: a.domain, origin: null, code: a.code } : null;
+  };
+  // an invite can be pasted as a bare code, as an old Nookara/Bonfire invite link (VELORA/chat#/i/<instance>/invite/<code>),
+  // or (homeservers) as https://domain/i/slug/code, slug@domain/code or Ember's #/i/slug@domain/code. `origin` is a [URL] reference.
   const instanceParseInvite = (code, url) => {
     const text = bfString(code).trim();
     const link = text.match(/#\/i\/([^/]+)\/invite\/([A-Za-z0-9_-]+)/);
@@ -4045,16 +4108,57 @@
       try { origin = decodeURIComponent(origin); } catch { /* keep as is */ }
       return { origin: /^https?:\/\//i.test(origin) ? origin : 'https://' + origin, code: link[2] };
     }
+    const hs = hsParse(text);
+    if (hs?.code) return { origin: hs.origin ? `${hs.origin}/i/${hs.slug}` : `${hs.slug}@${hs.domain}`, code: hs.code };
     return { origin: bfString(url).trim(), code: text.split('/').pop() };
   };
   Object.assign(NookaraExtension.prototype, {
-    _instanceOrigin(value) {
+    _instanceUrlOrigin(value) {
       let url;
       try { url = new URL(bfString(value).trim()); } catch { throw new Error('Invalid Bonfire server URL.'); }
       if (url.username || url.password || (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === 'localhost'))) {
         throw new Error('Bonfire servers require HTTPS (HTTP is allowed only on localhost).');
       }
       return url.origin;
+    },
+    // the homeserver origin a domain is served from (learned from discovery: a domain can delegate to another host)
+    _hsOriginOf(domain) {
+      const known = (this._hsOrigins ||= new Map()).get(domain);
+      if (known) return known;
+      return this._instanceUrlOrigin((/^localhost(:\d+)?$/.test(domain) ? 'http://' : 'https://') + domain);
+    },
+    _hsLearn(origin, discovery) {
+      const domain = bfString(discovery?.homeserver?.domain || '').toLowerCase();
+      if (domain && HS_DOMAIN.test(domain)) (this._hsOrigins ||= new Map()).set(domain, origin);
+    },
+    // a [URL] input -> { origin, slug | null, domain | null, key, ref }. key names one connection: the origin for a homeserver's
+    // default server (what every older project uses), origin|slug for one server of a homeserver.
+    _instanceRef(value) {
+      const keyed = /^(https?:\/\/[^|/\s]+)\|([a-z0-9-]{3,32})$/.exec(bfString(value).trim()); // a connection key, origin|slug
+      if (keyed) value = `${keyed[1]}/i/${keyed[2]}`;
+      const hs = hsParse(value);
+      if (hs) {
+        const origin = hs.origin ? this._instanceUrlOrigin(hs.origin) : this._hsOriginOf(hs.domain);
+        return { origin, slug: hs.slug, domain: hs.domain, key: `${origin}|${hs.slug}`, ref: hs.domain ? `${hs.slug}@${hs.domain}` : `${origin}/i/${hs.slug}` };
+      }
+      const origin = this._instanceUrlOrigin(value);
+      return { origin, slug: null, domain: null, key: origin, ref: origin };
+    },
+    _instanceOrigin(value) { return this._instanceRef(value).origin; },
+    _instanceKey(value) { return this._instanceRef(value).key; },
+    // like _instanceRef, but asks a domain's /.well-known/ember who serves it when it isn't known yet (one delegation step)
+    async _instanceResolveRef(value) {
+      const hs = hsParse(value);
+      if (hs?.domain && !this._hsOrigins?.has(hs.domain)) {
+        const first = this._hsOriginOf(hs.domain);
+        try {
+          let d = await this._instanceFetch(first, '/.well-known/ember');
+          let origin = first;
+          if (typeof d.homeserver === 'string') { origin = this._instanceUrlOrigin(d.homeserver); d = await this._instanceFetch(origin, '/.well-known/ember'); }
+          if (bfString(d.homeserver?.domain).toLowerCase() === hs.domain) (this._hsOrigins ||= new Map()).set(hs.domain, origin);
+        } catch { /* fall back to https://domain */ }
+      }
+      return this._instanceRef(value);
     },
     async _instanceFetch(origin, path, method = 'GET', body = null, session = null) {
       const options = { method, credentials: 'omit', redirect: 'error', headers: {}, signal: AbortSignal.timeout(15000) };
@@ -4079,8 +4183,8 @@
       }
     },
     _instanceState(value) {
-      const state = this._instances.get(this._instanceOrigin(value));
-      if (!state?.session || !state.ready) throw new Error(`not connected to ${this._instanceOrigin(value)}: use the connect block`);
+      const ref = this._instanceRef(value), state = this._instances.get(ref.key);
+      if (!state?.session || !state.ready) throw new Error(`not connected to ${ref.slug ? ref.ref : ref.origin}: use the connect block`);
       return state;
     },
     // Every operation requires a project-initiated connection; reporters never sign in.
@@ -4093,10 +4197,10 @@
       return this._instanceState(value);
     },
     _instanceLookup(value) {
-      try { return this._instances.get(this._instanceOrigin(value)) || null; } catch { return null; }
+      try { return this._instances.get(this._instanceKey(value)) || null; } catch { return null; }
     },
     async _instanceRequest(state, path, method = 'GET', body = null) {
-      if (this._instances.get(state.origin) !== state || !state.session) throw new Error('Bonfire server disconnected.');
+      if (this._instances.get(state.key) !== state || !state.session) throw new Error('Bonfire server disconnected.');
       try { return await this._instanceFetch(state.origin, '/api/v1' + path, method, body, state.session); }
       catch (error) {
         if (error.status === 401) { this._instanceSigningKey = null; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'error', error.message); }
@@ -4123,30 +4227,44 @@
     // credentials = local-account login; opts.noJoin = connect without joining the community (invite flow);
     // opts.remember === false = don't save this URL in the project (used when connecting to the person's own server list)
     _connectInstance(value, credentials = null, opts = {}) {
-      const origin = this._instanceOrigin(value);
+      const key = this._instanceKey(value);
       this._instancePending ||= new Map();
-      if (!credentials) { const running = this._instancePending.get(origin); if (running) return running; }
-      const run = this._connectInstanceNow(origin, credentials, opts || {});
-      this._instancePending.set(origin, run);
-      run.then(() => {}, () => {}).then(() => { if (this._instancePending.get(origin) === run) this._instancePending.delete(origin); });
+      if (!credentials) { const running = this._instancePending.get(key); if (running) return running; }
+      const run = this._connectInstanceNow(value, credentials, opts || {});
+      this._instancePending.set(key, run);
+      run.then(() => {}, () => {}).then(() => { if (this._instancePending.get(key) === run) this._instancePending.delete(key); });
       return run;
     },
-    async _connectInstanceNow(origin, credentials, opts) {
-      const previous = this._instances.get(origin);
+    // the discovery document under its old names (accounts_mode velora); /.well-known/ember only when the old path is gone
+    async _instanceDiscovery(origin) {
+      let d;
+      try { d = await this._instanceFetch(origin, '/.well-known/bonfire'); }
+      catch (error) { if (error.status !== 404) throw error; d = await this._instanceFetch(origin, '/.well-known/ember'); }
+      if (!['bonfire-server', 'ember-server'].includes(d.software) || d.protocol !== 1) throw new Error('Unsupported Bonfire server.');
+      if (d.accounts_mode === 'nookara') d = { ...d, accounts_mode: 'velora' };
+      this._hsLearn(origin, d);
+      return d;
+    },
+    // Nookara accounts sign in with a Nookara instance token: on an instance in Nookara mode, and on a homeserver whose accounts
+    // ARE Nookara accounts (accounts.nookara_identity, like the homeserver of nookara.cc)
+    _instanceTakesNookara(d) { return d?.accounts_mode === 'velora' || d?.accounts?.nookara_identity === true; },
+    async _connectInstanceNow(value, credentials, opts) {
+      const ref = await this._instanceResolveRef(value);
+      const { origin, key } = ref;
+      const previous = this._instances.get(key);
       if (previous) this._stopInstance(previous);
-      const state = { origin, session: null, channels: new Map(), messages: new Map(), attempts: 0, ready: false, last: null,
+      const state = { origin, key, slug: ref.slug, ref: ref.ref, session: null, channels: new Map(), messages: new Map(), attempts: 0, ready: false, last: null,
         chatEvt: Object.create(null), typing: Object.create(null), eventFlags: new Set(), lastEvent: null, detail: null, detailAt: 0 };
-      this._instances.set(origin, state);
+      this._instances.set(key, state);
       this._instanceTransition(state, 'connecting');
       try {
         if (!credentials) this._requireScope(SCOPES.CHAT);
-        state.discovery = await this._instanceFetch(origin, '/.well-known/bonfire');
-        if (state.discovery.software !== 'bonfire-server' || state.discovery.protocol !== 1) throw new Error('Unsupported Bonfire server.');
+        state.discovery = await this._instanceDiscovery(origin);
         let auth;
         if (credentials) {
           auth = await this._instanceFetch(origin, credentials.register ? '/api/v1/auth/register' : '/api/v1/auth/login', 'POST', { username: credentials.username, password: credentials.password });
         } else {
-          if (state.discovery.accounts_mode !== 'velora') throw new Error('This server needs a local username and password.');
+          if (!this._instanceTakesNookara(state.discovery)) throw new Error('This server has its own accounts: use the connect block with a username and password (its sign-in page is only for Ember apps).');
           // only this Nookara-side request sees the account token
           const response = await fetch(SERVER_HTTP + '/bonfire/instance-token', {
             method: 'POST', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(15000),
@@ -4157,13 +4275,17 @@
           if (!data.token || data.token === this._token || data.aud !== origin) throw new Error('Invalid instance token response.');
           auth = await this._instanceFetch(origin, '/api/v1/auth/velora', 'POST', { token: data.token });
         }
-        if (this._instances.get(origin) !== state || state.cancelled) throw new Error('Bonfire connection cancelled.');
+        if (this._instances.get(key) !== state || state.cancelled) throw new Error('Bonfire connection cancelled.');
         if (!auth.session || auth.session === this._token || !auth.user) throw new Error('Invalid instance session response.');
         state.session = auth.session;
         state.user = auth.user;
         state.velora = !credentials;
         const servers = await this._instanceRequest(state, '/servers');
-        state.community = state.discovery.community;
+        if (ref.slug) {
+          // one server of the homeserver, by its address
+          const found = await this._instanceFetch(origin, `/api/v1/servers/resolve?address=${encodeURIComponent(ref.slug)}`);
+          state.community = (servers.servers || []).find(server => server.sid === found.sid) || { sid: found.sid, slug: found.slug, address: found.address };
+        } else state.community = state.discovery.community;
         let member = !!state.community && (servers.servers || []).some(server => server.sid === state.community.sid);
         if (state.community && !member && opts.join === true) {
           const joined = await this._instanceRequest(state, `/servers/${encodeURIComponent(state.community.sid)}/join`, 'POST', {});
@@ -4171,10 +4293,10 @@
           member = !state.pending;
         }
         if (state.community && member && !state.pending) await this._instanceDetail(state);
-        if (opts.remember !== false) this._instanceURLs.add(origin);
+        if (opts.remember !== false) this._instanceURLs.add(ref.ref);
         await this._instanceSocket(state);
       } catch (error) {
-        if (this._instances.get(origin) === state && !state.cancelled) { this._stopInstance(state); state.session = null; this._instanceTransition(state, 'error', error.message); }
+        if (this._instances.get(key) === state && !state.cancelled) { this._stopInstance(state); state.session = null; this._instanceTransition(state, 'error', error.message); }
         throw error;
       }
     },
@@ -4215,7 +4337,7 @@
       while (state.messages.size > 200) state.messages.delete(state.messages.keys().next().value);
     },
     _instanceSocket(state) {
-      if (this._instances.get(state.origin) !== state || !state.session) return;
+      if (this._instances.get(state.key) !== state || !state.session) return;
       let socket;
       return new Promise((resolve, reject) => {
       state.connectReject = reject;
@@ -4253,6 +4375,9 @@
         }
         if (frame.type === 'auth_error' || frame.type === 'error' || (frame.type === 'chat_error' && !state.ready)) { fail(new Error(frame.error || frame.message || 'Instance gateway error.')); return; }
         if (frame.type === 'pong') { pong = true; return; }
+        // a homeserver hosts many servers and one session hears all of them: this connection keeps to its own server's frames
+        const frameSid = typeof frame.server === 'string' ? frame.server : frame.server?.sid || frame.message?.server || null;
+        if (frameSid && state.community?.sid && frameSid !== state.community.sid && frame.type?.startsWith('chat_')) return;
         if (this._voiceInstance19 === state && (frame.type?.startsWith('chat_rtc_') || frame.nonce && this._rtc?.pending.has(frame.nonce))) this._rtcMessage(frame, frame.type === 'chat_error');
         // every other frame becomes an event the "when [EVENT] happens" hat can see
         if (frame.type && frame.type !== 'auth_success') {
@@ -4295,7 +4420,8 @@
           state.channels.clear();
           this._instanceDetail(state).catch(error => { state.error = error.message; });
         }
-        if (frame.type === 'chat_server_removed') { state.community = null; state.channels.clear(); state.detail = null; }
+        if (frame.type === 'chat_server_removed' && !state.slug) { state.community = null; state.channels.clear(); state.detail = null; }
+        if (frame.type === 'chat_server_removed' && state.slug) { state.channels.clear(); state.detail = null; }
         if (frame.type === 'instance_restarting') socket.close();
       };
       socket.onerror = () => fail(new Error('Instance gateway error.'));
@@ -4322,12 +4448,13 @@
     // the issuer this instance announces in /.well-known/bonfire (velora.issuer), normalized like the server does; legacy origin when absent.
     // Not SERVER_HTTP: the instance verifies against its own configured Nookara origin, which can differ from the domain we log in through.
     _instanceIssuer(state) {
-      const announced = state.discovery?.velora?.issuer;
+      const announced = state.discovery?.nookara?.issuer || state.discovery?.velora?.issuer;
       if (announced) { try { const url = new URL(String(announced).trim()); if (url.protocol === 'https:' || url.protocol === 'http:') return url.origin; } catch { /* use the default */ } }
       return 'https://velora.ikelene.net';
     },
     _instanceCanSign(state) {
-      return state.velora && state.user.kind === 'velora' && this._authenticated &&
+      // a homeserver that hosts its accounts says features.signing false: it takes no Nookara signatures (user.kind is velora or nookara)
+      return state.velora && ['velora', 'nookara'].includes(state.user.kind) && state.discovery?.features?.signing !== false && this._authenticated &&
         (this._grantedScopes & SCOPES.SIGN_MESSAGES) !== 0 && !(this._disabledScopes & SCOPES.SIGN_MESSAGES);
     },
     // returns { kid, sig, ts, nonce } or null when this session can't / mustn't sign (see the MESSAGE SIGNING note above)
@@ -4351,7 +4478,7 @@
       const { key, kid } = this._instanceSigningKey;
       const ts = Date.now(), nonce = instanceB64(crypto.getRandomValues(new Uint8Array(16)));
       const payload = { v: 1, iss: this._instanceIssuer(state), instance: state.origin, community: state.community.sid,
-        channel: channel.cid, author: bfString(state.user.velora_id), ts, nonce, body,
+        channel: channel.cid, author: bfString(state.user.nookara_id ?? state.user.velora_id), ts, nonce, body,
         attachments: attachments.map(instanceAttachHash), reply_to: reply, edit_of: edit };
       try {
         const sig = instanceB64(await crypto.subtle.sign('Ed25519', key, new TextEncoder().encode('bonfire-msg-v1\n' + instanceCanonical(payload))));
@@ -4378,7 +4505,7 @@
     async _instanceMemberId(state, value) {
       const ref = bfString(value).trim().replace(/^@/, '');
       if (!ref) throw new Error('Enter a username.');
-      if (/^[vlb]:\d+$/.test(ref)) return ref;
+      if (INSTANCE_UID.test(ref)) return ref;
       const sid = state.community?.sid;
       if (!sid) throw new Error('This Bonfire server has no community yet.');
       const found = (await this._instanceRequest(state, `/servers/${encodeURIComponent(sid)}/members`)).members.find(member => bfString(member.username).toLowerCase() === ref.toLowerCase());
@@ -4391,6 +4518,16 @@
       if (!role) throw new Error('role_not_found');
       return role.rid;
     },
+    // the connection an ID-based block means: the one for [URL], or another connection on the same homeserver whose server is SID
+    _instanceForSid(value, sid) {
+      const want = bfString(sid).trim(), ref = this._instanceRef(value);
+      const own = this._instances.get(ref.key);
+      if (own?.ready && own.session && want && bfString(own.community?.sid) === want) return own;
+      const other = [...this._instances.values()].find(state => state.origin === ref.origin && state.ready && state.session && bfString(state.community?.sid) === want);
+      if (other) return other;
+      this._instanceState(value);
+      throw new Error('Server ID does not belong to this instance: connect to that server by its address (slug@domain) first.');
+    },
     _instanceSid(state) {
       if (state.pending) throw new Error('Community join request is pending approval.');
       if (!state.community?.sid) throw new Error('This Bonfire server has no community yet.');
@@ -4402,8 +4539,8 @@
       const cache = this._instanceInfoCache || (this._instanceInfoCache = new Map());
       const hit = cache.get(origin);
       if (hit && Date.now() - hit.at < 30000) return hit;
-      const session = this._instances.get(origin)?.session || null;
-      const discovery = await this._instanceFetch(origin, '/.well-known/bonfire');
+      const session = [...this._instances.values()].find(state => state.origin === origin && state.session)?.session || null;
+      const discovery = await this._instanceDiscovery(origin);
       let info = {};
       try { info = await this._instanceFetch(origin, '/api/v1/instance/info', 'GET', null, session); } catch { /* older servers: discovery only */ }
       const entry = { at: Date.now(), discovery, info };
@@ -4415,8 +4552,8 @@
     biConnectLocal({ URL, USERNAME, PASSWORD }) { return this._connectInstance(URL, { username: bfString(USERNAME), password: bfString(PASSWORD) }); },
     biRegister({ URL, USERNAME, PASSWORD }) { return this._connectInstance(URL, { register: true, username: bfString(USERNAME), password: bfString(PASSWORD) }); },
     async biDisconnect({ URL }) {
-      const origin = this._instanceOrigin(URL), state = this._instances.get(origin);
-      this._instanceURLs.delete(origin);
+      const ref = this._instanceRef(URL), origin = ref.origin, state = this._instances.get(ref.key);
+      this._instanceURLs.delete(ref.ref);
       if (!state) return;
       state.cancelled = true;
       this._stopInstance(state);
@@ -4424,7 +4561,7 @@
       const session = state.session; state.session = null;
       if (session) await this._instanceFetch(origin, '/api/v1/auth/logout', 'POST', null, session);
     },
-    biConnected({ URL }) { return !!this._instances.get(this._instanceOrigin(URL))?.ready; },
+    biConnected({ URL }) { return !!this._instanceLookup(URL)?.ready; },
     // the person's own server list on Nookara (follows them between devices); needs Chat Messaging
     async biMyInstances() { return JSON.stringify(await this._bfRequest('/bonfire/instances')); },
     async biSaveInstance({ URL }) {
@@ -4439,9 +4576,18 @@
     },
     biConnectedList() {
       return JSON.stringify([...this._instances.values()].filter(state => state.ready).map(state => ({
-        instance: state.origin, state: state.status, error: state.error || '', url: state.origin, name: state.community?.name || state.discovery?.name || '', sid: state.community?.sid || null, ready: !!state.ready, pending: !!state.pending, velora_account: !!state.velora, user: state.user?.id || null })));
+        instance: state.origin, state: state.status, error: state.error || '', url: state.origin, name: state.community?.name || state.discovery?.name || '', sid: state.community?.sid || null, ready: !!state.ready, pending: !!state.pending, velora_account: !!state.velora, user: state.user?.id || null,
+        address: state.community?.address || null, homeserver: state.discovery?.homeserver?.domain || null, ref: state.ref || state.origin })));
     },
-    async biHostedServers() { return JSON.stringify(await this._bfRequest('/bonfire/hosting/servers')); },
+    // Nookara's hosting plans are gone: servers live on homeservers now (moved ones keep working there). Whatever Nookara still lists
+    // comes back as before; when it lists nothing or the route is gone, the answer says so instead of failing.
+    async biHostedServers() {
+      let data;
+      try { data = await this._bfRequest('/bonfire/hosting/servers'); }
+      catch (error) { if (!/not_found|retired|hosting|disabled|unavailable|HTTP (404|410|5\d\d)/i.test(error.message)) throw error; data = { servers: [], error: error.message }; }
+      if (!Array.isArray(data?.servers) || !data.servers.length) data = { ...data, servers: Array.isArray(data?.servers) ? data.servers : [], hosting_plans: 'retired', note: 'Nookara no longer hosts Ember servers. Servers live on homeservers now: use their address (slug@domain).' };
+      return JSON.stringify(data);
+    },
     async biDirectory({ QUERY, PAGE }) {
       const search = new URLSearchParams();
       if (bfString(QUERY).trim()) search.set('q', bfString(QUERY).trim());
@@ -4450,7 +4596,10 @@
     },
     // ── about a server ──
     async biAbout({ PROP, URL }) {
-      const { discovery: d, info } = await this._instanceInfoOf(URL);
+      const { discovery, info } = await this._instanceInfoOf(URL);
+      // one server of a homeserver: its own community entry (the listed one, else the connected one)
+      const ref = this._instanceRef(URL);
+      const d = !ref.slug ? discovery : { ...discovery, community: (discovery.communities || []).find(c => c.slug === ref.slug) || this._instances.get(ref.key)?.community || null };
       const b = d.build || info.build || {};
       switch (bfString(PROP).toLowerCase()) {
         case 'name': return d.name || '';
@@ -4511,7 +4660,7 @@
       await this._instanceDetail(state).catch(() => {});
       this._instanceURLs.add(state.origin);
     },
-    biPending({ URL }) { return !!this._instances.get(this._instanceOrigin(URL))?.pending; },
+    biPending({ URL }) { return !!this._instanceLookup(URL)?.pending; },
     async biLeave({ URL }) {
       const state = await this._instanceEnsure(URL, { noJoin: true });
       await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/leave`, 'POST', {});
@@ -4541,7 +4690,7 @@
     async biUnban({ USER, URL }) {
       const state = await this._instanceEnsure(URL);
       const ref = bfString(USER).trim().replace(/^@/, '');
-      let uid = /^[vlb]:\d+$/.test(ref) ? ref : null;
+      let uid = INSTANCE_UID.test(ref) ? ref : null;
       if (!uid) {
         // a banned person isn't a member any more, so look them up in the ban list
         const bans = (await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/bans`)).bans || [];
@@ -4555,7 +4704,7 @@
     async _instanceResolveRequest(URL, USER, verb) {
       const state = await this._instanceEnsure(URL);
       const ref = bfString(USER).trim().replace(/^@/, '');
-      let uid = /^[vlb]:\d+$/.test(ref) ? ref : null;
+      let uid = INSTANCE_UID.test(ref) ? ref : null;
       if (!uid) {
         const hit = ((await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/requests`)).requests || []).find(item => bfString(item.user?.username).toLowerCase() === ref.toLowerCase());
         if (!hit) throw new Error('request_not_found');
@@ -4572,13 +4721,25 @@
       if (instanceNumber(SECONDS) > 0) body.expires_in = Math.floor(instanceNumber(SECONDS));
       if (instanceNumber(USES) > 0) body.max_uses = Math.floor(instanceNumber(USES));
       const invite = await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/invites`, 'POST', body);
-      return JSON.stringify({ ...invite, link: this._instanceInviteLink(state.origin, invite.code) });
+      return JSON.stringify({ ...invite, link: this._instanceInviteLink(state.origin, invite.code, state.community, state.discovery), legacy_link: this._instanceInviteLink(state.origin, invite.code) });
     },
-    _instanceInviteLink(origin, code) { return `${SERVER_HTTP}/chat#/i/${encodeURIComponent(origin)}/invite/${encodeURIComponent(bfString(code))}`; },
-    biInviteLink({ CODE, URL }) { return this._instanceInviteLink(this._instanceOrigin(URL), instanceParseInvite(CODE, URL).code); },
+    // the link to share: on a homeserver (servers have addresses) its own invite page, <invites.url_base><slug>/<code>, which any
+    // Ember client opens; on an older one-server instance the Ember link it always was
+    _instanceInviteLink(origin, code, community = null, discovery = null) {
+      const base = bfString(discovery?.invites?.url_base || ''), slug = bfString(community?.slug || '');
+      if (slug && HS_SLUG.test(slug) && /^https?:\/\/[^?#\s]+\/$/.test(base)) return `${base}${slug}/${encodeURIComponent(bfString(code))}`;
+      return `${SERVER_HTTP}/chat#/i/${encodeURIComponent(origin)}/invite/${encodeURIComponent(bfString(code))}`;
+    },
+    async biInviteLink({ CODE, URL }) {
+      const ref = this._instanceRef(URL), code = instanceParseInvite(CODE, URL).code, state = this._instances.get(ref.key);
+      let discovery = state?.discovery || null;
+      if (!discovery) { try { discovery = (await this._instanceInfoOf(ref.origin)).discovery; } catch { /* offline: the old form */ } }
+      const community = state?.community || (ref.slug ? { slug: ref.slug } : discovery?.community);
+      return this._instanceInviteLink(ref.origin, code, community, discovery);
+    },
     async biInviteInfo({ CODE, URL }) {
       const { origin, code } = instanceParseInvite(CODE, URL);
-      return JSON.stringify(await this._instanceFetch(this._instanceOrigin(origin), `/api/v1/invite/${encodeURIComponent(code)}`));
+      return JSON.stringify(await this._instanceFetch((await this._instanceResolveRef(origin)).origin, `/api/v1/invite/${encodeURIComponent(code)}`));
     },
     async _instanceJoinInvite(originRef, code) {
       const state = await this._instanceForJoin(originRef);
@@ -4696,7 +4857,7 @@
     async biUnpin({ URL, ID }) { await this._instanceRequest(await this._instanceEnsure(URL), `/messages/${encodeURIComponent(instanceId(ID))}/pin`, 'DELETE'); },
     biWhenMessage({ URL, CHANNEL }) {
       const state = this._instanceEvent;
-      if (!state || state.origin !== this._instanceOrigin(URL)) return false;
+      if (!state || state !== this._instanceLookup(URL)) return false;
       const channel = bfString(CHANNEL).trim();
       return state.last.channel === channel || state.channels.get(state.last.channel)?.name.toLowerCase() === channel.replace(/^#/, '').toLowerCase();
     },
@@ -4979,7 +5140,7 @@
       this._disposeInstances();
       this._instanceURLs.clear();
       for (const value of Array.isArray(data?.instances) ? data.instances.slice(0, 100) : []) {
-        try { this._instanceURLs.add(this._instanceOrigin(value)); } catch { /* skip invalid saved origins */ }
+        try { this._instanceURLs.add(this._instanceRef(value).ref); } catch { /* skip invalid saved origins */ }
       }
       this._restoreInstances();
     },
@@ -4992,7 +5153,7 @@
       if (!c) return false;
       let host = '';
       try { host = new URL(state.origin).host; } catch { /* ignore */ }
-      return [c.sid, c.name, state.origin, host].some(value => value && bfString(value).toLowerCase() === key);
+      return [c.sid, c.name, c.address, state.slug ? null : state.origin, state.slug ? null : host, state.key].some(value => value && bfString(value).toLowerCase() === key);
     },
     _bfLooksLikeInstance(text) { return /^https?:\/\/[^\s/]+/i.test(text) || /^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?$/i.test(text); },
     // only looks at servers that are already connected (hats poll this every frame, so it must not do any network)
@@ -5050,13 +5211,14 @@
       for (const state of this._instances.values()) if (state.session) origins.add(state.origin);
       const list = [];
       for (const origin of origins) {
-        const state = this._instances.get(origin);
+        const all = [...this._instances.values()].filter(item => item.origin === origin);
+        const state = all.find(item => item.session && item.ready) || all.find(item => item.session) || all[0];
         try {
           if (state?.session) {
             const data = await this._instanceRequest(state, '/servers');
             for (const server of data.servers || []) list.push(this._communityEntry(origin, server, !!state.ready, true));
           } else {
-            const d = await this._instanceFetch(origin, '/.well-known/bonfire');
+            const d = await this._instanceDiscovery(origin);
             list.push(this._communityEntry(origin, d.community || {}, false, null, { membership: 'unknown', source: 'saved_instance', read_only: !!d.read_only }));
           }
         } catch (error) {
@@ -5185,7 +5347,8 @@
         bfString(state.community?.sid) === bfString(values.SERVER).trim() &&
         bfString(state.last?.channel) === bfString(values.CHANNEL).trim();
     } : async function (values) {
-      const state = await (old === 'biJoin' ? this._instanceForJoin(values.URL) : this._instanceEnsure(values.URL));
+      const state = old === 'biJoin' ? await this._instanceForJoin(values.URL) : this._instanceForSid(values.URL, values.SERVER);
+      if (old !== 'biJoin') values = { ...values, URL: state.key };
       if (state.velora) this._requireScope(SCOPES.CHAT);
       if (!bfString(values.SERVER).trim() || bfString(state.community?.sid) !== bfString(values.SERVER).trim()) throw new Error('Server ID does not belong to this instance.');
       if ('CHANNEL' in args) {
@@ -5201,7 +5364,7 @@
       if (state.status === status && (state.error || '') === error) return;
       state.status = status;
       state.error = error;
-      const event = { instance: state.origin, state: status, error };
+      const event = { instance: state.origin, key: state.key || state.origin, state: status, error };
       this._instanceStateEvent = event;
       try { this.runtime.startHats(EXT_ID + '_biWhenState', { STATE: status }); }
       finally { this._instanceStateEvent = null; }
@@ -5212,7 +5375,7 @@
     biConnectionError({ URL }) { return this._instanceLookup(URL)?.error || ''; },
     biWhenState({ URL, STATE }) {
       const event = this._instanceStateEvent;
-      return !!event && event.instance === this._instanceOrigin(URL) && event.state === bfString(STATE);
+      try { return !!event && event.key === this._instanceKey(URL) && event.state === bfString(STATE); } catch { return false; }
     },
     _communityEntry(origin, server, connected, joined, extra = {}) {
       return { ...server, instance: origin, sid: server.sid || null, name: server.name || '',
@@ -5228,8 +5391,7 @@
       return JSON.stringify((data.servers || []).map(server => this._communityEntry(state.origin, server, state.ready, true)));
     },
     async biServerChannels({ URL, SERVER }) {
-      const state = await this._instanceEnsure(URL);
-      if (bfString(state.community?.sid) !== bfString(SERVER).trim()) throw new Error('Server ID does not belong to this instance.');
+      const state = this._instanceForSid(URL, SERVER);
       const data = await this._instanceDetail(state);
       return JSON.stringify((data.channels || []).map(channel => ({ ...channel, instance: state.origin, sid: state.community.sid })));
     },
@@ -5259,14 +5421,24 @@
       if (matches.length !== 1) throw migrationError(matches.length ? 'Ambiguous ' + what : what + ' not connected or not found');
       return matches[0];
     },
+    // [SERVER] -> { origin, key }: an old invite link or a url names a homeserver (its default server first), an address one server
+    _bfTargetOf(text) {
+      if (/#\/i\/[^/]+\/invite\//.test(text)) return { origin: this._instanceOrigin(instanceParseInvite(text, '').origin), key: null };
+      if (hsParse(text) || /^https?:\/\/[^|/\s]+\|/.test(text)) return { origin: null, key: this._instanceKey(text) };
+      if (this._bfLooksLikeInstance(text)) return { origin: this._instanceOrigin(/^https?:/i.test(text) ? text : 'https://' + text), key: null };
+      return { origin: null, key: null };
+    },
+    _bfPick19(states, text) {
+      const { origin, key } = this._bfTargetOf(text);
+      const ids = states.filter(s => text && bfString(s.community?.sid) === text);
+      if (ids.length) return ids;
+      if (key) return states.filter(s => s.key === key);
+      if (origin) { const all = states.filter(s => s.origin === origin), main = all.filter(s => s.key === origin); return main.length ? main : all; }
+      return states.filter(s => !text || this._bfMatchCommunity(s, text.toLowerCase()));
+    },
     async _bfResolveTarget(ref) {
       const text = bfString(ref).trim();
-      let origin = null;
-      if (/#\/i\/[^/]+\/invite\//.test(text)) origin = this._instanceOrigin(instanceParseInvite(text, '').origin);
-      else if (this._bfLooksLikeInstance(text)) origin = this._instanceOrigin(/^https?:/i.test(text) ? text : 'https://' + text);
-      const states = this._connected19();
-      const ids = states.filter(s => text && bfString(s.community?.sid) === text);
-      return this._choose19(ids.length ? ids : states.filter(s => origin ? s.origin === origin : !text || this._bfMatchCommunity(s, text.toLowerCase())), 'server');
+      return this._choose19(this._bfPick19(this._connected19(), text), 'server');
     },
     async _channel19(ref, server) {
       if (server) { const state = await this._bfResolveTarget(server); return { state, channel: await this._instanceChannel(state, ref) }; }
@@ -5310,6 +5482,9 @@
     async chatJoinServer({ SERVER }) {
       const text = bfString(SERVER).trim();
       if (/#\/i\/[^/]+\/invite\//.test(text)) { const parsed = instanceParseInvite(text, ''); return this._instanceJoinInvite(parsed.origin, parsed.code); }
+      const hs = hsParse(text); // homeservers: an invite link (https://domain/i/slug/code) or a server address (slug@domain)
+      if (hs?.code) { const parsed = instanceParseInvite(text, ''); return this._instanceJoinInvite(parsed.origin, parsed.code); }
+      if (hs) return this.biJoin({ URL: text });
       if (this._bfLooksLikeInstance(text)) return this.biJoin({ URL: /^https?:/i.test(text) ? text : 'https://' + text });
       const state = await this._bfResolveTarget(SERVER);
       return this.biJoin({ URL: state.origin });
@@ -5398,12 +5573,7 @@
   };
   p19._bfResolveSync = function (ref) {
     try {
-      const text = bfString(ref).trim(), states = this._connected19();
-      let origin = null;
-      if (/#\/i\/[^/]+\/invite\//.test(text)) origin = this._instanceOrigin(instanceParseInvite(text, '').origin);
-      else if (this._bfLooksLikeInstance(text)) origin = this._instanceOrigin(/^https?:/i.test(text) ? text : 'https://' + text);
-      const ids = states.filter(s => text && bfString(s.community?.sid) === text);
-      const found = ids.length ? ids : states.filter(s => origin ? s.origin === origin : !text || this._bfMatchCommunity(s, text.toLowerCase()));
+      const found = this._bfPick19(this._connected19(), bfString(ref).trim());
       return found.length === 1 ? found[0] : null;
     } catch { return null; }
   };
@@ -5443,6 +5613,168 @@
     if (this._voiceInstance19 === state) { this._rtcLeave(); this._voiceInstance19 = null; }
     return stop19.call(this, state, ...args);
   };
+  // ── 2.0.13: homeservers, emojis, channel permissions ──
+  // Server blocks keep their [URL]: it can now also be one server of a homeserver (slug@domain, an invite link, an Ember link).
+  // Personal emojis live on Nookara (/chat/personal-emojis); server emojis and channel settings on the server (PROTOCOL §6).
+  // A custom emoji goes into message text as <:name:eid> (<a:name:eid> when animated), personal or not.
+  const HS_CHANNEL_PERMS = ['VIEW', 'SEND', 'ATTACH'];
+  const hsEmojiRef = value => bfString(value).trim().replace(/^<a?:([A-Za-z0-9_]{1,32}):(e[0-9a-f]{10})>$/, '$2').replace(/^:|:$/g, '');
+  const hsEmojiText = e => `<${e.animated ? 'a' : ''}:${e.name}:${e.eid}>`;
+  const hsFind = (list, value, what) => {
+    const ref = hsEmojiRef(value);
+    if (!ref) throw new Error(`Enter ${what} name or id.`);
+    const hit = list.find(e => e.eid === ref) || list.find(e => bfString(e.name) === ref) || list.find(e => bfString(e.name).toLowerCase() === ref.toLowerCase());
+    if (!hit) throw new Error(`No ${what} named "${ref}".`);
+    return hit;
+  };
+  const hsEmojiProp = (e, prop) => {
+    switch (bfString(prop).toLowerCase()) {
+      case 'id': return e.eid;
+      case 'name': return e.name;
+      case 'url': return e.url || '';
+      case 'animated': return !!e.animated;
+      case 'message text': return hsEmojiText(e);
+      default: return JSON.stringify(e);
+    }
+  };
+  const hsFile = async (file, filename, fallback) => {
+    if (!/^(data:|blob:)/.test(bfString(file))) throw new Error('Choose a file or provide its data URI.');
+    const source = await fetch(bfString(file));
+    if (!source.ok) throw new Error('Could not read the file.');
+    return [await source.blob(), bfString(filename).trim() || fallback];
+  };
+  Object.assign(NookaraExtension.prototype, {
+    // ── homeservers ──
+    async hsAddress({ URL }) {
+      const ref = this._instanceRef(URL), state = this._instances.get(ref.key);
+      if (state?.community?.address) return state.community.address;
+      const d = state?.discovery || await this._instanceDiscovery((await this._instanceResolveRef(URL)).origin);
+      const domain = bfString(d.homeserver?.domain || '');
+      if (ref.slug) return domain ? `${ref.slug}@${domain}` : (ref.domain ? `${ref.slug}@${ref.domain}` : '');
+      return d.community?.address || (d.community?.slug && domain ? `${d.community.slug}@${domain}` : '');
+    },
+    async hsHomeserver({ URL }) {
+      const ref = this._instanceRef(URL), state = this._instances.get(ref.key);
+      const d = state?.discovery || await this._instanceDiscovery((await this._instanceResolveRef(URL)).origin);
+      return bfString(d.homeserver?.domain || ref.domain || '');
+    },
+    // the domain part of a handle (alice@a.example) or an id from elsewhere (l:5@a.example); empty when it has none
+    hsUserHomeserver({ USER }) {
+      const text = bfString(USER).trim().replace(/^@/, '');
+      const at = text.lastIndexOf('@');
+      if (at <= 0) return '';
+      const domain = text.slice(at + 1).toLowerCase();
+      return HS_DOMAIN.test(domain) ? domain : '';
+    },
+    // the homeserver's listed servers, from its public discovery (no sign-in needed)
+    async hsServersOn({ URL }) {
+      const d = await this._instanceDiscovery((await this._instanceResolveRef(URL)).origin);
+      const domain = bfString(d.homeserver?.domain || '');
+      return JSON.stringify((d.communities || (d.community ? [d.community] : [])).map(c => ({ ...c, address: c.address || (c.slug && domain ? `${c.slug}@${domain}` : null) })));
+    },
+    // ── personal emojis (Nookara) ──
+    async _hsMyEmojiList() { return (await this._bfRequest('/chat/personal-emojis')).emojis || []; },
+    async hsMyEmojis() { return JSON.stringify(await this._hsMyEmojiList()); },
+    async hsAddMyEmoji({ NAME, FILE, FILENAME }) {
+      const [blob, filename] = await hsFile(FILE, FILENAME, 'emoji.png');
+      const form = new FormData();
+      form.append('file', blob, filename);
+      if (bfString(NAME).trim()) form.append('name', bfString(NAME).trim());
+      const data = await this._bfRequest('/chat/personal-emojis', 'POST', null, form);
+      return JSON.stringify(data.emoji || data);
+    },
+    async hsRenameMyEmoji({ EMOJI, NAME }) {
+      const e = hsFind(await this._hsMyEmojiList(), EMOJI, 'a personal emoji');
+      await this._bfRequest(`/chat/personal-emojis/${encodeURIComponent(e.eid)}`, 'PATCH', { name: bfString(NAME).trim() });
+    },
+    async hsDeleteMyEmoji({ EMOJI }) {
+      const e = hsFind(await this._hsMyEmojiList(), EMOJI, 'a personal emoji');
+      await this._bfRequest(`/chat/personal-emojis/${encodeURIComponent(e.eid)}`, 'DELETE');
+    },
+    async hsMyEmojiProp({ PROP, EMOJI }) { return hsEmojiProp(hsFind(await this._hsMyEmojiList(), EMOJI, 'a personal emoji'), PROP); },
+    // ── server emojis ──
+    async _hsServerEmojiList(state) { return (await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/emojis`)).emojis || []; },
+    async hsServerEmojis({ URL }) { return JSON.stringify(await this._hsServerEmojiList(await this._instanceEnsure(URL))); },
+    async hsAddServerEmoji({ NAME, FILE, FILENAME, URL }) {
+      const state = await this._instanceEnsure(URL);
+      const [blob, filename] = await hsFile(FILE, FILENAME, 'emoji.png');
+      const form = new FormData();
+      form.append('file', blob, filename);
+      if (bfString(NAME).trim()) form.append('name', bfString(NAME).trim());
+      const data = await this._instanceMultipart(state, `/servers/${this._instanceSid(state)}/emojis`, form);
+      return JSON.stringify(data.emoji || data);
+    },
+    async hsRenameServerEmoji({ EMOJI, NAME, URL }) {
+      const state = await this._instanceEnsure(URL), e = hsFind(await this._hsServerEmojiList(state), EMOJI, 'an emoji');
+      await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/emojis/${encodeURIComponent(e.eid)}`, 'PATCH', { name: bfString(NAME).trim() });
+    },
+    async hsDeleteServerEmoji({ EMOJI, URL }) {
+      const state = await this._instanceEnsure(URL), e = hsFind(await this._hsServerEmojiList(state), EMOJI, 'an emoji');
+      await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/emojis/${encodeURIComponent(e.eid)}`, 'DELETE');
+    },
+    async hsServerEmojiProp({ PROP, EMOJI, URL }) {
+      const state = await this._instanceEnsure(URL);
+      return hsEmojiProp(hsFind(await this._hsServerEmojiList(state), EMOJI, 'an emoji'), PROP);
+    },
+    // ── channel permissions: per role (Ember has no per-member channel settings), VIEW / SEND / ATTACH only ──
+    async _hsChannelFresh(state, value) {
+      state.detailAt = 0;
+      const detail = await this._instanceDetail(state);
+      const channel = await this._instanceChannel(state, value);
+      return { detail, channel: (detail.channels || []).find(c => c.cid === channel.cid) || channel };
+    },
+    _hsRole(detail, value) {
+      const ref = bfString(value).trim().replace(/^@(?!everyone$)/, '');
+      if (!ref) throw new Error('Enter a role name or id (@everyone for everyone).');
+      const roles = detail.roles || [];
+      if (/^@?everyone$/i.test(ref)) { const everyone = roles.find(r => r.is_default); if (everyone) return everyone; }
+      const role = roles.find(r => r.rid === ref) || roles.find(r => bfString(r.name).toLowerCase() === ref.toLowerCase());
+      if (role) return role;
+      if (INSTANCE_UID.test(ref)) throw new Error('Ember channel permissions are set per role, not per member: give the member a role and set it for that role.');
+      throw new Error('role_not_found');
+    },
+    async hsChannelOverwrites({ CHANNEL, URL }) {
+      const state = await this._instanceEnsure(URL), { detail, channel } = await this._hsChannelFresh(state, CHANNEL);
+      return JSON.stringify((channel.overwrites || []).map(o => {
+        const role = (detail.roles || []).find(r => r.rid === o.rid);
+        return { rid: o.rid, role: role ? (role.is_default ? '@everyone' : role.name) : null, allow: Number(o.allow) || 0, deny: Number(o.deny) || 0, allow_names: bfPermNames(Number(o.allow) || 0), deny_names: bfPermNames(Number(o.deny) || 0) };
+      }));
+    },
+    async _hsWriteOverwrites(state, channel, list) {
+      await this._instanceRequest(state, `/channels/${encodeURIComponent(channel.cid)}/perms`, 'PUT', { overwrites: list.filter(o => o.allow || o.deny).map(o => ({ rid: o.rid, allow: o.allow, deny: o.deny })) });
+      state.detailAt = 0; state.channels.clear();
+    },
+    async hsSetChannelPerm({ PERMISSIONS, STATE, TARGET, CHANNEL, URL }) {
+      const text = bfString(PERMISSIONS).trim();
+      let bits;
+      if (/^\d+$/.test(text)) bits = Number(text);
+      else {
+        let names;
+        try { names = text.startsWith('[') ? JSON.parse(text) : text.split(/[\s,]+/); } catch { throw new Error('Enter permission names like SEND or ["VIEW","SEND"].'); }
+        bits = Number(bfPermNumber((Array.isArray(names) ? names : [names]).filter(n => bfString(n).trim())));
+      }
+      const mask = HS_CHANNEL_PERMS.reduce((n, name) => n | VELORA_PERMS[name], 0);
+      if (!bits || bits & ~mask) throw new Error('A channel can only allow or deny VIEW, SEND and ATTACH.');
+      const how = bfString(STATE).trim().toLowerCase();
+      if (!['allow', 'deny', 'inherit'].includes(how)) throw new Error('Choose allow, deny or inherit.');
+      const state = await this._instanceEnsure(URL), { detail, channel } = await this._hsChannelFresh(state, CHANNEL);
+      const role = this._hsRole(detail, TARGET);
+      const list = (channel.overwrites || []).map(o => ({ rid: o.rid, allow: Number(o.allow) || 0, deny: Number(o.deny) || 0 }));
+      let entry = list.find(o => o.rid === role.rid);
+      if (!entry) list.push(entry = { rid: role.rid, allow: 0, deny: 0 });
+      entry.allow &= ~bits; entry.deny &= ~bits;
+      if (how === 'allow') entry.allow |= bits;
+      if (how === 'deny') entry.deny |= bits;
+      await this._hsWriteOverwrites(state, channel, list);
+    },
+    async hsRemoveOverwrite({ TARGET, CHANNEL, URL }) {
+      const state = await this._instanceEnsure(URL), { detail, channel } = await this._hsChannelFresh(state, CHANNEL);
+      const role = this._hsRole(detail, TARGET);
+      const list = (channel.overwrites || []).map(o => ({ rid: o.rid, allow: Number(o.allow) || 0, deny: Number(o.deny) || 0 }));
+      await this._hsWriteOverwrites(state, channel, list.filter(o => o.rid !== role.rid));
+    },
+    hsPermissionNames({ KIND }) { return JSON.stringify(bfString(KIND).trim().toLowerCase() === 'all' ? Object.keys(VELORA_PERMS) : HS_CHANNEL_PERMS); },
+  });
 
   const veloraExt = new NookaraExtension(Scratch.vm.runtime);
 

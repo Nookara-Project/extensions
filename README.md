@@ -32,6 +32,16 @@ node check.js
 - `check.js` runs the blocks of the old extension and the split ones against the same fake server and compares results and requests. It also checks missing-core errors, load order, socket frames, logout and the project converter. Blocks that wait on a popup or a real socket reply are only checked to exist.
 - Commit the rebuilt `dist/` and `migrate/block-map.json`.
 
+## Homeservers (2.0.13)
+
+Ember servers are communities on homeservers now. Every block that takes `[URL]` also takes one server of a homeserver: `slug@domain`, an invite page link (`https://domain/i/slug[/code]`) or an Ember link (`#/s/slug@domain/...`). A plain homeserver url still means its default server, so old projects run as before.
+
+- Nookara accounts sign in on homeservers whose accounts are Nookara's (`accounts.nookara_identity`, like nookara.cc). Accounts of other homeservers use the username + password block; the homeserver's OAuth page only answers Ember apps.
+- Invite links are the homeserver's own page (`url_base` + `slug/code`); one-server instances keep the old Ember link.
+- DMs on homeservers are end-to-end encrypted (nke1) and a project holds no keys, so no block reads them; Nookara DM threads mark sealed messages `encrypted: true`.
+- Hosting plans are gone: "my hosted servers" answers an empty list with `hosting_plans: "retired"`.
+- New blocks: server address / homeserver of a server or user, public servers on a homeserver, personal emojis and server emojis (list, add, rename, delete, id / url / message text), channel permission overwrites (per role: VIEW, SEND, ATTACH), friends with their status.
+
 ## How the add-ons connect
 
 The core sets `runtime.ext_ikelenenookaralogin = this` itself, because neither TurboWarp nor PenguinMod does that for custom extensions. Add-ons use `.api` on it (contract in `/guides/nookara-extensions`). They look it up when used and watch `EXTENSION_ADDED`, because a project loads its extensions in parallel. There is one Nookara socket, owned by the core, and every frame is passed on to the add-ons.

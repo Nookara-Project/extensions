@@ -132,6 +132,7 @@
           { opcode: 'deleteAllMail', blockType: Scratch.BlockType.COMMAND, text: 'delete all vMail', hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Friends' },
           { opcode: 'getFriendsList', blockType: Scratch.BlockType.REPORTER, text: 'my friends' },
+          { opcode: 'hsFriendsPresence', blockType: Scratch.BlockType.REPORTER, text: 'friends with their status as JSON' },
           { opcode: 'sendFriendRequest', blockType: Scratch.BlockType.COMMAND, text: 'send friend request to [USER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: 'username' } } },
           { opcode: 'acceptFriendReq', blockType: Scratch.BlockType.COMMAND, text: 'accept friend request from [USER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: 'username' } } },
           { opcode: 'declineFriendReq', blockType: Scratch.BlockType.COMMAND, text: 'decline friend request from [USER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: 'username' } } },
@@ -453,7 +454,8 @@
       this._requireScope(SCOPES.VMAIL_READ);
       const data = await this._http(`/im/with/${encodeURIComponent(Scratch.Cast.toString(USER).trim())}?limit=100`).catch(() => ({}));
       if (data.error) throw (this._scopeErrorFromData(data) || new Error(data.error));
-      return JSON.stringify(data.messages || []);
+      // end-to-end encrypted DMs come as sealed envelopes (enc) the project has no keys for: body is only the server's placeholder line
+      return JSON.stringify((data.messages || []).map(m => (m && m.enc ? { ...m, encrypted: true } : m)));
     }
     async getIMConversations() {
       if (!this._authenticated) throw new Error('Not logged in');
@@ -1444,6 +1446,29 @@
     if (frame.type?.startsWith('chat_') && !/^chat_(rtc_|call_|error$)/.test(frame.type)) return;
     return identityEvents19.call(this, frame);
   };
+  Object.assign(NookaraExtension.prototype, {
+    // ── friends and what they're doing (Nookara presence; needs View Friends) ──
+    // friends on every homeserver (Nookara's social API, /api/v2/social/friends); Nookara friends' status from Nookara presence,
+    // friends elsewhere as their homeserver reports it to Nookara (friends only)
+    async hsFriendsPresence() {
+      if (!this._authenticated) throw new Error('Not logged in');
+      this._requireScope(SCOPES.FRIENDS_READ);
+      const data = await this._http('/api/v2/social/friends');
+      if (data.error) throw (this._scopeErrorFromData(data) || new Error(data.error));
+      const out = [];
+      for (const friend of (data.friends || []).slice(0, 200)) {
+        const handle = bfString(friend.handle || ''), at = handle.lastIndexOf('@');
+        const domain = at > 0 ? handle.slice(at + 1) : '', name = at > 0 ? handle.slice(0, at) : handle;
+        const local = /^v:\d+@/.test(bfString(friend.id));
+        const p = local ? await this._presenceOf(name).catch(() => null) : null;
+        const a = p?.activities?.[0] || null;
+        const status = p?.status || friend.presence?.status || 'offline';
+        out.push({ id: friend.id || null, handle, username: name, homeserver: domain, display_name: friend.display_name || null, status, online: status !== 'offline',
+          activity: a ? { type: a.type || null, name: a.name || null, details: a.details || null, state: a.state || null } : (friend.presence?.activity || null), custom_status: p?.custom || null });
+      }
+      return JSON.stringify(out);
+    },
+  });
 
   const veloraExt = new NookaraExtension(Scratch.vm.runtime);
 

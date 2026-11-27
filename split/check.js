@@ -161,7 +161,7 @@ async function callAll(exts, revive) {
     if (ext.bfPermissionsJson({ BITS: '0' }) !== '[]' || ext.bfPermissionsJson({ BITS: '0x101' }) !== '["SEND","ATTACH"]') fail('permissions as JSON: 0 / hex');
     if (ext.bfPermissionsNumber({ NAMES: '["SEND","ATTACH"]' }) !== 257 || ext.bfPermissionsNumber({ NAMES: 'send messages, attach files' }) !== 257) fail('number for permissions');
     if (ext.bfPermissionsNumber({ NAMES: '[]' }) !== 0 || ext.bfPermissionsNumber({ NAMES: '"admin"' }) !== 512) fail('number for permissions: empty / one name');
-    if (ext.bfPermissionsJson({ BITS: 8192 + 4096 }) !== '["UNMARKED_ALIASES","BIT_13"]' || ext.bfPermissionsNumber({ NAMES: '["UNMARKED_ALIASES","BIT_13"]' }) !== 12288) fail('unknown bits round trip');
+    if (ext.bfPermissionsJson({ BITS: 65536 + 4096 }) !== '["UNMARKED_ALIASES","BIT_16"]' || ext.bfPermissionsNumber({ NAMES: '["UNMARKED_ALIASES","BIT_16"]' }) !== 69632) fail('unknown bits round trip');
     if (ext.bfPermissionsNumber({ NAMES: '["BIT_60","SEND"]' }) !== '1152921504606846977' || !ext.bfPermissionsJson({ BITS: '1152921504606846977' }).endsWith('"BIT_60"]')) fail('permissions past 2^53');
     const rejects = async f => { try { await f(); return false; } catch { return true; } }; // the extension turns a thrown error into a rejected promise
     if (!(await rejects(() => ext.bfPermissionsNumber({ NAMES: '["NOPE"]' })))) fail('unknown permission name should throw');
