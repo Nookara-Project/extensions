@@ -15,7 +15,7 @@ const SECTIONS = {
   'Nookara Voice': 'voice', 'Nookara API: calls': 'voice',
 };
 // anything else whose section starts with these is chat
-const CHAT_SECTION = /^(Bonfire|Connect explicitly|Nookara Events|Game Servers|CloudLink|Nookara API: bots|Nookara API: personal-emojis)/;
+const CHAT_SECTION = /^(Bonfire|Ember (?!Beta)|Connect explicitly|Nookara Events|Game Servers|CloudLink|Nookara API: bots|Nookara API: personal-emojis)/;
 
 // blocks filed under a section that isnt really theirs
 const OPCODES = {

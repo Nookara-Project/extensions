@@ -1,4 +1,4 @@
-// Nookara Scratch Extension v2.0.13 (Ember servers on homeservers: slug@domain addresses, emojis, channel permissions; Nookara identity + Instant Messages, status + rich presence, bot gallery)
+// Nookara Scratch Extension v2.0.13 (Ember, formerly Bonfire: servers on homeservers: slug@domain addresses, emojis, channel permissions; Nookara identity + Instant Messages, status + rich presence, bot gallery)
 // https://nookara.cc
 (function () {
   'use strict';
@@ -930,7 +930,7 @@
 
     _scopeErrorFromData(data) {
       if (data && data.error === 'server_read_only') {
-        return new Error(`That Nookara community is read-only now${data.moved_to ? ' and has moved to ' + data.moved_to : ''}. Communities live on Bonfire servers: use the server's URL (like https://chat.ikelene.net) instead.`);
+        return new Error(`That Nookara community is read-only now${data.moved_to ? ' and has moved to ' + data.moved_to : ''}. Communities live on Ember servers: use the server's URL (like https://chat.ikelene.net) instead.`);
       }
       if (data && (data.error === 'scope_disabled' || data.disabled_by_admin)) {
         const name = SCOPE_NAMES[data.required_scope] || 'This feature';
@@ -6767,7 +6767,7 @@
     },
     async _bfRequest(path, method = 'GET', body = null, form = null) {
       this._bfInit();
-      if (BF_DEPRECATED_ROUTE.test(bfString(path).split('?')[0]) || /^\/chat\/game(\/|$)/.test(path)) throw new Error('Legacy Nookara community API retired: use the new ID-based Bonfire block with instance URL, server ID and channel ID.');
+      if (BF_DEPRECATED_ROUTE.test(bfString(path).split('?')[0]) || /^\/chat\/game(\/|$)/.test(path)) throw new Error('Legacy Nookara community API retired: use the new ID-based Ember block with instance URL, server ID and channel ID.');
       const needScope = this._bfScopeFor(path, method);
       if (needScope) this._requireScope(needScope);
       else if (!this._token && method !== 'GET') throw new Error('Not logged in');
@@ -6935,7 +6935,7 @@
         const data = await this._bfRequest(`/chat/game/channels/${encodeURIComponent(c.cid)}/console`, 'POST', { command: bfString(COMMAND) });
         this._gameOutput = Array.isArray(data.output) ? data.output.join('\n') : bfString(data.output || '');
       } catch (error) {
-        if (error.message === 'console_needs_bonfire') throw new Error('Console commands only work from the Nookara website or the Bonfire app, not from a project token.');
+        if (error.message === 'console_needs_bonfire') throw new Error('Console commands only work from the Nookara website or the Ember app, not from a project token.');
         throw error;
       }
     },
@@ -7550,9 +7550,9 @@
   Object.assign(VeloraExtension.prototype, {
     _instanceUrlOrigin(value) {
       let url;
-      try { url = new URL(bfString(value).trim()); } catch { throw new Error('Invalid Bonfire server URL.'); }
+      try { url = new URL(bfString(value).trim()); } catch { throw new Error('Invalid Ember server URL.'); }
       if (url.username || url.password || (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === 'localhost'))) {
-        throw new Error('Bonfire servers require HTTPS (HTTP is allowed only on localhost).');
+        throw new Error('Ember servers require HTTPS (HTTP is allowed only on localhost).');
       }
       return url.origin;
     },
@@ -7635,7 +7635,7 @@
       try { return this._instances.get(this._instanceKey(value)) || null; } catch { return null; }
     },
     async _instanceRequest(state, path, method = 'GET', body = null) {
-      if (this._instances.get(state.key) !== state || !state.session) throw new Error('Bonfire server disconnected.');
+      if (this._instances.get(state.key) !== state || !state.session) throw new Error('Ember server disconnected.');
       try { return await this._instanceFetch(state.origin, '/api/v1' + path, method, body, state.session); }
       catch (error) {
         if (error.status === 401) { this._instanceSigningKey = null; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'error', error.message); }
@@ -7675,7 +7675,7 @@
       let d;
       try { d = await this._instanceFetch(origin, '/.well-known/bonfire'); }
       catch (error) { if (error.status !== 404) throw error; d = await this._instanceFetch(origin, '/.well-known/ember'); }
-      if (!['bonfire-server', 'ember-server'].includes(d.software) || d.protocol !== 1) throw new Error('Unsupported Bonfire server.');
+      if (!['bonfire-server', 'ember-server'].includes(d.software) || d.protocol !== 1) throw new Error('Unsupported Ember server.');
       if (d.accounts_mode === 'nookara') d = { ...d, accounts_mode: 'velora' };
       this._hsLearn(origin, d);
       return d;
@@ -7710,7 +7710,7 @@
           if (!data.token || data.token === this._token || data.aud !== origin) throw new Error('Invalid instance token response.');
           auth = await this._instanceFetch(origin, '/api/v1/auth/velora', 'POST', { token: data.token });
         }
-        if (this._instances.get(key) !== state || state.cancelled) throw new Error('Bonfire connection cancelled.');
+        if (this._instances.get(key) !== state || state.cancelled) throw new Error('Ember connection cancelled.');
         if (!auth.session || auth.session === this._token || !auth.user) throw new Error('Invalid instance session response.');
         state.session = auth.session;
         state.user = auth.user;
@@ -7738,7 +7738,7 @@
     async _instanceDetail(state) {
       if (state.pending) throw new Error('Community join request is pending approval.');
       const sid = state.community?.sid;
-      if (!sid) throw new Error('This Bonfire server has no community yet.');
+      if (!sid) throw new Error('This Ember server has no community yet.');
       const detail = await this._instanceRequest(state, `/servers/${encodeURIComponent(sid)}`);
       state.community = detail.server;
       state.channels = new Map((detail.channels || []).map(channel => [channel.cid, channel]));
@@ -7942,7 +7942,7 @@
       if (!ref) throw new Error('Enter a username.');
       if (INSTANCE_UID.test(ref)) return ref;
       const sid = state.community?.sid;
-      if (!sid) throw new Error('This Bonfire server has no community yet.');
+      if (!sid) throw new Error('This Ember server has no community yet.');
       const found = (await this._instanceRequest(state, `/servers/${encodeURIComponent(sid)}/members`)).members.find(member => bfString(member.username).toLowerCase() === ref.toLowerCase());
       if (!found) throw new Error('member_not_found');
       return found.id;
@@ -7965,7 +7965,7 @@
     },
     _instanceSid(state) {
       if (state.pending) throw new Error('Community join request is pending approval.');
-      if (!state.community?.sid) throw new Error('This Bonfire server has no community yet.');
+      if (!state.community?.sid) throw new Error('This Ember server has no community yet.');
       return encodeURIComponent(state.community.sid);
     },
     // public facts about a server (discovery + instance info); uses the session when connected so admins also see the update status
@@ -8551,7 +8551,7 @@
       const state = await this._instanceEnsure(URL);
       if (!state.velora) throw new Error('gallery_needs_velora_account');
       const sid = state.community?.sid;
-      if (!sid) throw new Error('This Bonfire server has no community yet.');
+      if (!sid) throw new Error('This Ember server has no community yet.');
       const ticket = await this._bfRequest(`/bonfire/bots/gallery/${encodeURIComponent(bfString(BOT).trim())}/ticket`, 'POST', { instance: state.origin });
       await this._instanceRequest(state, '/bots/gallery/add', 'POST', { ticket: ticket.ticket, sid });
       state.detailAt = 0;
@@ -8577,7 +8577,7 @@
     biWebhook({ TEXT, WEBHOOK_URL }) {
       const url = new URL(bfString(WEBHOOK_URL).trim());
       const origin = this._instanceOrigin(url.href);
-      if (!/^\/api\/v1\/webhooks\/[^/]+\/[^/]+$/.test(url.pathname)) throw new Error('Invalid Bonfire webhook URL.');
+      if (!/^\/api\/v1\/webhooks\/[^/]+\/[^/]+$/.test(url.pathname)) throw new Error('Invalid Ember webhook URL.');
       return this._instanceFetch(origin, url.pathname + url.search, 'POST', { content: bfString(TEXT) });
     },
     extensionVersion() { return EXTENSION_VERSION; },
@@ -8726,7 +8726,7 @@
       return JSON.stringify(Object.keys(users).filter(user => users[user] > now));
     });
     reroute('bfJoinVoiceChannel', async function () {
-      throw new Error('Voice on Bonfire servers runs over the server\'s own connection, which this extension can\'t join yet. Use the Bonfire app, or "voice channel info" for the details.');
+      throw new Error('Voice on Ember servers runs over the server\'s own connection, which this extension can\'t join yet. Use the Ember app, or "voice channel info" for the details.');
     });
 
     // hats: answered from the connected servers only (never any network)
@@ -8766,7 +8766,7 @@
         const data = await this._bfApi(d, `/game/channels/${encodeURIComponent(c.cid)}/console`, 'POST', { command: bfString(COMMAND) });
         this._gameOutput = Array.isArray(data.output) ? data.output.join('\n') : bfString(data.output || '');
       } catch (error) {
-        if (error.message === 'console_needs_bonfire') throw new Error('Console commands only work from the Nookara website or the Bonfire app, not from a project token.');
+        if (error.message === 'console_needs_bonfire') throw new Error('Console commands only work from the Nookara website or the Ember app, not from a project token.');
         throw error;
       }
     };
@@ -9449,6 +9449,31 @@
       return JSON.stringify(out);
     },
   });
+
+  // Bonfire is Ember now. Only what people read changes: block text, section labels, tooltips, menu display text. Opcodes,
+  // argument names, menu values and the extension id stay, so old projects load. Earlier layers still find their own labels
+  // by the old words, which is why this runs last.
+  const emberWords = text => typeof text === 'string' ? text.replace(/\bBonfire\b/g, 'Ember') : text;
+  const emberInfo = VeloraExtension.prototype.getInfo;
+  VeloraExtension.prototype.getInfo = function () {
+    const info = emberInfo.call(this);
+    for (const block of info.blocks) {
+      if (!block || typeof block !== 'object') continue;
+      block.text = emberWords(block.text);
+      if (block.tooltip) block.tooltip = emberWords(block.tooltip);
+    }
+    for (const menu of Object.values(info.menus || {})) {
+      const items = Array.isArray(menu) ? menu : menu?.items;
+      if (!Array.isArray(items)) continue;
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (typeof item === 'string' && /\bBonfire\b/.test(item)) items[i] = { text: emberWords(item), value: item };
+        else if (item && typeof item === 'object' && typeof item.text === 'string') item.text = emberWords(item.text);
+      }
+    }
+    if (this._paletteReasons19) for (const key of Object.keys(this._paletteReasons19)) this._paletteReasons19[key] = emberWords(this._paletteReasons19[key]);
+    return info;
+  };
 
   // A synchronous throw (e.g. 'Not logged in') can kill the block's thread without ever reporting
   // the error, leaving the block stuck "running". Rejected promises are always reported, so turn

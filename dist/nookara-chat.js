@@ -87,7 +87,7 @@
           { opcode: 'biConnectionState', blockType: Scratch.BlockType.REPORTER, text: 'connection status of [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'biConnectionError', blockType: Scratch.BlockType.REPORTER, text: 'connection error of [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'biWhenState', blockType: Scratch.BlockType.HAT, text: 'when [URL] is [STATE]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'connected', menu: 'biConnectionStates' } }, isEdgeActivated: false },
-          { opcode: 'biConnect', blockType: Scratch.BlockType.COMMAND, text: 'connect to Bonfire server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } }, hideFromPalette: true },
+          { opcode: 'biConnect', blockType: Scratch.BlockType.COMMAND, text: 'connect to Ember server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } }, hideFromPalette: true },
           { opcode: 'biConnectLocal', blockType: Scratch.BlockType.COMMAND, text: 'connect to [URL] as [USERNAME] password [PASSWORD]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PASSWORD: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
           { opcode: 'biRegister', blockType: Scratch.BlockType.COMMAND, text: 'register on [URL] as [USERNAME] password [PASSWORD]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PASSWORD: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
           { opcode: 'biDisconnect', blockType: Scratch.BlockType.COMMAND, text: 'disconnect from [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
@@ -256,7 +256,7 @@
           { opcode: 'biRemoveBot', blockType: Scratch.BlockType.COMMAND, text: 'remove bot [BOT] from [URL]', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
           { opcode: 'biAddGalleryBotIds', blockType: Scratch.BlockType.COMMAND, text: 'add gallery bot [BOT] to the community on instance [URL] server ID [SERVER]', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
           { opcode: 'biAddGalleryBot', blockType: Scratch.BlockType.COMMAND, text: 'add bot [BOT] from the gallery to [URL]', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { blockType: Scratch.BlockType.LABEL, text: 'Bonfire bot DMs (Nookara)' },
+          { blockType: Scratch.BlockType.LABEL, text: 'Ember bot DMs (Nookara)' },
           { opcode: 'biOpenBotDm', blockType: Scratch.BlockType.COMMAND, text: 'open DM with user [ID] as bot [TOKEN]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
           { opcode: 'biSendBotDm', blockType: Scratch.BlockType.COMMAND, text: 'send DM [TEXT] to user [ID] as bot [TOKEN]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
           { opcode: 'biSendBotDmChannel', blockType: Scratch.BlockType.COMMAND, text: 'send DM [TEXT] in DM channel [CHANNEL] as bot [TOKEN]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
@@ -3787,7 +3787,7 @@
         const data = await this._bfRequest(`/chat/game/channels/${encodeURIComponent(c.cid)}/console`, 'POST', { command: bfString(COMMAND) });
         this._gameOutput = Array.isArray(data.output) ? data.output.join('\n') : bfString(data.output || '');
       } catch (error) {
-        if (error.message === 'console_needs_bonfire') throw new Error('Console commands only work from the Nookara website or the Bonfire app, not from a project token.');
+        if (error.message === 'console_needs_bonfire') throw new Error('Console commands only work from the Nookara website or the Ember app, not from a project token.');
         throw error;
       }
     },
@@ -4115,9 +4115,9 @@
   Object.assign(NookaraExtension.prototype, {
     _instanceUrlOrigin(value) {
       let url;
-      try { url = new URL(bfString(value).trim()); } catch { throw new Error('Invalid Bonfire server URL.'); }
+      try { url = new URL(bfString(value).trim()); } catch { throw new Error('Invalid Ember server URL.'); }
       if (url.username || url.password || (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === 'localhost'))) {
-        throw new Error('Bonfire servers require HTTPS (HTTP is allowed only on localhost).');
+        throw new Error('Ember servers require HTTPS (HTTP is allowed only on localhost).');
       }
       return url.origin;
     },
@@ -4200,7 +4200,7 @@
       try { return this._instances.get(this._instanceKey(value)) || null; } catch { return null; }
     },
     async _instanceRequest(state, path, method = 'GET', body = null) {
-      if (this._instances.get(state.key) !== state || !state.session) throw new Error('Bonfire server disconnected.');
+      if (this._instances.get(state.key) !== state || !state.session) throw new Error('Ember server disconnected.');
       try { return await this._instanceFetch(state.origin, '/api/v1' + path, method, body, state.session); }
       catch (error) {
         if (error.status === 401) { this._instanceSigningKey = null; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'error', error.message); }
@@ -4240,7 +4240,7 @@
       let d;
       try { d = await this._instanceFetch(origin, '/.well-known/bonfire'); }
       catch (error) { if (error.status !== 404) throw error; d = await this._instanceFetch(origin, '/.well-known/ember'); }
-      if (!['bonfire-server', 'ember-server'].includes(d.software) || d.protocol !== 1) throw new Error('Unsupported Bonfire server.');
+      if (!['bonfire-server', 'ember-server'].includes(d.software) || d.protocol !== 1) throw new Error('Unsupported Ember server.');
       if (d.accounts_mode === 'nookara') d = { ...d, accounts_mode: 'velora' };
       this._hsLearn(origin, d);
       return d;
@@ -4275,7 +4275,7 @@
           if (!data.token || data.token === this._token || data.aud !== origin) throw new Error('Invalid instance token response.');
           auth = await this._instanceFetch(origin, '/api/v1/auth/velora', 'POST', { token: data.token });
         }
-        if (this._instances.get(key) !== state || state.cancelled) throw new Error('Bonfire connection cancelled.');
+        if (this._instances.get(key) !== state || state.cancelled) throw new Error('Ember connection cancelled.');
         if (!auth.session || auth.session === this._token || !auth.user) throw new Error('Invalid instance session response.');
         state.session = auth.session;
         state.user = auth.user;
@@ -4303,7 +4303,7 @@
     async _instanceDetail(state) {
       if (state.pending) throw new Error('Community join request is pending approval.');
       const sid = state.community?.sid;
-      if (!sid) throw new Error('This Bonfire server has no community yet.');
+      if (!sid) throw new Error('This Ember server has no community yet.');
       const detail = await this._instanceRequest(state, `/servers/${encodeURIComponent(sid)}`);
       state.community = detail.server;
       state.channels = new Map((detail.channels || []).map(channel => [channel.cid, channel]));
@@ -4507,7 +4507,7 @@
       if (!ref) throw new Error('Enter a username.');
       if (INSTANCE_UID.test(ref)) return ref;
       const sid = state.community?.sid;
-      if (!sid) throw new Error('This Bonfire server has no community yet.');
+      if (!sid) throw new Error('This Ember server has no community yet.');
       const found = (await this._instanceRequest(state, `/servers/${encodeURIComponent(sid)}/members`)).members.find(member => bfString(member.username).toLowerCase() === ref.toLowerCase());
       if (!found) throw new Error('member_not_found');
       return found.id;
@@ -4530,7 +4530,7 @@
     },
     _instanceSid(state) {
       if (state.pending) throw new Error('Community join request is pending approval.');
-      if (!state.community?.sid) throw new Error('This Bonfire server has no community yet.');
+      if (!state.community?.sid) throw new Error('This Ember server has no community yet.');
       return encodeURIComponent(state.community.sid);
     },
     // public facts about a server (discovery + instance info); uses the session when connected so admins also see the update status
@@ -5107,7 +5107,7 @@
       const state = await this._instanceEnsure(URL);
       if (!state.velora) throw new Error('gallery_needs_velora_account');
       const sid = state.community?.sid;
-      if (!sid) throw new Error('This Bonfire server has no community yet.');
+      if (!sid) throw new Error('This Ember server has no community yet.');
       const ticket = await this._bfRequest(`/bonfire/bots/gallery/${encodeURIComponent(bfString(BOT).trim())}/ticket`, 'POST', { instance: state.origin });
       await this._instanceRequest(state, '/bots/gallery/add', 'POST', { ticket: ticket.ticket, sid });
       state.detailAt = 0;
@@ -5132,7 +5132,7 @@
     biWebhook({ TEXT, WEBHOOK_URL }) {
       const url = new URL(bfString(WEBHOOK_URL).trim());
       const origin = this._instanceOrigin(url.href);
-      if (!/^\/api\/v1\/webhooks\/[^/]+\/[^/]+$/.test(url.pathname)) throw new Error('Invalid Bonfire webhook URL.');
+      if (!/^\/api\/v1\/webhooks\/[^/]+\/[^/]+$/.test(url.pathname)) throw new Error('Invalid Ember webhook URL.');
       return this._instanceFetch(origin, url.pathname + url.search, 'POST', { content: bfString(TEXT) });
     },
     serialize() { return { instances: [...this._instanceURLs] }; },
@@ -5313,7 +5313,7 @@
         const data = await this._bfApi(d, `/game/channels/${encodeURIComponent(c.cid)}/console`, 'POST', { command: bfString(COMMAND) });
         this._gameOutput = Array.isArray(data.output) ? data.output.join('\n') : bfString(data.output || '');
       } catch (error) {
-        if (error.message === 'console_needs_bonfire') throw new Error('Console commands only work from the Nookara website or the Bonfire app, not from a project token.');
+        if (error.message === 'console_needs_bonfire') throw new Error('Console commands only work from the Nookara website or the Ember app, not from a project token.');
         throw error;
       }
     };

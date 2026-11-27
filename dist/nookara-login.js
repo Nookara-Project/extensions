@@ -279,7 +279,7 @@
     }
     _scopeErrorFromData(data) {
       if (data && data.error === 'server_read_only') {
-        return new Error(`That Nookara community is read-only now${data.moved_to ? ' and has moved to ' + data.moved_to : ''}. Communities live on Bonfire servers: use the server's URL (like https://chat.ikelene.net) instead.`);
+        return new Error(`That Nookara community is read-only now${data.moved_to ? ' and has moved to ' + data.moved_to : ''}. Communities live on Ember servers: use the server's URL (like https://chat.ikelene.net) instead.`);
       }
       if (data && (data.error === 'scope_disabled' || data.disabled_by_admin)) {
         const name = SCOPE_NAMES[data.required_scope] || 'This feature';
@@ -777,7 +777,7 @@
       return 0;
     },
     async _bfRequest(path, method = 'GET', body = null, form = null) {
-      if (BF_DEPRECATED_ROUTE.test(bfString(path).split('?')[0]) || /^\/chat\/game(\/|$)/.test(path)) throw new Error('Legacy Nookara community API retired: use the new ID-based Bonfire block with instance URL, server ID and channel ID.');
+      if (BF_DEPRECATED_ROUTE.test(bfString(path).split('?')[0]) || /^\/chat\/game(\/|$)/.test(path)) throw new Error('Legacy Nookara community API retired: use the new ID-based Ember block with instance URL, server ID and channel ID.');
       const needScope = this._bfScopeFor(path, method);
       if (needScope) this._requireScope(needScope);
       else if (!this._token && method !== 'GET') throw new Error('Not logged in');
