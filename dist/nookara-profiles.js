@@ -57,6 +57,7 @@
           { opcode: 'lookedUpIsPlaying', blockType: Scratch.BlockType.BOOLEAN, text: 'are they playing a game?' },
           { opcode: 'lookedUpPlaytime', blockType: Scratch.BlockType.REPORTER, text: 'their hours in [GAME]', arguments: { GAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'Five Nights at JARVIS' } } },
           { opcode: 'lookedUpGames', blockType: Scratch.BlockType.REPORTER, text: 'their games as JSON' },
+          { opcode: 'lookedUpAllGames', blockType: Scratch.BlockType.REPORTER, text: 'every game they play as JSON' },
           { blockType: Scratch.BlockType.LABEL, text: 'Arcade badges' },
           { opcode: 'lookedUpUnlockedBadges', blockType: Scratch.BlockType.REPORTER, text: 'their arcade badges as JSON' },
           { opcode: 'lookedUpUnlockedCount', blockType: Scratch.BlockType.REPORTER, text: 'their arcade badge count' },
@@ -231,7 +232,21 @@
     lookedUpGame()      { return this._lookedUpHF?.playing?.name || ''; }
     lookedUpGameIcon()  { return this._lookedUpHF?.playing?.icon || ''; }
     lookedUpIsPlaying() { return !!this._lookedUpHF?.playing; }
-    lookedUpPlaytime({ GAME }) { const g = this._hfGame(GAME); return g ? Math.round(g.seconds / 36) / 100 : 0; }
+    // (hours in the launcher and outside it, added up)
+    lookedUpPlaytime({ GAME }) {
+      const g = this._hfGame(GAME), name = Scratch.Cast.toString(g?.name ?? GAME).trim().toLowerCase();
+      const other = (this._lookedUpHF?.other_games || []).find(x => Scratch.Cast.toString(x.name).toLowerCase() === name);
+      return Math.round(((g?.seconds || 0) + (other?.seconds || 0)) / 36) / 100;
+    }
+    // the launcher's games and the ones Ember saved elsewhere, the same game once, most played first
+    lookedUpAllGames() {
+      const list = (this._lookedUpHF?.games || []).filter(g => g.seconds > 0).map(g => ({ id: g.id, name: g.name, icon: g.icon || '', hours: g.seconds / 3600, hyperfocus: true }));
+      for (const o of this._lookedUpHF?.other_games || []) {
+        const same = list.find(g => g.name.toLowerCase() === Scratch.Cast.toString(o.name).toLowerCase());
+        if (same) same.hours += o.seconds / 3600; else list.push({ id: o.id, name: o.name, icon: o.icon || '', hours: o.seconds / 3600, hyperfocus: false });
+      }
+      return JSON.stringify(list.sort((a, b) => b.hours - a.hours).map(g => ({ ...g, hours: Math.round(g.hours * 100) / 100 })));
+    }
     lookedUpGames()     { return JSON.stringify(this._lookedUpHF?.games || []); }
     // Badge Arcade. Profile badge positions: x = centre as a fraction (0-1) of the profile's
     // width, y = centre in pixels from the top of the profile, size = width/height in pixels.

@@ -610,9 +610,11 @@ ${cfg.core ? '' : `  const CORE_URL = '${coreUrl}';\n`}`;
   const split = body.indexOf('const EXT_ID');
   const before = body.slice(0, body.indexOf('\n', split) + 1);
   const after = body.slice(body.indexOf('\n', split) + 1);
-  const guard = cfg.core ? '' : `  // no core yet: every block says so, instead of a confusing 'not logged in'
-  for (const block of veloraExt.getInfo().blocks) {
-    if (!block?.opcode || block.blockType === Scratch.BlockType.HAT || block.blockType === Scratch.BlockType.EVENT) continue;
+  const free = Array.isArray(cfg.standalone) ? cfg.standalone : [];
+  for (const opcode of free) if (!parts.opcodes.has(opcode)) fail(`${key}: standalone block ${opcode} isnt in it`);
+  const guard = cfg.core || cfg.standalone === true ? '' : `  // no core yet: every block says so, instead of a confusing 'not logged in'
+${free.length ? `  const WITHOUT_CORE = ${lit(free)};\n` : ''}  for (const block of veloraExt.getInfo().blocks) {
+    if (!block?.opcode || block.blockType === Scratch.BlockType.HAT || block.blockType === Scratch.BlockType.EVENT${free.length ? ' || WITHOUT_CORE.includes(block.opcode)' : ''}) continue;
     const fn = veloraExt[block.opcode];
     veloraExt[block.opcode] = function (...args) { this._core(); return fn.apply(this, args); };
   }

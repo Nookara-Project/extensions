@@ -719,7 +719,7 @@
     }
   }
 
-  const EXTENSION_VERSION = '2.0.13';
+  const EXTENSION_VERSION = '2.2.0';
   // copy pasted from auth.js's SCOPES obj, gotta keep these two in sync by hand
   // since this file can't just require() the server code lol
   const SCOPES = {
@@ -777,7 +777,7 @@
       return 0;
     },
     async _bfRequest(path, method = 'GET', body = null, form = null) {
-      if (BF_DEPRECATED_ROUTE.test(bfString(path).split('?')[0]) || /^\/chat\/game(\/|$)/.test(path)) throw new Error('Legacy Nookara community API retired: use the new ID-based Ember block with instance URL, server ID and channel ID.');
+      if (BF_DEPRECATED_ROUTE.test(bfString(path).split('?')[0]) || /^\/chat\/game(\/|$)/.test(path)) throw new Error('Legacy Nookara community API retired: use the Ember blocks with a server ID and channel ID.');
       const needScope = this._bfScopeFor(path, method);
       if (needScope) this._requireScope(needScope);
       else if (!this._token && method !== 'GET') throw new Error('Not logged in');
@@ -817,6 +817,15 @@
     return /^\/(chat|im)(\/|$)/.test(Scratch.Cast.toString(path)) ? this._bfRequest(path, method, body) : bfOriginalCmd.call(this, path, method, body);
   };
   Object.assign(NookaraExtension.prototype, {
+    // signing out of Nookara forgets what the Nookara account could see
+    _hsReset() {
+      for (const [origin, hs] of this._hsSessions || []) {
+        if (!hs.velora) continue;
+        this._hsSessions.delete(origin);
+        for (const [sid, entry] of this._hsDir || []) if (entry.origin === origin) this._hsDir.delete(sid);
+      }
+      this._hsListed = []; this._hsScannedAt = 0; this._hsScanErrors = null; this._hsInvites = null;
+    },
     extensionVersion() { return EXTENSION_VERSION; },
   });
   const instanceValidate = NookaraExtension.prototype._validateSavedToken;
@@ -825,6 +834,7 @@
   };
   const instanceLogout = NookaraExtension.prototype.logout;
   NookaraExtension.prototype.logout = async function () {
+    this._hsReset();
     return instanceLogout.call(this);
   };
   const p19 = NookaraExtension.prototype;

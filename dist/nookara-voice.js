@@ -1,6 +1,6 @@
 // Name: Nookara Voice
 // ID: ikelenenookaravoice
-// Description: Voice rooms and calls for Nookara. Needs Nookara Login; voice channels on Ember servers also need Nookara Chat.
+// Description: Voice channels on Ember servers (needs Nookara Chat), and voice rooms and calls for Nookara (need Nookara Login).
 // By: Ikelene
 // License: MIT
 
@@ -54,7 +54,7 @@ this._vLeaveFlip = false;
     getInfo() {
       const blocks = [
           { blockType: Scratch.BlockType.LABEL, text: 'Events and permissions' },
-          { opcode: 'bfJoinVoiceChannel', blockType: Scratch.BlockType.COMMAND, text: 'join voice channel [CHANNEL] in server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfJoinVoiceChannel', blockType: Scratch.BlockType.COMMAND, text: 'join voice channel [CHANNEL] in server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfJoinCall', blockType: Scratch.BlockType.COMMAND, text: 'join call [ROOM]', arguments: { ROOM: { type: Scratch.ArgumentType.STRING, defaultValue: 'bfc_' } } },
           { blockType: Scratch.BlockType.LABEL, text: 'Calls' },
           { opcode: 'bfPostChatCalls', blockType: Scratch.BlockType.COMMAND, text: 'start call with options [OPTIONS]', arguments: { OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"to": "username"}' } } },
@@ -767,7 +767,7 @@ this._vLeaveFlip = false;
     };
   }
   // v1.9: existing project opcodes are the decentralized API. Resolution never connects.
-  const migrationError = detail => new Error(detail + ': use the connect block and the server ID / channel ID (or an instance-scoped block).');
+  const migrationError = detail => new Error(detail + ': use the server ID / channel ID.');
   const p19 = NookaraExtension.prototype;
   // Nookara continues to carry identity/presence/IM/DM-call events, never community chat.
   const identityEvents19 = p19._handleWS;
@@ -791,7 +791,7 @@ this._vLeaveFlip = false;
   p19._joinVoiceRoom = async function (room) {
     if (/^bf_/.test(room)) {
       const { state, channel } = await this._channel19(room.slice(3));
-      return this.bfJoinVoiceChannel({ SERVER: state.origin, CHANNEL: channel.cid });
+      return this.bfJoinVoiceChannel({ SERVER: state.sid, CHANNEL: channel.cid });
     }
     this._rtcLeave();
     return joinRoomVoice19.call(this, room);
@@ -817,8 +817,9 @@ this._vLeaveFlip = false;
   const veloraExt = new NookaraExtension(Scratch.vm.runtime);
 
   // no core yet: every block says so, instead of a confusing 'not logged in'
+  const WITHOUT_CORE = ['bfJoinVoiceChannel', 'leaveVoice', 'inVoice', 'voiceRoom', 'voicePeople', 'voiceEventUser', 'voiceMic', 'voiceMicOn', 'voiceMuteUser', 'voiceMyVolume', 'voiceSetVolume', 'voiceSetUserVolume', 'voiceUserVolume', 'voiceSpeaking', 'voiceUserSpeaking', 'voiceThreshold'];
   for (const block of veloraExt.getInfo().blocks) {
-    if (!block?.opcode || block.blockType === Scratch.BlockType.HAT || block.blockType === Scratch.BlockType.EVENT) continue;
+    if (!block?.opcode || block.blockType === Scratch.BlockType.HAT || block.blockType === Scratch.BlockType.EVENT || WITHOUT_CORE.includes(block.opcode)) continue;
     const fn = veloraExt[block.opcode];
     veloraExt[block.opcode] = function (...args) { this._core(); return fn.apply(this, args); };
   }

@@ -32,6 +32,11 @@ node check.js
 - `check.js` runs the blocks of the old extension and the split ones against the same fake server and compares results and requests. It also checks missing-core errors, load order, socket frames, logout and the project converter. Blocks that wait on a popup or a real socket reply are only checked to exist.
 - Commit the rebuilt `dist/` and `migrate/block-map.json`.
 
+## Nookara Chat signs people in itself (2.2.0)
+
+`nookara-chat.js` no longer needs the core. The "sign in to Ember" block takes a homeserver (or a handle like `alice@example.org`), shows that homeserver's own sign-in page, and the Ember blocks then work with that account, there and on other homeservers. The extension ids and every older block are unchanged: a project that signs in through Nookara Login runs as before. Nookara's own blocks (instant messages, friends, payments) still need the core, and say so.
+
+New blocks: sign in to Ember, sign out, signed in?, account property, my servers, and profile fields (set, delete, read one, all of a user's). "Games of a user" also lists games played outside Hyperfocus.
 ## Homeservers (2.0.13)
 
 Ember servers are communities on homeservers now. Every block that takes `[URL]` also takes one server of a homeserver: `slug@domain`, an invite page link (`https://domain/i/slug[/code]`) or an Ember link (`#/s/slug@domain/...`). A plain homeserver url still means its default server, so old projects run as before.

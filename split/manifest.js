@@ -113,7 +113,8 @@ const MODULES = {
   },
   voice: {
     id: 'ikelenenookaravoice', file: 'nookara-voice.js', name: 'Nookara Voice',
-    description: 'Voice rooms and calls for Nookara. Needs Nookara Login; voice channels on Ember servers also need Nookara Chat.',
+    description: 'Voice channels on Ember servers (needs Nookara Chat), and voice rooms and calls for Nookara (need Nookara Login).',
+    standalone: ['bfJoinVoiceChannel', 'leaveVoice', 'inVoice', 'voiceRoom', 'voicePeople', 'voiceEventUser', 'voiceMic', 'voiceMicOn', 'voiceMuteUser', 'voiceMyVolume', 'voiceSetVolume', 'voiceSetUserVolume', 'voiceUserVolume', 'voiceSpeaking', 'voiceUserSpeaking', 'voiceThreshold'],
     roots: ['_vReset', '_vIncoming', '_rtcLeave', '_rtcMessage'],
     binary: true,
     needsPeer: { chat: ['_channel19'] },
@@ -127,7 +128,8 @@ const MODULES = {
   },
   chat: {
     id: 'ikelenenookarachat', file: 'nookara-chat.js', name: 'Nookara Chat',
-    description: 'Ember servers, channels, messages, bots and game servers for Nookara. Needs Nookara Login.',
+    description: 'Ember servers, channels, messages, bots and game servers. Signs people in itself, with an account on any homeserver; blocks for Nookara itself need Nookara Login.',
+    standalone: true, // works without the core: a block that does need Nookara says so when it gets there
     roots: ['_bfInit', '_restoreInstances', '_disposeInstances', 'serialize', 'deserialize'],
     init: 'this._bfInit();',
     keepCtorEvents: true,
@@ -140,7 +142,8 @@ const MODULES = {
         this._instanceSigningKey = null;
         this._instanceSigningToken = null;
         this._bfMineAt = 0;
-        for (const state of this._instances.values()) if (state.velora) { state.cancelled = true; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'disconnected'); this._instances.delete(state.origin); }`,
+        for (const state of this._instances.values()) if (state.velora) { state.cancelled = true; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'disconnected'); this._instances.delete(state.key || state.origin); }
+        this._hsReset();`,
     },
   },
 };

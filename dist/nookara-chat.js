@@ -1,6 +1,6 @@
 // Name: Nookara Chat
 // ID: ikelenenookarachat
-// Description: Ember servers, channels, messages, bots and game servers for Nookara. Needs Nookara Login.
+// Description: Ember servers, channels, messages, bots and game servers. Signs people in itself, with an account on any homeserver; blocks for Nookara itself need Nookara Login.
 // By: Ikelene
 // License: MIT
 
@@ -63,206 +63,219 @@
           { opcode: 'lastMessageUser', blockType: Scratch.BlockType.REPORTER, text: 'last message sender', tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'lastMessageContent', blockType: Scratch.BlockType.REPORTER, text: 'last message text', tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'lastMessageUserJson', blockType: Scratch.BlockType.REPORTER, text: 'last message sender as JSON', tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatMyServers', blockType: Scratch.BlockType.REPORTER, text: 'my servers (old format) as JSON', tooltip: 'Connect to the server first, then use server and channel IDs.', hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Servers and channels' },
-          { opcode: 'chatMyServers', blockType: Scratch.BlockType.REPORTER, text: 'my servers as JSON', tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatJoinServer', blockType: Scratch.BlockType.COMMAND, text: 'join server [SERVER]', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatLeaveServer', blockType: Scratch.BlockType.COMMAND, text: 'leave server [SERVER]', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatChannels', blockType: Scratch.BlockType.REPORTER, text: 'channels in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatMembers', blockType: Scratch.BlockType.REPORTER, text: 'members in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatOnlineMembers', blockType: Scratch.BlockType.REPORTER, text: 'online members in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatIsMember', blockType: Scratch.BlockType.BOOLEAN, text: 'in server [SERVER]?', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatJoinServer', blockType: Scratch.BlockType.COMMAND, text: 'join server or invite [SERVER]', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatLeaveServer', blockType: Scratch.BlockType.COMMAND, text: 'leave server [SERVER]', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatChannels', blockType: Scratch.BlockType.REPORTER, text: 'channels in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatMembers', blockType: Scratch.BlockType.REPORTER, text: 'members in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatOnlineMembers', blockType: Scratch.BlockType.REPORTER, text: 'online members in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatIsMember', blockType: Scratch.BlockType.BOOLEAN, text: 'in server [SERVER]?', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           '---',
-          { opcode: 'chatSend', blockType: Scratch.BlockType.COMMAND, text: 'send [MSG] in channel [CHANNEL] of server [SERVER]', arguments: { MSG: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatMessages', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel [CHANNEL] of server [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatChannelLocked', blockType: Scratch.BlockType.BOOLEAN, text: 'is channel [CHANNEL] of server [SERVER] locked?', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatCanPost', blockType: Scratch.BlockType.BOOLEAN, text: 'can I post in channel [CHANNEL] of server [SERVER]?', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'whenChatMessage', blockType: Scratch.BlockType.HAT, text: 'when I get a message in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.', isEdgeActivated: false },
+          { opcode: 'chatSend', blockType: Scratch.BlockType.COMMAND, text: 'send [MSG] in channel [CHANNEL] of server [SERVER]', arguments: { MSG: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatMessages', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel [CHANNEL] of server [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatChannelLocked', blockType: Scratch.BlockType.BOOLEAN, text: 'is channel [CHANNEL] of server [SERVER] locked?', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatCanPost', blockType: Scratch.BlockType.BOOLEAN, text: 'can I post in channel [CHANNEL] of server [SERVER]?', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'whenChatMessage', blockType: Scratch.BlockType.HAT, text: 'when I get a message in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.', isEdgeActivated: false },
           { opcode: 'whenAnyChatMessage', blockType: Scratch.BlockType.HAT, text: 'when I get a message in any channel', tooltip: 'Connect to the server first, then use server and channel IDs.', isEdgeActivated: false },
           { opcode: 'chatLastMessage', blockType: Scratch.BlockType.REPORTER, text: 'last message [PROP]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, menu: 'chatMsgProps', defaultValue: 'text' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatTyping', blockType: Scratch.BlockType.COMMAND, text: 'show typing in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'chatTypingUsers', blockType: Scratch.BlockType.REPORTER, text: 'who is typing in channel [CHANNEL] of server [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatTyping', blockType: Scratch.BlockType.COMMAND, text: 'show typing in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'chatTypingUsers', blockType: Scratch.BlockType.REPORTER, text: 'who is typing in channel [CHANNEL] of server [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { blockType: Scratch.BlockType.LABEL, text: 'Ember account' },
+          { opcode: 'hsSignIn', blockType: Scratch.BlockType.COMMAND, text: 'sign in to Ember with homeserver [HOMESERVER]', arguments: { HOMESERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 'nookara.cc' } } },
+          { opcode: 'hsSignOut', blockType: Scratch.BlockType.COMMAND, text: 'sign out of Ember' },
+          { opcode: 'hsSignedIn', blockType: Scratch.BlockType.BOOLEAN, text: 'signed in to Ember?' },
+          { opcode: 'hsAccount', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of my Ember account', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'handle', menu: 'hsAccountProps' } } },
+          { blockType: Scratch.BlockType.LABEL, text: 'Ember profile fields' },
+          { opcode: 'hsSetField', blockType: Scratch.BlockType.COMMAND, text: 'set my profile field [KEY] to [VALUE]', arguments: { KEY: { type: Scratch.ArgumentType.STRING, defaultValue: 'favourite_game' }, VALUE: { type: Scratch.ArgumentType.STRING, defaultValue: 'chess' } } },
+          { opcode: 'hsDeleteField', blockType: Scratch.BlockType.COMMAND, text: 'delete my profile field [KEY]', arguments: { KEY: { type: Scratch.ArgumentType.STRING, defaultValue: 'favourite_game' } } },
+          { opcode: 'hsField', blockType: Scratch.BlockType.REPORTER, text: 'profile field [KEY] of [USER] (blank for me)', arguments: { KEY: { type: Scratch.ArgumentType.STRING, defaultValue: 'favourite_game' }, USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'hsFields', blockType: Scratch.BlockType.REPORTER, text: 'all profile fields of [USER] (blank for me)', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { blockType: Scratch.BlockType.LABEL, text: 'Ember servers: connect' },
+          { opcode: 'hsMyServers', blockType: Scratch.BlockType.REPORTER, text: 'my servers as JSON' },
+          { opcode: 'hsInviteServerId', blockType: Scratch.BlockType.REPORTER, text: 'server ID of invite [LINK]', arguments: { LINK: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://nookara.cc/i/vAkvrmUH' } } },
           { blockType: Scratch.BlockType.LABEL, text: 'Connecting' },
-          { opcode: 'biConnectInstance', blockType: Scratch.BlockType.COMMAND, text: 'connect to [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biDisconnectInstance', blockType: Scratch.BlockType.COMMAND, text: 'disconnect from instance [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } }, hideFromPalette: true },
-          { opcode: 'biConnectionState', blockType: Scratch.BlockType.REPORTER, text: 'connection status of [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biConnectionError', blockType: Scratch.BlockType.REPORTER, text: 'connection error of [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biWhenState', blockType: Scratch.BlockType.HAT, text: 'when [URL] is [STATE]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'connected', menu: 'biConnectionStates' } }, isEdgeActivated: false },
-          { opcode: 'biConnect', blockType: Scratch.BlockType.COMMAND, text: 'connect to Ember server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } }, hideFromPalette: true },
-          { opcode: 'biConnectLocal', blockType: Scratch.BlockType.COMMAND, text: 'connect to [URL] as [USERNAME] password [PASSWORD]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PASSWORD: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
-          { opcode: 'biRegister', blockType: Scratch.BlockType.COMMAND, text: 'register on [URL] as [USERNAME] password [PASSWORD]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PASSWORD: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
-          { opcode: 'biDisconnect', blockType: Scratch.BlockType.COMMAND, text: 'disconnect from [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biConnected', blockType: Scratch.BlockType.BOOLEAN, text: 'connected to [URL]?', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biMyInstances', blockType: Scratch.BlockType.REPORTER, text: 'my saved servers as JSON' },
-          { opcode: 'biSaveInstance', blockType: Scratch.BlockType.COMMAND, text: 'save server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biForgetInstance', blockType: Scratch.BlockType.COMMAND, text: 'remove saved server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'biConnectInstance', blockType: Scratch.BlockType.COMMAND, text: 'connect to server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biDisconnectInstance', blockType: Scratch.BlockType.COMMAND, text: 'disconnect from server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biConnectionState', blockType: Scratch.BlockType.REPORTER, text: 'connection status of server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biConnectionError', blockType: Scratch.BlockType.REPORTER, text: 'connection error of server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biWhenState', blockType: Scratch.BlockType.HAT, text: 'when server [URL] is [STATE]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'connected', menu: 'biConnectionStates' } }, isEdgeActivated: false },
+          { opcode: 'biConnect', blockType: Scratch.BlockType.COMMAND, text: 'connect to server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biConnectLocal', blockType: Scratch.BlockType.COMMAND, text: 'sign in to homeserver [URL] as [USERNAME] password [PASSWORD]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat.example.org' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PASSWORD: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'biRegister', blockType: Scratch.BlockType.COMMAND, text: 'register on homeserver [URL] as [USERNAME] password [PASSWORD]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat.example.org' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PASSWORD: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'biDisconnect', blockType: Scratch.BlockType.COMMAND, text: 'disconnect from server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biConnected', blockType: Scratch.BlockType.BOOLEAN, text: 'connected to server [URL]?', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biMyInstances', blockType: Scratch.BlockType.REPORTER, text: 'my homeservers as JSON', hideFromPalette: true },
+          { opcode: 'biSaveInstance', blockType: Scratch.BlockType.COMMAND, text: 'save homeserver [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat.example.org' } }, hideFromPalette: true },
+          { opcode: 'biForgetInstance', blockType: Scratch.BlockType.COMMAND, text: 'remove saved homeserver [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat.example.org' } }, hideFromPalette: true },
           { opcode: 'biConnectedList', blockType: Scratch.BlockType.REPORTER, text: 'connected servers as JSON' },
           { opcode: 'biHostedServers', blockType: Scratch.BlockType.REPORTER, text: 'my hosted servers as JSON' },
           { opcode: 'biDirectory', blockType: Scratch.BlockType.REPORTER, text: 'search servers [QUERY] page [PAGE] as JSON', arguments: { QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PAGE: { type: Scratch.ArgumentType.STRING, defaultValue: '1' } } },
           { blockType: Scratch.BlockType.LABEL, text: 'Server info' },
-          { opcode: 'biAbout', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'name', menu: 'biInstanceProps' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biHasFeature', blockType: Scratch.BlockType.BOOLEAN, text: 'does [URL] have [FEATURE]?', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, FEATURE: { type: Scratch.ArgumentType.STRING, defaultValue: 'voice', menu: 'biFeatures' } } },
-          { opcode: 'biServerName', blockType: Scratch.BlockType.REPORTER, text: 'name of [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biMyId', blockType: Scratch.BlockType.REPORTER, text: 'my id on [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biVoiceInfoIds', blockType: Scratch.BlockType.REPORTER, text: 'voice channel info for [CHANNEL] on instance [URL] server ID [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biVoiceInfo', blockType: Scratch.BlockType.REPORTER, text: 'voice channel [CHANNEL] on [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'Voice' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'biAbout', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of server [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'name', menu: 'biInstanceProps' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biHasFeature', blockType: Scratch.BlockType.BOOLEAN, text: 'does server [URL] have [FEATURE]?', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, FEATURE: { type: Scratch.ArgumentType.STRING, defaultValue: 'voice', menu: 'biFeatures' } } },
+          { opcode: 'biServerName', blockType: Scratch.BlockType.REPORTER, text: 'name of server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biMyId', blockType: Scratch.BlockType.REPORTER, text: 'my id in server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biVoiceInfoIds', blockType: Scratch.BlockType.REPORTER, text: 'voice channel info for [CHANNEL] in server ID [SERVER] (or [URL]) as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biVoiceInfo', blockType: Scratch.BlockType.REPORTER, text: 'voice channel [CHANNEL] in server [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'Voice' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biServers', blockType: Scratch.BlockType.REPORTER, text: 'my servers on the homeserver of server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biCommunityIds', blockType: Scratch.BlockType.REPORTER, text: 'details of server ID [SERVER] (or [URL]) as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Server' },
-          { opcode: 'biServers', blockType: Scratch.BlockType.REPORTER, text: 'servers on [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biCommunityIds', blockType: Scratch.BlockType.REPORTER, text: 'community details of instance [URL] server ID [SERVER] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biCommunity', blockType: Scratch.BlockType.REPORTER, text: 'server info of [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biJoinIds', blockType: Scratch.BlockType.COMMAND, text: 'join the community on instance [URL] server ID [SERVER]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biJoin', blockType: Scratch.BlockType.COMMAND, text: 'join [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biPendingIds', blockType: Scratch.BlockType.BOOLEAN, text: 'join request pending on instance [URL] server ID [SERVER]?', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biPending', blockType: Scratch.BlockType.BOOLEAN, text: 'join request waiting on [URL]?', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biLeaveIds', blockType: Scratch.BlockType.COMMAND, text: 'leave the community on instance [URL] server ID [SERVER]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biLeave', blockType: Scratch.BlockType.COMMAND, text: 'leave [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biMembersIds', blockType: Scratch.BlockType.REPORTER, text: 'members of instance [URL] server ID [SERVER] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biMembers', blockType: Scratch.BlockType.REPORTER, text: 'members of [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biRolesIds', blockType: Scratch.BlockType.REPORTER, text: 'roles of instance [URL] server ID [SERVER] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biRoles', blockType: Scratch.BlockType.REPORTER, text: 'roles of [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biPermissionsIds', blockType: Scratch.BlockType.REPORTER, text: 'my permission mask on instance [URL] server ID [SERVER]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biPermissions', blockType: Scratch.BlockType.REPORTER, text: 'my permissions on [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biHasPermissionIds', blockType: Scratch.BlockType.BOOLEAN, text: 'I have permission [PERMISSION] in channel ID [CHANNEL] on instance [URL] server ID [SERVER]?', arguments: { PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'SEND', menu: 'bfPermissions' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biHasPermission', blockType: Scratch.BlockType.BOOLEAN, text: 'can I [PERMISSION] in channel [CHANNEL] on [URL]?', arguments: { PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'SEND', menu: 'bfPermissions' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biSetRoleIds', blockType: Scratch.BlockType.COMMAND, text: '[ACTION] role [ROLE] for member [USER] on instance [URL] server ID [SERVER]', arguments: { ACTION: { type: Scratch.ArgumentType.STRING, defaultValue: 'add', menu: 'biRoleActions' }, ROLE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biSetRole', blockType: Scratch.BlockType.COMMAND, text: '[ACTION] role [ROLE] for [USER] on [URL]', arguments: { ACTION: { type: Scratch.ArgumentType.STRING, defaultValue: 'add', menu: 'biRoleActions' }, ROLE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biKickIds', blockType: Scratch.BlockType.COMMAND, text: 'kick member [USER] from instance [URL] server ID [SERVER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biKick', blockType: Scratch.BlockType.COMMAND, text: 'kick [USER] from [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biBanIds', blockType: Scratch.BlockType.COMMAND, text: 'ban member [USER] from instance [URL] server ID [SERVER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biBan', blockType: Scratch.BlockType.COMMAND, text: 'ban [USER] from [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biUnbanIds', blockType: Scratch.BlockType.COMMAND, text: 'unban [USER] on instance [URL] server ID [SERVER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biUnban', blockType: Scratch.BlockType.COMMAND, text: 'unban [USER] on [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biJoinRequestsIds', blockType: Scratch.BlockType.REPORTER, text: 'pending join requests on instance [URL] server ID [SERVER] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biJoinRequests', blockType: Scratch.BlockType.REPORTER, text: 'join requests on [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biAcceptRequestIds', blockType: Scratch.BlockType.COMMAND, text: 'accept join request from [USER] on instance [URL] server ID [SERVER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biAcceptRequest', blockType: Scratch.BlockType.COMMAND, text: 'accept join request from [USER] on [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biDenyRequestIds', blockType: Scratch.BlockType.COMMAND, text: 'deny join request from [USER] on instance [URL] server ID [SERVER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biDenyRequest', blockType: Scratch.BlockType.COMMAND, text: 'deny join request from [USER] on [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biCreateInviteIds', blockType: Scratch.BlockType.REPORTER, text: 'create invite on instance [URL] server ID [SERVER] expires in [SECONDS] seconds (0 = never) max uses [USES] (0 = unlimited)', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SECONDS: { type: Scratch.ArgumentType.STRING, defaultValue: '0' }, USES: { type: Scratch.ArgumentType.STRING, defaultValue: '0' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
+          { opcode: 'biCommunity', blockType: Scratch.BlockType.REPORTER, text: 'info of server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biJoinIds', blockType: Scratch.BlockType.COMMAND, text: 'join server ID [SERVER] (or [URL])', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biJoin', blockType: Scratch.BlockType.COMMAND, text: 'join server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biPendingIds', blockType: Scratch.BlockType.BOOLEAN, text: 'join request pending in server ID [SERVER] (or [URL])?', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biPending', blockType: Scratch.BlockType.BOOLEAN, text: 'join request waiting in server [URL]?', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biLeaveIds', blockType: Scratch.BlockType.COMMAND, text: 'leave server ID [SERVER] (or [URL])', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biLeave', blockType: Scratch.BlockType.COMMAND, text: 'leave server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biMembersIds', blockType: Scratch.BlockType.REPORTER, text: 'members of server ID [SERVER] (or [URL]) as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biMembers', blockType: Scratch.BlockType.REPORTER, text: 'members of server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biRolesIds', blockType: Scratch.BlockType.REPORTER, text: 'roles of server ID [SERVER] (or [URL]) as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biRoles', blockType: Scratch.BlockType.REPORTER, text: 'roles of server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biPermissionsIds', blockType: Scratch.BlockType.REPORTER, text: 'my permission mask in server ID [SERVER] (or [URL])', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biPermissions', blockType: Scratch.BlockType.REPORTER, text: 'my permissions in server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biHasPermissionIds', blockType: Scratch.BlockType.BOOLEAN, text: 'I have permission [PERMISSION] in channel ID [CHANNEL] in server ID [SERVER] (or [URL])?', arguments: { PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'SEND', menu: 'bfPermissions' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biHasPermission', blockType: Scratch.BlockType.BOOLEAN, text: 'can I [PERMISSION] in channel [CHANNEL] in server [URL]?', arguments: { PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'SEND', menu: 'bfPermissions' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biSetRoleIds', blockType: Scratch.BlockType.COMMAND, text: '[ACTION] role [ROLE] for member [USER] in server ID [SERVER] (or [URL])', arguments: { ACTION: { type: Scratch.ArgumentType.STRING, defaultValue: 'add', menu: 'biRoleActions' }, ROLE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biSetRole', blockType: Scratch.BlockType.COMMAND, text: '[ACTION] role [ROLE] for [USER] in server [URL]', arguments: { ACTION: { type: Scratch.ArgumentType.STRING, defaultValue: 'add', menu: 'biRoleActions' }, ROLE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biKickIds', blockType: Scratch.BlockType.COMMAND, text: 'kick member [USER] from server ID [SERVER] (or [URL])', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biKick', blockType: Scratch.BlockType.COMMAND, text: 'kick [USER] from server [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biBanIds', blockType: Scratch.BlockType.COMMAND, text: 'ban member [USER] from server ID [SERVER] (or [URL])', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biBan', blockType: Scratch.BlockType.COMMAND, text: 'ban [USER] from server [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biUnbanIds', blockType: Scratch.BlockType.COMMAND, text: 'unban [USER] in server ID [SERVER] (or [URL])', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biUnban', blockType: Scratch.BlockType.COMMAND, text: 'unban [USER] in server [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biJoinRequestsIds', blockType: Scratch.BlockType.REPORTER, text: 'pending join requests in server ID [SERVER] (or [URL]) as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biJoinRequests', blockType: Scratch.BlockType.REPORTER, text: 'join requests in server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biAcceptRequestIds', blockType: Scratch.BlockType.COMMAND, text: 'accept join request from [USER] in server ID [SERVER] (or [URL])', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biAcceptRequest', blockType: Scratch.BlockType.COMMAND, text: 'accept join request from [USER] in server [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biDenyRequestIds', blockType: Scratch.BlockType.COMMAND, text: 'deny join request from [USER] in server ID [SERVER] (or [URL])', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biDenyRequest', blockType: Scratch.BlockType.COMMAND, text: 'deny join request from [USER] in server [URL]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biCreateInviteIds', blockType: Scratch.BlockType.REPORTER, text: 'create invite in server ID [SERVER] (or [URL]) expires in [SECONDS] seconds (0 = never) max uses [USES] (0 = unlimited)', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SECONDS: { type: Scratch.ArgumentType.STRING, defaultValue: '0' }, USES: { type: Scratch.ArgumentType.STRING, defaultValue: '0' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Invites' },
-          { opcode: 'biCreateInvite', blockType: Scratch.BlockType.REPORTER, text: 'create invite on [URL] lasting [SECONDS] seconds with [USES] uses (0 = no limit)', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SECONDS: { type: Scratch.ArgumentType.STRING, defaultValue: '0' }, USES: { type: Scratch.ArgumentType.STRING, defaultValue: '0' } } },
-          { opcode: 'biInviteLink', blockType: Scratch.BlockType.REPORTER, text: 'link for invite [CODE] on [URL]', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biInviteInfo', blockType: Scratch.BlockType.REPORTER, text: 'invite [CODE] on [URL] as JSON', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biJoinInvite', blockType: Scratch.BlockType.COMMAND, text: 'join with invite [CODE] on [URL]', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biInvitesIds', blockType: Scratch.BlockType.REPORTER, text: 'invites of instance [URL] server ID [SERVER] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biInvites', blockType: Scratch.BlockType.REPORTER, text: 'invites on [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biDeleteInviteIds', blockType: Scratch.BlockType.COMMAND, text: 'delete invite [CODE] on instance [URL] server ID [SERVER]', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biDeleteInvite', blockType: Scratch.BlockType.COMMAND, text: 'delete invite [CODE] on [URL]', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biChannelsIds', blockType: Scratch.BlockType.REPORTER, text: 'channels of instance [URL] server ID [SERVER] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
+          { opcode: 'biCreateInvite', blockType: Scratch.BlockType.REPORTER, text: 'create invite in server [URL] lasting [SECONDS] seconds with [USES] uses (0 = no limit)', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, SECONDS: { type: Scratch.ArgumentType.STRING, defaultValue: '0' }, USES: { type: Scratch.ArgumentType.STRING, defaultValue: '0' } } },
+          { opcode: 'biInviteLink', blockType: Scratch.BlockType.REPORTER, text: 'link of invite [CODE] (server [URL] optional)', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'biInviteInfo', blockType: Scratch.BlockType.REPORTER, text: 'invite [CODE] as JSON (server [URL] optional)', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://nookara.cc/i/vAkvrmUH' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'biJoinInvite', blockType: Scratch.BlockType.COMMAND, text: 'join with invite [CODE] (server [URL] optional)', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://nookara.cc/i/vAkvrmUH' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'biInvitesIds', blockType: Scratch.BlockType.REPORTER, text: 'invites of server ID [SERVER] (or [URL]) as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biInvites', blockType: Scratch.BlockType.REPORTER, text: 'invites in server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biDeleteInviteIds', blockType: Scratch.BlockType.COMMAND, text: 'delete invite [CODE] in server ID [SERVER] (or [URL])', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biDeleteInvite', blockType: Scratch.BlockType.COMMAND, text: 'delete invite [CODE] in server [URL]', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biChannelsIds', blockType: Scratch.BlockType.REPORTER, text: 'channels of server ID [SERVER] (or [URL]) as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Channels' },
-          { opcode: 'biChannels', blockType: Scratch.BlockType.REPORTER, text: 'channels on [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biServerChannels', blockType: Scratch.BlockType.REPORTER, text: 'channels in server [SERVER] on [URL] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biFindChannelId', blockType: Scratch.BlockType.REPORTER, text: 'channel ID named [NAME] in server ID [SERVER] on instance [URL]', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } }, hideFromPalette: true },
-          { opcode: 'biChannelId', blockType: Scratch.BlockType.REPORTER, text: 'id of channel [NAME] on [URL]', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biChannelPropIds', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of channel ID [CHANNEL] on instance [URL] server ID [SERVER]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'topic', menu: 'biChannelProps' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biChannelProp', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of channel [CHANNEL] on [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'topic', menu: 'biChannelProps' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biCreateChannelIds', blockType: Scratch.BlockType.COMMAND, text: 'create [TYPE] channel [NAME] on instance [URL] server ID [SERVER]', arguments: { TYPE: { type: Scratch.ArgumentType.STRING, defaultValue: 'text', menu: 'biChannelTypes' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'new-channel' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biCreateChannel', blockType: Scratch.BlockType.COMMAND, text: 'create [TYPE] channel [NAME] on [URL]', arguments: { TYPE: { type: Scratch.ArgumentType.STRING, defaultValue: 'text', menu: 'biChannelTypes' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'new-channel' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biRenameChannelIds', blockType: Scratch.BlockType.COMMAND, text: 'rename channel ID [CHANNEL] to [NAME] on instance [URL] server ID [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biRenameChannel', blockType: Scratch.BlockType.COMMAND, text: 'rename channel [CHANNEL] to [NAME] on [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biDeleteChannelIds', blockType: Scratch.BlockType.COMMAND, text: 'delete channel ID [CHANNEL] on instance [URL] server ID [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biDeleteChannel', blockType: Scratch.BlockType.COMMAND, text: 'delete channel [CHANNEL] on [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'old-channel' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biSendIds', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] to channel ID [CHANNEL] on instance [URL] server ID [SERVER]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
+          { opcode: 'biChannels', blockType: Scratch.BlockType.REPORTER, text: 'channels in server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biServerChannels', blockType: Scratch.BlockType.REPORTER, text: 'channels in server [SERVER] (or [URL]) as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true },
+          { opcode: 'biFindChannelId', blockType: Scratch.BlockType.REPORTER, text: 'channel ID named [NAME] in server ID [SERVER] (or [URL])', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true },
+          { opcode: 'biChannelId', blockType: Scratch.BlockType.REPORTER, text: 'id of channel [NAME] in server [URL]', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biChannelPropIds', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of channel ID [CHANNEL] in server ID [SERVER] (or [URL])', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'topic', menu: 'biChannelProps' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biChannelProp', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of channel [CHANNEL] in server [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'topic', menu: 'biChannelProps' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biCreateChannelIds', blockType: Scratch.BlockType.COMMAND, text: 'create [TYPE] channel [NAME] in server ID [SERVER] (or [URL])', arguments: { TYPE: { type: Scratch.ArgumentType.STRING, defaultValue: 'text', menu: 'biChannelTypes' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'new-channel' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biCreateChannel', blockType: Scratch.BlockType.COMMAND, text: 'create [TYPE] channel [NAME] in server [URL]', arguments: { TYPE: { type: Scratch.ArgumentType.STRING, defaultValue: 'text', menu: 'biChannelTypes' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'new-channel' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biRenameChannelIds', blockType: Scratch.BlockType.COMMAND, text: 'rename channel ID [CHANNEL] to [NAME] in server ID [SERVER] (or [URL])', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biRenameChannel', blockType: Scratch.BlockType.COMMAND, text: 'rename channel [CHANNEL] to [NAME] in server [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biDeleteChannelIds', blockType: Scratch.BlockType.COMMAND, text: 'delete channel ID [CHANNEL] in server ID [SERVER] (or [URL])', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biDeleteChannel', blockType: Scratch.BlockType.COMMAND, text: 'delete channel [CHANNEL] in server [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'old-channel' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biSendIds', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] to channel ID [CHANNEL] in server ID [SERVER] (or [URL])', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Messages' },
-          { opcode: 'biSend', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] in channel [CHANNEL] on [URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biReplyIds', blockType: Scratch.BlockType.COMMAND, text: 'reply [TEXT] to message [ID] in channel ID [CHANNEL] on instance [URL] server ID [SERVER]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biReply', blockType: Scratch.BlockType.COMMAND, text: 'reply [TEXT] to message [ID] in channel [CHANNEL] on [URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biEditIds', blockType: Scratch.BlockType.COMMAND, text: 'edit message [ID] to [TEXT] in channel ID [CHANNEL] on instance [URL] server ID [SERVER]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Edited' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biEdit', blockType: Scratch.BlockType.COMMAND, text: 'edit message [ID] to [TEXT] in channel [CHANNEL] on [URL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Edited' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biSendAliasIds', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] as bot [TOKEN] to channel id [CHANNEL] on instance [URL] server ID [SERVER] with alias [NAME] and avatar [AVATAR]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'Narrator' }, AVATAR: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biSendAlias', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] as bot [TOKEN] in channel [CHANNEL] on [URL] named [NAME] with avatar [AVATAR]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'Narrator' }, AVATAR: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
-          { opcode: 'biEditAliasIds', blockType: Scratch.BlockType.COMMAND, text: 'set alias of message [ID] in channel id [CHANNEL] as bot [TOKEN] on instance [URL] server ID [SERVER] to [NAME] and avatar [AVATAR] (blank name clears it)', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, AVATAR: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biEditAlias', blockType: Scratch.BlockType.COMMAND, text: 'rename message [ID] in channel [CHANNEL] as bot [TOKEN] on [URL] to [NAME] with avatar [AVATAR]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, AVATAR: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
-          { opcode: 'biDeleteIds', blockType: Scratch.BlockType.COMMAND, text: 'delete message [ID] on instance [URL] server ID [SERVER] in channel ID [CHANNEL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
-          { opcode: 'biDelete', blockType: Scratch.BlockType.COMMAND, text: 'delete message [ID] on [URL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biReactIds', blockType: Scratch.BlockType.COMMAND, text: 'react [EMOJI] to message [ID] on instance [URL] server ID [SERVER] in channel ID [CHANNEL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'like' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
-          { opcode: 'biReact', blockType: Scratch.BlockType.COMMAND, text: 'react [EMOJI] to message [ID] on [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'like' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biUnreactIds', blockType: Scratch.BlockType.COMMAND, text: 'remove my reaction [EMOJI] from message [ID] on instance [URL] server ID [SERVER] in channel ID [CHANNEL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'like' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
-          { opcode: 'biUnreact', blockType: Scratch.BlockType.COMMAND, text: 'remove my reaction [EMOJI] from message [ID] on [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'like' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biPinIds', blockType: Scratch.BlockType.COMMAND, text: 'pin message [ID] on instance [URL] server ID [SERVER] in channel ID [CHANNEL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
-          { opcode: 'biPin', blockType: Scratch.BlockType.COMMAND, text: 'pin message [ID] on [URL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biUnpinIds', blockType: Scratch.BlockType.COMMAND, text: 'unpin message [ID] on instance [URL] server ID [SERVER] in channel ID [CHANNEL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
-          { opcode: 'biUnpin', blockType: Scratch.BlockType.COMMAND, text: 'unpin message [ID] on [URL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biPinsIds', blockType: Scratch.BlockType.REPORTER, text: 'pinned messages in channel ID [CHANNEL] on instance [URL] server ID [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biPins', blockType: Scratch.BlockType.REPORTER, text: 'pinned messages in channel [CHANNEL] on [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biMessagesIds', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel ID [CHANNEL] on instance [URL] server ID [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biMessages', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel [CHANNEL] on [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biHistoryIds', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel ID [CHANNEL] on instance [URL] server ID [SERVER] filters JSON [QUERY]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '{"limit":50}' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biHistory', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel [CHANNEL] on [URL] filters [QUERY]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '{"limit":50}' } } },
-          { opcode: 'biMessageIds', blockType: Scratch.BlockType.REPORTER, text: 'message [ID] in channel ID [CHANNEL] on instance [URL] server ID [SERVER] as JSON', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biMessage', blockType: Scratch.BlockType.REPORTER, text: 'message [ID] in channel [CHANNEL] on [URL] as JSON', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biSearchIds', blockType: Scratch.BlockType.REPORTER, text: 'search [QUERY] in channel ID [CHANNEL] on instance [URL] server ID [SERVER] as JSON', arguments: { QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biSearch', blockType: Scratch.BlockType.REPORTER, text: 'search [QUERY] in channel [CHANNEL] on [URL] as JSON', arguments: { QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biSearchAllIds', blockType: Scratch.BlockType.REPORTER, text: 'search [QUERY] in the whole community on instance [URL] server ID [SERVER] as JSON', arguments: { QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biSearchAll', blockType: Scratch.BlockType.REPORTER, text: 'search [QUERY] on [URL] as JSON', arguments: { QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biMarkReadIds', blockType: Scratch.BlockType.COMMAND, text: 'mark channel ID [CHANNEL] as read on instance [URL] server ID [SERVER] (up to message [ID], blank = latest)', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biMarkRead', blockType: Scratch.BlockType.COMMAND, text: 'mark channel [CHANNEL] on [URL] read up to message [ID]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biTypingIds', blockType: Scratch.BlockType.COMMAND, text: 'show me typing in channel ID [CHANNEL] on instance [URL] server ID [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biTyping', blockType: Scratch.BlockType.COMMAND, text: 'show typing in channel [CHANNEL] on [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biTypingUsersIds', blockType: Scratch.BlockType.REPORTER, text: 'who is typing in channel ID [CHANNEL] on instance [URL] server ID [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biTypingUsers', blockType: Scratch.BlockType.REPORTER, text: 'who is typing in channel [CHANNEL] on [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biWhenMessageIds', blockType: Scratch.BlockType.HAT, text: 'when a message is sent in [CHANNEL] on instance [URL] server ID [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, isEdgeActivated: false, hideFromPalette: true },
-          { opcode: 'biWhenMessage', blockType: Scratch.BlockType.HAT, text: 'when I get a message in channel [CHANNEL] on [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } }, isEdgeActivated: false },
-          { opcode: 'biWhenEvent', blockType: Scratch.BlockType.HAT, text: 'when [EVENT] on [URL]', arguments: { EVENT: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat_reactions', menu: 'biEvents' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biEventJson', blockType: Scratch.BlockType.REPORTER, text: 'last event on [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biLastText', blockType: Scratch.BlockType.REPORTER, text: 'last message text on [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biLastAuthor', blockType: Scratch.BlockType.REPORTER, text: 'last message sender on [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biLastAliasIds', blockType: Scratch.BlockType.REPORTER, text: 'alias name of last message on instance [URL] server ID [SERVER] (blank when none)', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biLastAlias', blockType: Scratch.BlockType.REPORTER, text: 'last message bot name on [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biLastId', blockType: Scratch.BlockType.REPORTER, text: 'last message id on [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biLastChannel', blockType: Scratch.BlockType.REPORTER, text: 'last message channel on [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biLastProp', blockType: Scratch.BlockType.REPORTER, text: 'last message [PROP] on [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'author name', menu: 'biLastProps' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biUploadIds', blockType: Scratch.BlockType.REPORTER, text: 'upload file [FILE] named [FILENAME] for channel ID [CHANNEL] on instance [URL] server ID [SERVER] as attachment JSON', arguments: { FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
+          { opcode: 'biSend', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] in channel [CHANNEL] in server [URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biReplyIds', blockType: Scratch.BlockType.COMMAND, text: 'reply [TEXT] to message [ID] in channel ID [CHANNEL] in server ID [SERVER] (or [URL])', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biReply', blockType: Scratch.BlockType.COMMAND, text: 'reply [TEXT] to message [ID] in channel [CHANNEL] in server [URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biEditIds', blockType: Scratch.BlockType.COMMAND, text: 'edit message [ID] to [TEXT] in channel ID [CHANNEL] in server ID [SERVER] (or [URL])', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Edited' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biEdit', blockType: Scratch.BlockType.COMMAND, text: 'edit message [ID] to [TEXT] in channel [CHANNEL] in server [URL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Edited' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biSendAliasIds', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] as bot [TOKEN] to channel id [CHANNEL] in server ID [SERVER] (or [URL]) with alias [NAME] and avatar [AVATAR]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'Narrator' }, AVATAR: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biSendAlias', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] as bot [TOKEN] in channel [CHANNEL] in server [URL] named [NAME] with avatar [AVATAR]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'Narrator' }, AVATAR: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'biEditAliasIds', blockType: Scratch.BlockType.COMMAND, text: 'set alias of message [ID] in channel id [CHANNEL] as bot [TOKEN] in server ID [SERVER] (or [URL]) to [NAME] and avatar [AVATAR] (blank name clears it)', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, AVATAR: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biEditAlias', blockType: Scratch.BlockType.COMMAND, text: 'rename message [ID] in channel [CHANNEL] as bot [TOKEN] in server [URL] to [NAME] with avatar [AVATAR]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, AVATAR: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'biDeleteIds', blockType: Scratch.BlockType.COMMAND, text: 'delete message [ID] in server ID [SERVER] (or [URL]) in channel ID [CHANNEL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
+          { opcode: 'biDelete', blockType: Scratch.BlockType.COMMAND, text: 'delete message [ID] in server [URL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biReactIds', blockType: Scratch.BlockType.COMMAND, text: 'react [EMOJI] to message [ID] in server ID [SERVER] (or [URL]) in channel ID [CHANNEL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'like' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
+          { opcode: 'biReact', blockType: Scratch.BlockType.COMMAND, text: 'react [EMOJI] to message [ID] in server [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'like' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biUnreactIds', blockType: Scratch.BlockType.COMMAND, text: 'remove my reaction [EMOJI] from message [ID] in server ID [SERVER] (or [URL]) in channel ID [CHANNEL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'like' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
+          { opcode: 'biUnreact', blockType: Scratch.BlockType.COMMAND, text: 'remove my reaction [EMOJI] from message [ID] in server [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'like' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biPinIds', blockType: Scratch.BlockType.COMMAND, text: 'pin message [ID] in server ID [SERVER] (or [URL]) in channel ID [CHANNEL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
+          { opcode: 'biPin', blockType: Scratch.BlockType.COMMAND, text: 'pin message [ID] in server [URL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biUnpinIds', blockType: Scratch.BlockType.COMMAND, text: 'unpin message [ID] in server ID [SERVER] (or [URL]) in channel ID [CHANNEL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true },
+          { opcode: 'biUnpin', blockType: Scratch.BlockType.COMMAND, text: 'unpin message [ID] in server [URL]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biPinsIds', blockType: Scratch.BlockType.REPORTER, text: 'pinned messages in channel ID [CHANNEL] in server ID [SERVER] (or [URL]) as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biPins', blockType: Scratch.BlockType.REPORTER, text: 'pinned messages in channel [CHANNEL] in server [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biMessagesIds', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel ID [CHANNEL] in server ID [SERVER] (or [URL]) as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biMessages', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel [CHANNEL] in server [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biHistoryIds', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel ID [CHANNEL] in server ID [SERVER] (or [URL]) filters JSON [QUERY]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '{"limit":50}' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biHistory', blockType: Scratch.BlockType.REPORTER, text: 'messages in channel [CHANNEL] in server [URL] filters [QUERY]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '{"limit":50}' } } },
+          { opcode: 'biMessageIds', blockType: Scratch.BlockType.REPORTER, text: 'message [ID] in channel ID [CHANNEL] in server ID [SERVER] (or [URL]) as JSON', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biMessage', blockType: Scratch.BlockType.REPORTER, text: 'message [ID] in channel [CHANNEL] in server [URL] as JSON', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biSearchIds', blockType: Scratch.BlockType.REPORTER, text: 'search [QUERY] in channel ID [CHANNEL] in server ID [SERVER] (or [URL]) as JSON', arguments: { QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biSearch', blockType: Scratch.BlockType.REPORTER, text: 'search [QUERY] in channel [CHANNEL] in server [URL] as JSON', arguments: { QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biSearchAllIds', blockType: Scratch.BlockType.REPORTER, text: 'search [QUERY] in all of server ID [SERVER] (or [URL]) as JSON', arguments: { QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biSearchAll', blockType: Scratch.BlockType.REPORTER, text: 'search [QUERY] in server [URL] as JSON', arguments: { QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biMarkReadIds', blockType: Scratch.BlockType.COMMAND, text: 'mark channel ID [CHANNEL] as read in server ID [SERVER] (or [URL]) (up to message [ID], blank = latest)', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biMarkRead', blockType: Scratch.BlockType.COMMAND, text: 'mark channel [CHANNEL] in server [URL] read up to message [ID]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biTypingIds', blockType: Scratch.BlockType.COMMAND, text: 'show me typing in channel ID [CHANNEL] in server ID [SERVER] (or [URL])', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biTyping', blockType: Scratch.BlockType.COMMAND, text: 'show typing in channel [CHANNEL] in server [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biTypingUsersIds', blockType: Scratch.BlockType.REPORTER, text: 'who is typing in channel ID [CHANNEL] in server ID [SERVER] (or [URL]) as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biTypingUsers', blockType: Scratch.BlockType.REPORTER, text: 'who is typing in channel [CHANNEL] in server [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biWhenMessageIds', blockType: Scratch.BlockType.HAT, text: 'when a message is sent in [CHANNEL] in server ID [SERVER] (or [URL])', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, isEdgeActivated: false, hideFromPalette: true },
+          { opcode: 'biWhenMessage', blockType: Scratch.BlockType.HAT, text: 'when I get a message in channel [CHANNEL] in server [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, isEdgeActivated: false },
+          { opcode: 'biWhenEvent', blockType: Scratch.BlockType.HAT, text: 'when [EVENT] in server [URL]', arguments: { EVENT: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat_reactions', menu: 'biEvents' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biEventJson', blockType: Scratch.BlockType.REPORTER, text: 'last event in server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biLastText', blockType: Scratch.BlockType.REPORTER, text: 'last message text in server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biLastAuthor', blockType: Scratch.BlockType.REPORTER, text: 'last message sender in server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biLastAliasIds', blockType: Scratch.BlockType.REPORTER, text: 'alias name of last message in server ID [SERVER] (or [URL]) (blank when none)', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biLastAlias', blockType: Scratch.BlockType.REPORTER, text: 'last message bot name in server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biLastId', blockType: Scratch.BlockType.REPORTER, text: 'last message id in server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biLastChannel', blockType: Scratch.BlockType.REPORTER, text: 'last message channel in server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biLastProp', blockType: Scratch.BlockType.REPORTER, text: 'last message [PROP] in server [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'author name', menu: 'biLastProps' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biUploadIds', blockType: Scratch.BlockType.REPORTER, text: 'upload file [FILE] named [FILENAME] for channel ID [CHANNEL] in server ID [SERVER] (or [URL]) as attachment JSON', arguments: { FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Files' },
-          { opcode: 'biUpload', blockType: Scratch.BlockType.REPORTER, text: 'upload file [FILE] named [FILENAME] for channel [CHANNEL] on [URL]', arguments: { FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biImportMediaIds', blockType: Scratch.BlockType.REPORTER, text: 'import media from [MEDIA_URL] for channel ID [CHANNEL] on instance [URL] server ID [SERVER] as attachment JSON', arguments: { MEDIA_URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biImportMedia', blockType: Scratch.BlockType.REPORTER, text: 'upload from link [MEDIA_URL] for channel [CHANNEL] on [URL]', arguments: { MEDIA_URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biSendAttachmentsIds', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with attachments JSON [ATTACHMENTS] to channel ID [CHANNEL] on instance [URL] server ID [SERVER]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, ATTACHMENTS: { type: Scratch.ArgumentType.STRING, defaultValue: '[]' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biSendAttachments', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with attachments [ATTACHMENTS] in channel [CHANNEL] on [URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, ATTACHMENTS: { type: Scratch.ArgumentType.STRING, defaultValue: '[]' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biSendFileIds', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with file [FILE] named [FILENAME] to channel ID [CHANNEL] on instance [URL] server ID [SERVER]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biSendFile', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with file [FILE] named [FILENAME] in channel [CHANNEL] on [URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'biUpload', blockType: Scratch.BlockType.REPORTER, text: 'upload file [FILE] named [FILENAME] for channel [CHANNEL] in server [URL]', arguments: { FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biImportMediaIds', blockType: Scratch.BlockType.REPORTER, text: 'import media from [MEDIA_URL] for channel ID [CHANNEL] in server ID [SERVER] (or [URL]) as attachment JSON', arguments: { MEDIA_URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biImportMedia', blockType: Scratch.BlockType.REPORTER, text: 'upload from link [MEDIA_URL] for channel [CHANNEL] in server [URL]', arguments: { MEDIA_URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biSendAttachmentsIds', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with attachments JSON [ATTACHMENTS] to channel ID [CHANNEL] in server ID [SERVER] (or [URL])', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, ATTACHMENTS: { type: Scratch.ArgumentType.STRING, defaultValue: '[]' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biSendAttachments', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with attachments [ATTACHMENTS] in channel [CHANNEL] in server [URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, ATTACHMENTS: { type: Scratch.ArgumentType.STRING, defaultValue: '[]' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biSendFileIds', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with file [FILE] named [FILENAME] to channel ID [CHANNEL] in server ID [SERVER] (or [URL])', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biSendFile', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with file [FILE] named [FILENAME] in channel [CHANNEL] in server [URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
           { blockType: Scratch.BlockType.LABEL, text: 'Stickers' },
-          { opcode: 'biStickers', blockType: Scratch.BlockType.REPORTER, text: 'stickers of [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biSendSticker', blockType: Scratch.BlockType.COMMAND, text: 'send sticker [STICKER] to channel [CHANNEL] on [URL]', arguments: { STICKER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biAddSticker', blockType: Scratch.BlockType.REPORTER, text: 'add sticker named [NAME] from file [FILE] filename [FILENAME] on [URL] as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'sticker' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'sticker.png' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biRenameSticker', blockType: Scratch.BlockType.COMMAND, text: 'rename sticker [STICKER] to [NAME] on [URL]', arguments: { STICKER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'sticker' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biDeleteSticker', blockType: Scratch.BlockType.COMMAND, text: 'delete sticker [STICKER] on [URL]', arguments: { STICKER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biMessageSticker', blockType: Scratch.BlockType.REPORTER, text: 'sticker of message [ID] in channel [CHANNEL] on [URL] as JSON', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biBotsIds', blockType: Scratch.BlockType.REPORTER, text: 'bots on instance [URL] server ID [SERVER] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
+          { opcode: 'biStickers', blockType: Scratch.BlockType.REPORTER, text: 'stickers of server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biSendSticker', blockType: Scratch.BlockType.COMMAND, text: 'send sticker [STICKER] to channel [CHANNEL] in server [URL]', arguments: { STICKER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biAddSticker', blockType: Scratch.BlockType.REPORTER, text: 'add sticker named [NAME] from file [FILE] filename [FILENAME] in server [URL] as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'sticker' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'sticker.png' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biRenameSticker', blockType: Scratch.BlockType.COMMAND, text: 'rename sticker [STICKER] to [NAME] in server [URL]', arguments: { STICKER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'sticker' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biDeleteSticker', blockType: Scratch.BlockType.COMMAND, text: 'delete sticker [STICKER] in server [URL]', arguments: { STICKER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biMessageSticker', blockType: Scratch.BlockType.REPORTER, text: 'sticker of message [ID] in channel [CHANNEL] in server [URL] as JSON', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biBotsIds', blockType: Scratch.BlockType.REPORTER, text: 'bots in server ID [SERVER] (or [URL]) as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'hsAddress', blockType: Scratch.BlockType.REPORTER, text: 'address of server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Homeservers' },
-          { opcode: 'hsAddress', blockType: Scratch.BlockType.REPORTER, text: 'server address of [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsHomeserver', blockType: Scratch.BlockType.REPORTER, text: 'homeserver of [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsHomeserver', blockType: Scratch.BlockType.REPORTER, text: 'homeserver of server [URL]', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
           { opcode: 'hsUserHomeserver', blockType: Scratch.BlockType.REPORTER, text: 'homeserver of user [USER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: 'alice@nookara.cc' } } },
-          { opcode: 'hsServersOn', blockType: Scratch.BlockType.REPORTER, text: 'public servers on homeserver [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsServersOn', blockType: Scratch.BlockType.REPORTER, text: 'public servers on homeserver [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'nookara.cc' } }, hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Emojis' },
           { opcode: 'hsMyEmojis', blockType: Scratch.BlockType.REPORTER, text: 'list of my personal emojis as JSON' },
           { opcode: 'hsAddMyEmoji', blockType: Scratch.BlockType.REPORTER, text: 'add my personal emoji named [NAME] from file [FILE] filename [FILENAME] as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'myemoji' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji.png' } } },
           { opcode: 'hsRenameMyEmoji', blockType: Scratch.BlockType.COMMAND, text: 'rename my personal emoji [EMOJI] to [NAME]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'myemoji' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'newname' } } },
           { opcode: 'hsDeleteMyEmoji', blockType: Scratch.BlockType.COMMAND, text: 'delete my personal emoji [EMOJI]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'myemoji' } } },
           { opcode: 'hsMyEmojiProp', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of my personal emoji [EMOJI]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'message text', menu: 'hsEmojiProps' }, EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'myemoji' } } },
-          { opcode: 'hsServerEmojis', blockType: Scratch.BlockType.REPORTER, text: 'emojis of [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsAddServerEmoji', blockType: Scratch.BlockType.REPORTER, text: 'add emoji named [NAME] from file [FILE] filename [FILENAME] on [URL] as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji.png' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsRenameServerEmoji', blockType: Scratch.BlockType.COMMAND, text: 'rename emoji [EMOJI] to [NAME] on [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'newname' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsDeleteServerEmoji', blockType: Scratch.BlockType.COMMAND, text: 'delete emoji [EMOJI] on [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsServerEmojiProp', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of emoji [EMOJI] on [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'message text', menu: 'hsEmojiProps' }, EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsServerEmojis', blockType: Scratch.BlockType.REPORTER, text: 'emojis of server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsAddServerEmoji', blockType: Scratch.BlockType.REPORTER, text: 'add emoji named [NAME] from file [FILE] filename [FILENAME] in server [URL] as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji.png' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsRenameServerEmoji', blockType: Scratch.BlockType.COMMAND, text: 'rename emoji [EMOJI] to [NAME] in server [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'newname' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsDeleteServerEmoji', blockType: Scratch.BlockType.COMMAND, text: 'delete emoji [EMOJI] in server [URL]', arguments: { EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsServerEmojiProp', blockType: Scratch.BlockType.REPORTER, text: '[PROP] of emoji [EMOJI] in server [URL]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'message text', menu: 'hsEmojiProps' }, EMOJI: { type: Scratch.ArgumentType.STRING, defaultValue: 'emoji' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
           { blockType: Scratch.BlockType.LABEL, text: 'Channel permissions' },
-          { opcode: 'hsChannelOverwrites', blockType: Scratch.BlockType.REPORTER, text: 'permission overwrites of channel [CHANNEL] on [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsSetChannelPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in channel [CHANNEL] on [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsRemoveOverwrite', blockType: Scratch.BlockType.COMMAND, text: 'remove permission overwrite for [TARGET] in channel [CHANNEL] on [URL]', arguments: { TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsRenameCategory', blockType: Scratch.BlockType.COMMAND, text: 'rename category [OLD] to [NEW] on [URL]', arguments: { OLD: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, NEW: { type: Scratch.ArgumentType.STRING, defaultValue: 'Chat' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsSyncChannel', blockType: Scratch.BlockType.COMMAND, text: 'sync permissions of channel [CHANNEL] with its category on [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsCategoryOverwrites', blockType: Scratch.BlockType.REPORTER, text: 'permission overwrites of category [CATEGORY] on [URL] as JSON', arguments: { CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsSetCategoryPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in category [CATEGORY] on [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsRemoveCategoryOverwrite', blockType: Scratch.BlockType.COMMAND, text: 'remove permission overwrite for [TARGET] in category [CATEGORY] on [URL]', arguments: { TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsEffectivePerms', blockType: Scratch.BlockType.REPORTER, text: 'permissions of member [USER] in channel [CHANNEL] on [URL] as JSON', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsMemberCan', blockType: Scratch.BlockType.BOOLEAN, text: 'can member [USER] [PERMISSION] in channel [CHANNEL] on [URL]?', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages', menu: 'hsChannelPerms' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'hsPermissionNames', blockType: Scratch.BlockType.REPORTER, text: '[KIND] permission names on [URL] as JSON', arguments: { KIND: { type: Scratch.ArgumentType.STRING, defaultValue: 'channel', menu: 'hsPermKinds' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biBots', blockType: Scratch.BlockType.REPORTER, text: 'bots on [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biCreateBotIds', blockType: Scratch.BlockType.REPORTER, text: 'create bot [NAME] description [DESCRIPTION] on instance [URL] server ID [SERVER] (shows the token once) as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'MyBot' }, DESCRIPTION: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biCreateBot', blockType: Scratch.BlockType.REPORTER, text: 'create bot [NAME] description [DESCRIPTION] on [URL]', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'MyBot' }, DESCRIPTION: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biRemoveBotIds', blockType: Scratch.BlockType.COMMAND, text: 'remove bot [BOT] from instance [URL] server ID [SERVER]', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biRemoveBot', blockType: Scratch.BlockType.COMMAND, text: 'remove bot [BOT] from [URL]', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
-          { opcode: 'biAddGalleryBotIds', blockType: Scratch.BlockType.COMMAND, text: 'add gallery bot [BOT] to the community on instance [URL] server ID [SERVER]', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true },
-          { opcode: 'biAddGalleryBot', blockType: Scratch.BlockType.COMMAND, text: 'add bot [BOT] from the gallery to [URL]', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' } } },
+          { opcode: 'hsChannelOverwrites', blockType: Scratch.BlockType.REPORTER, text: 'permission overwrites of channel [CHANNEL] in server [URL] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsSetChannelPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in channel [CHANNEL] in server [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsRemoveOverwrite', blockType: Scratch.BlockType.COMMAND, text: 'remove permission overwrite for [TARGET] in channel [CHANNEL] in server [URL]', arguments: { TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsRenameCategory', blockType: Scratch.BlockType.COMMAND, text: 'rename category [OLD] to [NEW] in server [URL]', arguments: { OLD: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, NEW: { type: Scratch.ArgumentType.STRING, defaultValue: 'Chat' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsSyncChannel', blockType: Scratch.BlockType.COMMAND, text: 'sync permissions of channel [CHANNEL] with its category in server [URL]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsCategoryOverwrites', blockType: Scratch.BlockType.REPORTER, text: 'permission overwrites of category [CATEGORY] in server [URL] as JSON', arguments: { CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsSetCategoryPerm', blockType: Scratch.BlockType.COMMAND, text: 'set [PERMISSIONS] to [STATE] for [TARGET] in category [CATEGORY] in server [URL]', arguments: { PERMISSIONS: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages' }, STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'deny', menu: 'hsPermStates' }, TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsRemoveCategoryOverwrite', blockType: Scratch.BlockType.COMMAND, text: 'remove permission overwrite for [TARGET] in category [CATEGORY] in server [URL]', arguments: { TARGET: { type: Scratch.ArgumentType.STRING, defaultValue: '@everyone' }, CATEGORY: { type: Scratch.ArgumentType.STRING, defaultValue: 'Text Channels' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsEffectivePerms', blockType: Scratch.BlockType.REPORTER, text: 'permissions of member [USER] in channel [CHANNEL] in server [URL] as JSON', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsMemberCan', blockType: Scratch.BlockType.BOOLEAN, text: 'can member [USER] [PERMISSION] in channel [CHANNEL] in server [URL]?', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'send_messages', menu: 'hsChannelPerms' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'general' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'hsPermissionNames', blockType: Scratch.BlockType.REPORTER, text: '[KIND] permission names in server [URL] as JSON', arguments: { KIND: { type: Scratch.ArgumentType.STRING, defaultValue: 'channel', menu: 'hsPermKinds' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biBots', blockType: Scratch.BlockType.REPORTER, text: 'bots in server [URL] as JSON', arguments: { URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biCreateBotIds', blockType: Scratch.BlockType.REPORTER, text: 'create bot [NAME] description [DESCRIPTION] in server ID [SERVER] (or [URL]) (shows the token once) as JSON', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'MyBot' }, DESCRIPTION: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biCreateBot', blockType: Scratch.BlockType.REPORTER, text: 'create bot [NAME] description [DESCRIPTION] in server [URL]', arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'MyBot' }, DESCRIPTION: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biRemoveBotIds', blockType: Scratch.BlockType.COMMAND, text: 'remove bot [BOT] from server ID [SERVER] (or [URL])', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biRemoveBot', blockType: Scratch.BlockType.COMMAND, text: 'remove bot [BOT] from server [URL]', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
+          { opcode: 'biAddGalleryBotIds', blockType: Scratch.BlockType.COMMAND, text: 'add gallery bot [BOT] to server ID [SERVER] (or [URL])', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true },
+          { opcode: 'biAddGalleryBot', blockType: Scratch.BlockType.COMMAND, text: 'add bot [BOT] from the gallery to server [URL]', arguments: { BOT: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } } },
           { blockType: Scratch.BlockType.LABEL, text: 'Ember bot DMs (Nookara)' },
           { opcode: 'biOpenBotDm', blockType: Scratch.BlockType.COMMAND, text: 'open DM with user [ID] as bot [TOKEN]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
           { opcode: 'biSendBotDm', blockType: Scratch.BlockType.COMMAND, text: 'send DM [TEXT] to user [ID] as bot [TOKEN]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, TOKEN: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
@@ -286,34 +299,34 @@
           { opcode: 'bfGetChatDiscover', blockType: Scratch.BlockType.REPORTER, text: 'public servers', tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced: servers' },
           { opcode: 'bfPostChatServers', blockType: Scratch.BlockType.COMMAND, text: 'create server with options [OPTIONS]', arguments: { OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"name": "My server", "description": "", "discoverable": false}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfGetChatServersSid', blockType: Scratch.BlockType.REPORTER, text: 'server [SID] as JSON', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPatchChatServersSid', blockType: Scratch.BlockType.COMMAND, text: 'edit server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPutChatServersSidLayout', blockType: Scratch.BlockType.COMMAND, text: 'set Nookara servers server ID [SID] layout options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"categories": [], "channels": []}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPostChatServersSidRoles', blockType: Scratch.BlockType.COMMAND, text: 'create role in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"name": "Member", "permissions": 257, "color": "#c084fc"}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPutChatServersSidRolesOrder', blockType: Scratch.BlockType.COMMAND, text: 'reorder roles in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"order": []}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPatchChatServersSidRolesRid', blockType: Scratch.BlockType.COMMAND, text: 'edit role [RID] in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatServersSidRolesRid', blockType: Scratch.BlockType.COMMAND, text: 'delete role [RID] in server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPutChatServersSidMembersUsernameRolesRid', blockType: Scratch.BlockType.COMMAND, text: 'give [USERNAME] role [RID] in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatServersSidMembersUsernameRolesRid', blockType: Scratch.BlockType.COMMAND, text: 'take role [RID] from [USERNAME] in server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPostChatServersSidRolesRidIcon', blockType: Scratch.BlockType.COMMAND, text: 'set icon of role [RID] in server [SID] to file [FILE] named [FILENAME] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatServersSidRolesRidIcon', blockType: Scratch.BlockType.COMMAND, text: 'remove icon of role [RID] in server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGetChatServersSid', blockType: Scratch.BlockType.REPORTER, text: 'server [SID] as JSON', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPatchChatServersSid', blockType: Scratch.BlockType.COMMAND, text: 'edit server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPutChatServersSidLayout', blockType: Scratch.BlockType.COMMAND, text: 'set Nookara servers server ID [SID] layout options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"categories": [], "channels": []}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPostChatServersSidRoles', blockType: Scratch.BlockType.COMMAND, text: 'create role in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"name": "Member", "permissions": 257, "color": "#c084fc"}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPutChatServersSidRolesOrder', blockType: Scratch.BlockType.COMMAND, text: 'reorder roles in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"order": []}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPatchChatServersSidRolesRid', blockType: Scratch.BlockType.COMMAND, text: 'edit role [RID] in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSidRolesRid', blockType: Scratch.BlockType.COMMAND, text: 'delete role [RID] in server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPutChatServersSidMembersUsernameRolesRid', blockType: Scratch.BlockType.COMMAND, text: 'give [USERNAME] role [RID] in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSidMembersUsernameRolesRid', blockType: Scratch.BlockType.COMMAND, text: 'take role [RID] from [USERNAME] in server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPostChatServersSidRolesRidIcon', blockType: Scratch.BlockType.COMMAND, text: 'set icon of role [RID] in server [SID] to file [FILE] named [FILENAME] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSidRolesRidIcon', blockType: Scratch.BlockType.COMMAND, text: 'remove icon of role [RID] in server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, RID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced: channels' },
           { opcode: 'bfPostChatChannelsCidIcon', blockType: Scratch.BlockType.COMMAND, text: 'set icon of channel [CID] to file [FILE] named [FILENAME] options [OPTIONS]', arguments: { CID: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced: servers' },
-          { opcode: 'bfDeleteChatServersSid', blockType: Scratch.BlockType.COMMAND, text: 'delete server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPostChatServersSidJoin', blockType: Scratch.BlockType.COMMAND, text: 'join server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSid', blockType: Scratch.BlockType.COMMAND, text: 'delete server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPostChatServersSidJoin', blockType: Scratch.BlockType.COMMAND, text: 'join server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced: joining' },
           { opcode: 'bfPostChatJoinCode', blockType: Scratch.BlockType.COMMAND, text: 'join with invite [CODE] options [OPTIONS]', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced: servers' },
-          { opcode: 'bfPostChatServersSidLeave', blockType: Scratch.BlockType.COMMAND, text: 'leave server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfGetChatServersSidMembers', blockType: Scratch.BlockType.REPORTER, text: 'members of server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatServersSidMembersUsername', blockType: Scratch.BlockType.COMMAND, text: 'kick [USERNAME] from server [SID] options [QUERY]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatServersSidBansUsername', blockType: Scratch.BlockType.COMMAND, text: 'unban [USERNAME] from server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPostChatServersSidIcon', blockType: Scratch.BlockType.COMMAND, text: 'set icon of server [SID] to file [FILE] named [FILENAME] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPostChatServersSidBanner', blockType: Scratch.BlockType.COMMAND, text: 'set banner of server [SID] to file [FILE] named [FILENAME] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatServersSidIcon', blockType: Scratch.BlockType.COMMAND, text: 'remove icon of server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatServersSidBanner', blockType: Scratch.BlockType.COMMAND, text: 'remove banner of server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPostChatServersSidChannels', blockType: Scratch.BlockType.COMMAND, text: 'create channel in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"name": "general", "type": "text", "topic": "", "category": ""}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPostChatServersSidLeave', blockType: Scratch.BlockType.COMMAND, text: 'leave server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGetChatServersSidMembers', blockType: Scratch.BlockType.REPORTER, text: 'members of server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSidMembersUsername', blockType: Scratch.BlockType.COMMAND, text: 'kick [USERNAME] from server [SID] options [QUERY]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSidBansUsername', blockType: Scratch.BlockType.COMMAND, text: 'unban [USERNAME] from server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPostChatServersSidIcon', blockType: Scratch.BlockType.COMMAND, text: 'set icon of server [SID] to file [FILE] named [FILENAME] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPostChatServersSidBanner', blockType: Scratch.BlockType.COMMAND, text: 'set banner of server [SID] to file [FILE] named [FILENAME] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSidIcon', blockType: Scratch.BlockType.COMMAND, text: 'remove icon of server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSidBanner', blockType: Scratch.BlockType.COMMAND, text: 'remove banner of server [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPostChatServersSidChannels', blockType: Scratch.BlockType.COMMAND, text: 'create channel in server [SID] options [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{"name": "general", "type": "text", "topic": "", "category": ""}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced: channels' },
           { opcode: 'bfPatchChatChannelsCid', blockType: Scratch.BlockType.COMMAND, text: 'edit channel [CID] options [OPTIONS]', arguments: { CID: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfDeleteChatChannelsCid', blockType: Scratch.BlockType.COMMAND, text: 'delete channel [CID]', arguments: { CID: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
@@ -351,22 +364,22 @@
           { opcode: 'bfPostChatMediaUpload', blockType: Scratch.BlockType.COMMAND, text: 'upload media file [FILE] named [FILENAME] options [OPTIONS]', arguments: { OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfGetChatEmojis', blockType: Scratch.BlockType.REPORTER, text: 'emoji catalogue data', hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfGetChatEmojisEidInfo', blockType: Scratch.BlockType.REPORTER, text: 'emoji details for [EID]', arguments: { EID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfGetChatServersSidEmojis', blockType: Scratch.BlockType.REPORTER, text: 'emoji catalogue for community server ID [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPostChatServersSidEmojis', blockType: Scratch.BlockType.COMMAND, text: 'create / send Nookara servers server ID [SID] emojis options JSON [OPTIONS] file data URI [FILE] filename [FILENAME]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPatchChatServersSidEmojisEid', blockType: Scratch.BlockType.COMMAND, text: 'update Nookara servers server ID [SID] emojis [EID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, EID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatServersSidEmojisEid', blockType: Scratch.BlockType.COMMAND, text: 'remove Nookara servers server ID [SID] emojis [EID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, EID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGetChatServersSidEmojis', blockType: Scratch.BlockType.REPORTER, text: 'emoji catalogue for community server ID [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPostChatServersSidEmojis', blockType: Scratch.BlockType.COMMAND, text: 'create / send Nookara servers server ID [SID] emojis options JSON [OPTIONS] file data URI [FILE] filename [FILENAME]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPatchChatServersSidEmojisEid', blockType: Scratch.BlockType.COMMAND, text: 'update Nookara servers server ID [SID] emojis [EID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, EID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSidEmojisEid', blockType: Scratch.BlockType.COMMAND, text: 'remove Nookara servers server ID [SID] emojis [EID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, EID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfGetChatBridgePlatforms', blockType: Scratch.BlockType.REPORTER, text: 'supported bridge services', hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfGetChatBridgePlatformGuilds', blockType: Scratch.BlockType.REPORTER, text: 'linked communities on [PLATFORM]', arguments: { PLATFORM: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfGetChatBridgePlatformGuildsGid', blockType: Scratch.BlockType.REPORTER, text: 'linked community [GID] on [PLATFORM]', arguments: { PLATFORM: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, GID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfPostChatBridgePlatformGuildsGidImport', blockType: Scratch.BlockType.COMMAND, text: 'create / send Nookara bridge [PLATFORM] guilds [GID] import options JSON [OPTIONS]', arguments: { PLATFORM: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, GID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfGetChatBridgeServersSid', blockType: Scratch.BlockType.REPORTER, text: 'bridge configuration for community server ID [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPutChatBridgeServersSid', blockType: Scratch.BlockType.COMMAND, text: 'set Nookara bridge servers server ID [SID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPatchChatBridgeServersSid', blockType: Scratch.BlockType.COMMAND, text: 'update Nookara bridge servers server ID [SID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatBridgeServersSid', blockType: Scratch.BlockType.COMMAND, text: 'remove Nookara bridge servers server ID [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPutChatBridgeServersSidChannelsCid', blockType: Scratch.BlockType.COMMAND, text: 'set Nookara bridge servers server ID [SID] channels channel ID [CID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, CID: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGetChatBridgeServersSid', blockType: Scratch.BlockType.REPORTER, text: 'bridge configuration for community server ID [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPutChatBridgeServersSid', blockType: Scratch.BlockType.COMMAND, text: 'set Nookara bridge servers server ID [SID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPatchChatBridgeServersSid', blockType: Scratch.BlockType.COMMAND, text: 'update Nookara bridge servers server ID [SID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatBridgeServersSid', blockType: Scratch.BlockType.COMMAND, text: 'remove Nookara bridge servers server ID [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPutChatBridgeServersSidChannelsCid', blockType: Scratch.BlockType.COMMAND, text: 'set Nookara bridge servers server ID [SID] channels channel ID [CID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, CID: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfPostChatMediaExternal', blockType: Scratch.BlockType.COMMAND, text: 'add media from file [FILE] named [FILENAME] options [OPTIONS]', arguments: { OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced: servers' },
-          { opcode: 'bfGetChatServersSidSearch', blockType: Scratch.BlockType.REPORTER, text: 'search server [SID] filters [QUERY]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGetChatServersSidSearch', blockType: Scratch.BlockType.REPORTER, text: 'search server [SID] filters [QUERY]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced: channels' },
           { opcode: 'bfGetChatChannelsCidStarboard', blockType: Scratch.BlockType.REPORTER, text: 'starred messages in channel [CID] filters [QUERY]', arguments: { CID: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, QUERY: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfGetChatChannelsCidCloudlink', blockType: Scratch.BlockType.REPORTER, text: 'CloudLink configuration for channel channel ID [CID]', arguments: { CID: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
@@ -382,10 +395,10 @@
           { opcode: 'bfGetChatModmailWithUsername', blockType: Scratch.BlockType.REPORTER, text: 'moderation conversation with [USERNAME]', arguments: { USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfPostChatModmailWithUsername', blockType: Scratch.BlockType.COMMAND, text: 'create / send Nookara modmail with [USERNAME] options JSON [OPTIONS]', arguments: { USERNAME: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfGetChatSounds', blockType: Scratch.BlockType.REPORTER, text: 'sound catalogue data', hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfGetChatServersSidSounds', blockType: Scratch.BlockType.REPORTER, text: 'sound catalogue for community server ID [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPostChatServersSidSounds', blockType: Scratch.BlockType.COMMAND, text: 'create / send Nookara servers server ID [SID] sounds options JSON [OPTIONS] file data URI [FILE] filename [FILENAME]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPatchChatServersSidSoundsId', blockType: Scratch.BlockType.COMMAND, text: 'update Nookara servers server ID [SID] sounds [ID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfDeleteChatServersSidSoundsId', blockType: Scratch.BlockType.COMMAND, text: 'remove Nookara servers server ID [SID] sounds [ID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGetChatServersSidSounds', blockType: Scratch.BlockType.REPORTER, text: 'sound catalogue for community server ID [SID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPostChatServersSidSounds', blockType: Scratch.BlockType.COMMAND, text: 'create / send Nookara servers server ID [SID] sounds options JSON [OPTIONS] file data URI [FILE] filename [FILENAME]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPatchChatServersSidSoundsId', blockType: Scratch.BlockType.COMMAND, text: 'update Nookara servers server ID [SID] sounds [ID] options JSON [OPTIONS]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfDeleteChatServersSidSoundsId', blockType: Scratch.BlockType.COMMAND, text: 'remove Nookara servers server ID [SID] sounds [ID]', arguments: { SID: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced: messages' },
           { opcode: 'bfPutChatMessagesIdPin', blockType: Scratch.BlockType.COMMAND, text: 'pin message [ID] options [OPTIONS]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfDeleteChatMessagesIdPin', blockType: Scratch.BlockType.COMMAND, text: 'unpin message [ID]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
@@ -402,46 +415,46 @@
           { opcode: 'bfDeleteChatHooksWid', blockType: Scratch.BlockType.COMMAND, text: 'remove Nookara hooks [WID]', arguments: { WID: { type: Scratch.ArgumentType.STRING, defaultValue: '' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfPostChatHooksWidAvatar', blockType: Scratch.BlockType.COMMAND, text: 'create / send Nookara hooks [WID] avatar options JSON [OPTIONS] file data URI [FILE] filename [FILENAME]', arguments: { WID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' }, FILE: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, FILENAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'file.png' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'Advanced' },
-          { opcode: 'biApi', blockType: Scratch.BlockType.REPORTER, text: 'request [METHOD] [PATH] on [URL] options [OPTIONS]', arguments: { METHOD: { type: Scratch.ArgumentType.STRING, defaultValue: 'GET', menu: 'biMethods' }, PATH: { type: Scratch.ArgumentType.STRING, defaultValue: '/servers' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } } },
-          { opcode: 'biWebhook', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with webhook [WEBHOOK_URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, WEBHOOK_URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.ikelene.net/api/v1/webhooks/ID/TOKEN' } } },
+          { opcode: 'biApi', blockType: Scratch.BlockType.REPORTER, text: 'request [METHOD] [PATH] on the homeserver of server [URL] options [OPTIONS]', arguments: { METHOD: { type: Scratch.ArgumentType.STRING, defaultValue: 'GET', menu: 'biMethods' }, PATH: { type: Scratch.ArgumentType.STRING, defaultValue: '/servers' }, URL: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' }, OPTIONS: { type: Scratch.ArgumentType.STRING, defaultValue: '{}' } } },
+          { opcode: 'biWebhook', blockType: Scratch.BlockType.COMMAND, text: 'send [TEXT] with webhook [WEBHOOK_URL]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, WEBHOOK_URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://chat.nookara.cc/api/v1/webhooks/ID/TOKEN' } } },
           { blockType: Scratch.BlockType.LABEL, text: 'Events and permissions' },
           { opcode: 'bfWhenEvent', blockType: Scratch.BlockType.HAT, text: 'when [EVENT]', arguments: { EVENT: { type: Scratch.ArgumentType.STRING, defaultValue: 'chat_message', menu: 'bfEvents' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfEventJson', blockType: Scratch.BlockType.REPORTER, text: 'last event as JSON', tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfEventField', blockType: Scratch.BlockType.REPORTER, text: 'last event [FIELD]', arguments: { FIELD: { type: Scratch.ArgumentType.STRING, defaultValue: 'type' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfServerPermissions', blockType: Scratch.BlockType.REPORTER, text: 'my permissions in server [SERVER]', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfChannelPermissions', blockType: Scratch.BlockType.REPORTER, text: 'my permissions in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfHasPermission', blockType: Scratch.BlockType.BOOLEAN, text: 'can I [PERMISSION] in channel [CHANNEL] of server [SERVER]?', arguments: { PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'SEND', menu: 'bfPermissions' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfServerPermissions', blockType: Scratch.BlockType.REPORTER, text: 'my permissions in server [SERVER]', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfChannelPermissions', blockType: Scratch.BlockType.REPORTER, text: 'my permissions in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfHasPermission', blockType: Scratch.BlockType.BOOLEAN, text: 'can I [PERMISSION] in channel [CHANNEL] of server [SERVER]?', arguments: { PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'SEND', menu: 'bfPermissions' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfPermissionBit', blockType: Scratch.BlockType.REPORTER, text: 'number for permission [PERMISSION]', arguments: { PERMISSION: { type: Scratch.ArgumentType.STRING, defaultValue: 'SEND', menu: 'bfPermissions' } } },
           { opcode: 'bfPermissionsJson', blockType: Scratch.BlockType.REPORTER, text: 'permissions in [BITS] as JSON', arguments: { BITS: { type: Scratch.ArgumentType.STRING, defaultValue: '257' } } },
           { opcode: 'bfPermissionsNumber', blockType: Scratch.BlockType.REPORTER, text: 'number for permissions [NAMES]', arguments: { NAMES: { type: Scratch.ArgumentType.STRING, defaultValue: '["SEND","ATTACH"]' } } },
-          { opcode: 'bfServerPermissionsJson', blockType: Scratch.BlockType.REPORTER, text: 'my permissions in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfChannelPermissionsJson', blockType: Scratch.BlockType.REPORTER, text: 'my permissions in channel [CHANNEL] of server [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfRoles', blockType: Scratch.BlockType.REPORTER, text: 'roles in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfMentionUser', blockType: Scratch.BlockType.REPORTER, text: 'mention [USER] in server [SERVER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: 'ikelene' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfChannelMention', blockType: Scratch.BlockType.REPORTER, text: 'mention channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfServerPermissionsJson', blockType: Scratch.BlockType.REPORTER, text: 'my permissions in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfChannelPermissionsJson', blockType: Scratch.BlockType.REPORTER, text: 'my permissions in channel [CHANNEL] of server [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfRoles', blockType: Scratch.BlockType.REPORTER, text: 'roles in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfMentionUser', blockType: Scratch.BlockType.REPORTER, text: 'mention [USER] in server [SERVER]', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: 'ikelene' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfChannelMention', blockType: Scratch.BlockType.REPORTER, text: 'mention channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfMentionsJson', blockType: Scratch.BlockType.REPORTER, text: 'who [TEXT] mentions as JSON', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'hi <@v:1>' } } },
-          { opcode: 'bfMentionsMe', blockType: Scratch.BlockType.BOOLEAN, text: 'does [TEXT] mention me in server [SERVER]?', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'hi <@v:1>' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfPlainText', blockType: Scratch.BlockType.REPORTER, text: '[TEXT] with names instead of mentions in server [SERVER]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'hi <@v:1>' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfMessageLink', blockType: Scratch.BlockType.REPORTER, text: 'link to message [ID] in channel [CHANNEL] of server [SERVER]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfMentionsMe', blockType: Scratch.BlockType.BOOLEAN, text: 'does [TEXT] mention me in server [SERVER]?', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'hi <@v:1>' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfPlainText', blockType: Scratch.BlockType.REPORTER, text: '[TEXT] with names instead of mentions in server [SERVER]', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'hi <@v:1>' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfMessageLink', blockType: Scratch.BlockType.REPORTER, text: 'link to message [ID] in channel [CHANNEL] of server [SERVER]', arguments: { ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfMessageLinkJson', blockType: Scratch.BlockType.REPORTER, text: 'message link [LINK] as JSON', arguments: { LINK: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://ember.nookara.cc/#/s/s0123456789/c0123456789/1' } } },
-          { opcode: 'bfSendReply', blockType: Scratch.BlockType.COMMAND, text: 'reply [MSG] to [ID] with attachments [ATTACHMENTS] in channel [CHANNEL] of server [SERVER]', arguments: { MSG: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, ATTACHMENTS: { type: Scratch.ArgumentType.STRING, defaultValue: '[]' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfTypingState', blockType: Scratch.BlockType.COMMAND, text: 'typing [STATE] in channel [CHANNEL] of server [SERVER]', arguments: { STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'on', menu: 'onOff' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfSendReply', blockType: Scratch.BlockType.COMMAND, text: 'reply [MSG] to [ID] with attachments [ATTACHMENTS] in channel [CHANNEL] of server [SERVER]', arguments: { MSG: { type: Scratch.ArgumentType.STRING, defaultValue: 'Hello!' }, ID: { type: Scratch.ArgumentType.STRING, defaultValue: '' }, ATTACHMENTS: { type: Scratch.ArgumentType.STRING, defaultValue: '[]' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfTypingState', blockType: Scratch.BlockType.COMMAND, text: 'typing [STATE] in channel [CHANNEL] of server [SERVER]', arguments: { STATE: { type: Scratch.ArgumentType.STRING, defaultValue: 'on', menu: 'onOff' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfPlaySound', blockType: Scratch.BlockType.COMMAND, text: 'play Nookara sound [SOUND]', arguments: { SOUND: { type: Scratch.ArgumentType.STRING, defaultValue: 'snd' } }, hideFromPalette: true },
           { blockType: Scratch.BlockType.LABEL, text: 'Minecraft' },
-          { opcode: 'bfGameServers', blockType: Scratch.BlockType.REPORTER, text: 'game servers in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfGameStatus', blockType: Scratch.BlockType.REPORTER, text: 'game [PROP] in channel [CHANNEL] of server [SERVER]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'online', menu: 'bfGameProps' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfGameOnline', blockType: Scratch.BlockType.BOOLEAN, text: 'is game in channel [CHANNEL] of server [SERVER] online?', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfGameConsole', blockType: Scratch.BlockType.REPORTER, text: 'game console in channel [CHANNEL] of server [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfGameCommand', blockType: Scratch.BlockType.COMMAND, text: 'run [COMMAND] in channel [CHANNEL] of server [SERVER]', arguments: { COMMAND: { type: Scratch.ArgumentType.STRING, defaultValue: 'list' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGameServers', blockType: Scratch.BlockType.REPORTER, text: 'game servers in server [SERVER] as JSON', arguments: { SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGameStatus', blockType: Scratch.BlockType.REPORTER, text: 'game [PROP] in channel [CHANNEL] of server [SERVER]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'online', menu: 'bfGameProps' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGameOnline', blockType: Scratch.BlockType.BOOLEAN, text: 'is game in channel [CHANNEL] of server [SERVER] online?', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGameConsole', blockType: Scratch.BlockType.REPORTER, text: 'game console in channel [CHANNEL] of server [SERVER] as JSON', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfGameCommand', blockType: Scratch.BlockType.COMMAND, text: 'run [COMMAND] in channel [CHANNEL] of server [SERVER]', arguments: { COMMAND: { type: Scratch.ArgumentType.STRING, defaultValue: 'list' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { opcode: 'bfGameCommandOutput', blockType: Scratch.BlockType.REPORTER, text: 'last command result' },
-          { opcode: 'bfWhenGameStatus', blockType: Scratch.BlockType.HAT, text: 'when game changes in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.', isEdgeActivated: false },
-          { opcode: 'bfWhenGameConsole', blockType: Scratch.BlockType.HAT, text: 'when console prints in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, tooltip: 'Connect to the server first, then use server and channel IDs.', isEdgeActivated: false },
+          { opcode: 'bfWhenGameStatus', blockType: Scratch.BlockType.HAT, text: 'when game changes in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.', isEdgeActivated: false },
+          { opcode: 'bfWhenGameConsole', blockType: Scratch.BlockType.HAT, text: 'when console prints in channel [CHANNEL] of server [SERVER]', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, tooltip: 'Connect to the server first, then use server and channel IDs.', isEdgeActivated: false },
           { opcode: 'bfGameLastLine', blockType: Scratch.BlockType.REPORTER, text: 'last console line' },
           { opcode: 'bfMessageFromMinecraft', blockType: Scratch.BlockType.BOOLEAN, text: 'last message from Minecraft?' },
           { opcode: 'bfMessageGameServer', blockType: Scratch.BlockType.REPORTER, text: 'last message Minecraft server' },
           { opcode: 'bfMessageGameEvent', blockType: Scratch.BlockType.REPORTER, text: 'last message Minecraft event' },
-          { opcode: 'bfCloudlinkStatus', blockType: Scratch.BlockType.REPORTER, text: 'bridge detail [PROP] for channel ID [CHANNEL] in server ID [SERVER]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'state', menu: 'bfCloudlinkProps' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
-          { opcode: 'bfCloudlinkConnected', blockType: Scratch.BlockType.BOOLEAN, text: 'bridge connection active in channel ID [CHANNEL] of server ID [SERVER]?', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's1' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfCloudlinkStatus', blockType: Scratch.BlockType.REPORTER, text: 'bridge detail [PROP] for channel ID [CHANNEL] in server ID [SERVER]', arguments: { PROP: { type: Scratch.ArgumentType.STRING, defaultValue: 'state', menu: 'bfCloudlinkProps' }, CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
+          { opcode: 'bfCloudlinkConnected', blockType: Scratch.BlockType.BOOLEAN, text: 'bridge connection active in channel ID [CHANNEL] of server ID [SERVER]?', arguments: { CHANNEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'c1' }, SERVER: { type: Scratch.ArgumentType.STRING, defaultValue: 's9bff74b337' } }, hideFromPalette: true, tooltip: 'Connect to the server first, then use server and channel IDs.' },
           { blockType: Scratch.BlockType.LABEL, text: 'CloudLink' },
           { opcode: 'bfMessageFromCloudlink', blockType: Scratch.BlockType.BOOLEAN, text: 'last message from CloudLink?' },
           { blockType: Scratch.BlockType.LABEL, text: 'Bot gallery' },
@@ -471,8 +484,9 @@
         menus: {
           onOff: { acceptReporters: false, items: ['on', 'off'] },
           chatMsgProps: { acceptReporters: false, items: ['text', 'author', 'channel', 'server', 'id', 'JSON'] },
+          hsAccountProps: { acceptReporters: true, items: ['handle', 'username', 'display name', 'id', 'homeserver', 'picture', 'JSON'] },
           biConnectionStates: { acceptReporters: true, items: ['connecting', 'connected', 'disconnected', 'error'] },
-          biInstanceProps: { acceptReporters: true, items: ['name', 'description', { text: 'icon', value: 'icon url' }, 'version', 'commit', { text: 'build', value: 'build id' }, { text: 'build date', value: 'built at' }, 'protocol', { text: 'accounts', value: 'accounts mode' }, 'registration', 'member count', { text: 'who can join', value: 'join policy' }, { text: 'server name', value: 'community name' }, { text: 'server id', value: 'community id' }, 'read only', { text: 'plan', value: 'hosting plan' }, { text: 'upload limit (MB)', value: 'max upload MB' }, 'update available', 'JSON'] },
+          biInstanceProps: { acceptReporters: true, items: ['name', 'description', { text: 'icon', value: 'icon url' }, 'homeserver', 'homeserver name', 'version', 'commit', { text: 'build', value: 'build id' }, { text: 'build date', value: 'built at' }, 'protocol', { text: 'accounts', value: 'accounts mode' }, 'registration', 'member count', { text: 'who can join', value: 'join policy' }, { text: 'server name', value: 'community name' }, { text: 'server id', value: 'community id' }, 'read only', { text: 'plan', value: 'hosting plan' }, { text: 'upload limit (MB)', value: 'max upload MB' }, 'update available', 'JSON'] },
           biFeatures: { acceptReporters: true, items: ['voice', 'signing', 'uploads', 'youtube', 'minecraft', 'discord bridge', 'fluxer bridge', 'cloudlink bridge'] },
           bfPermissions: { acceptReporters: true, items: [{ text: 'send messages', value: 'SEND' }, { text: 'manage channels', value: 'MANAGE_CHANNELS' }, { text: 'manage server', value: 'MANAGE_SERVER' }, { text: 'manage roles', value: 'MANAGE_ROLES' }, { text: 'kick', value: 'KICK' }, { text: 'ban', value: 'BAN' }, { text: 'manage messages', value: 'MANAGE_MESSAGES' }, { text: 'mention everyone', value: 'MENTION_EVERYONE' }, { text: 'attach files', value: 'ATTACH' }, { text: 'admin', value: 'ADMIN' }, { text: 'view', value: 'VIEW' }, { text: 'manage users', value: 'MANAGE_USERS' }, { text: 'unmarked aliases', value: 'UNMARKED_ALIASES' }, { text: 'change nickname', value: 'CHANGE_NICKNAME' }, { text: 'manage nicknames', value: 'MANAGE_NICKNAMES' }, { text: 'customize profile', value: 'CUSTOMIZE_PROFILE' }, { text: 'add reactions', value: 'ADD_REACTIONS' }, { text: 'embed links', value: 'EMBED_LINKS' }, { text: 'read history', value: 'READ_HISTORY' }, { text: 'use external emojis', value: 'USE_EXTERNAL_EMOJIS' }, { text: 'pin messages', value: 'PIN_MESSAGES' }, { text: 'connect', value: 'CONNECT' }, { text: 'speak', value: 'SPEAK' }, { text: 'video', value: 'VIDEO' }, { text: 'stream', value: 'STREAM' }, { text: 'use soundboard', value: 'USE_SOUNDBOARD' }] },
           biRoleActions: { acceptReporters: false, items: ['add', 'remove'] },
@@ -563,7 +577,8 @@
         this._instanceSigningKey = null;
         this._instanceSigningToken = null;
         this._bfMineAt = 0;
-        for (const state of this._instances.values()) if (state.velora) { state.cancelled = true; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'disconnected'); this._instances.delete(state.origin); }
+        for (const state of this._instances.values()) if (state.velora) { state.cancelled = true; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'disconnected'); this._instances.delete(state.key || state.origin); }
+        this._hsReset();
     }
 
     _handleWS(msg) {
@@ -3902,112 +3917,126 @@
   NookaraExtension.prototype.chatTyping = async function (args) { return this.bfTypingState({ ...args, STATE: 'on' }); };
   const bfReadyTyping = NookaraExtension.prototype.bfTypingState;
   NookaraExtension.prototype.bfTypingState = async function (args) { await this._bfEnsureSocket(); return bfReadyTyping.call(this, args); };
-  const instanceBlockUrl = 'https://chat.ikelene.net';
-  const U = instanceBlockUrl;
+  const HS_DEFAULT_SID = 's9bff74b337';
+  const U = HS_DEFAULT_SID;
+  const H = 'chat.example.org';
   // [opcode, type, text, { ARG: default | [default, menu] }]. A plain string entry is a section label.
   const instanceBlocks = [
+    'Bonfire account',
+    ['hsSignIn', 'COMMAND', 'sign in to Bonfire with homeserver [HOMESERVER]', { HOMESERVER: 'nookara.cc' }],
+    ['hsSignOut', 'COMMAND', 'sign out of Bonfire', {}],
+    ['hsSignedIn', 'BOOLEAN', 'signed in to Bonfire?', {}],
+    ['hsAccount', 'REPORTER', '[PROP] of my Bonfire account', { PROP: ['handle', 'hsAccountProps'] }],
+    'Bonfire profile fields',
+    ['hsSetField', 'COMMAND', 'set my profile field [KEY] to [VALUE]', { KEY: 'favourite_game', VALUE: 'chess' }],
+    ['hsDeleteField', 'COMMAND', 'delete my profile field [KEY]', { KEY: 'favourite_game' }],
+    ['hsField', 'REPORTER', 'profile field [KEY] of [USER] (blank = me)', { KEY: 'favourite_game', USER: '' }],
+    ['hsFields', 'REPORTER', 'all profile fields of [USER] (blank = me) as JSON', { USER: '' }],
+
     'Bonfire servers: connect',
-    ['biConnect', 'COMMAND', 'connect to Bonfire server [URL]', { URL: U }],
-    ['biConnectLocal', 'COMMAND', 'connect to Bonfire server [URL] as [USERNAME] password [PASSWORD]', { URL: U, USERNAME: '', PASSWORD: '' }],
-    ['biRegister', 'COMMAND', 'register on Bonfire server [URL] as [USERNAME] password [PASSWORD]', { URL: U, USERNAME: '', PASSWORD: '' }],
-    ['biDisconnect', 'COMMAND', 'disconnect from [URL]', { URL: U }],
-    ['biConnected', 'BOOLEAN', 'connected to [URL]?', { URL: U }],
-    ['biMyInstances', 'REPORTER', 'my Bonfire server list (from Nookara) as JSON', {}],
-    ['biSaveInstance', 'COMMAND', 'add [URL] to my Bonfire server list', { URL: U }],
-    ['biForgetInstance', 'COMMAND', 'remove [URL] from my Bonfire server list', { URL: U }],
+    ['hsMyServers', 'REPORTER', 'my servers as JSON', {}],
+    ['hsInviteServerId', 'REPORTER', 'server ID of invite [LINK]', { LINK: 'https://nookara.cc/i/vAkvrmUH' }],
+    ['biConnect', 'COMMAND', 'connect to server [URL]', { URL: U }],
+    ['biConnectLocal', 'COMMAND', 'sign in to homeserver [URL] as [USERNAME] password [PASSWORD]', { URL: H, USERNAME: '', PASSWORD: '' }],
+    ['biRegister', 'COMMAND', 'register on homeserver [URL] as [USERNAME] password [PASSWORD]', { URL: H, USERNAME: '', PASSWORD: '' }],
+    ['biDisconnect', 'COMMAND', 'disconnect from server [URL]', { URL: U }],
+    ['biConnected', 'BOOLEAN', 'connected to server [URL]?', { URL: U }],
+    ['biMyInstances', 'REPORTER', 'my homeserver list (from Nookara) as JSON', {}],
+    ['biSaveInstance', 'COMMAND', 'add homeserver [URL] to my homeserver list', { URL: H }],
+    ['biForgetInstance', 'COMMAND', 'remove homeserver [URL] from my homeserver list', { URL: H }],
     ['biConnectedList', 'REPORTER', 'connected Bonfire servers as JSON', {}],
     ['biHostedServers', 'REPORTER', 'my hosted Bonfire servers as JSON', {}],
     ['biDirectory', 'REPORTER', 'search public Bonfire servers [QUERY] page [PAGE] as JSON', { QUERY: '', PAGE: '1' }],
 
     'Bonfire servers: info',
-    ['biAbout', 'REPORTER', '[PROP] of Bonfire server [URL]', { PROP: ['name', 'biInstanceProps'], URL: U }],
-    ['biHasFeature', 'BOOLEAN', 'Bonfire server [URL] supports [FEATURE]?', { URL: U, FEATURE: ['voice', 'biFeatures'] }],
-    ['biServerName', 'REPORTER', 'server name of [URL]', { URL: U }],
-    ['biMyId', 'REPORTER', 'my id on [URL]', { URL: U }],
-    ['biVoiceInfo', 'REPORTER', 'voice channel info for [CHANNEL] on [URL] as JSON', { CHANNEL: 'Voice', URL: U }],
+    ['biAbout', 'REPORTER', '[PROP] of server [URL]', { PROP: ['name', 'biInstanceProps'], URL: U }],
+    ['biHasFeature', 'BOOLEAN', 'server [URL] supports [FEATURE]?', { URL: U, FEATURE: ['voice', 'biFeatures'] }],
+    ['biServerName', 'REPORTER', 'name of server [URL]', { URL: U }],
+    ['biMyId', 'REPORTER', 'my id in server [URL]', { URL: U }],
+    ['biVoiceInfo', 'REPORTER', 'voice channel info for [CHANNEL] in server [URL] as JSON', { CHANNEL: 'Voice', URL: U }],
 
     'Bonfire communities',
-    ['biCommunity', 'REPORTER', 'community details of [URL] as JSON', { URL: U }],
-    ['biJoin', 'COMMAND', 'join the community on [URL]', { URL: U }],
-    ['biPending', 'BOOLEAN', 'join request pending on [URL]?', { URL: U }],
-    ['biLeave', 'COMMAND', 'leave the community on [URL]', { URL: U }],
-    ['biMembers', 'REPORTER', 'members of [URL] as JSON', { URL: U }],
-    ['biRoles', 'REPORTER', 'roles of [URL] as JSON', { URL: U }],
-    ['biPermissions', 'REPORTER', 'my permission mask on [URL]', { URL: U }],
-    ['biHasPermission', 'BOOLEAN', 'I have permission [PERMISSION] in channel [CHANNEL] on [URL]?', { PERMISSION: ['SEND', 'bfPermissions'], CHANNEL: 'general', URL: U }],
-    ['biSetRole', 'COMMAND', '[ACTION] role [ROLE] for member [USER] on [URL]', { ACTION: ['add', 'biRoleActions'], ROLE: '', USER: '', URL: U }],
-    ['biKick', 'COMMAND', 'kick member [USER] from [URL]', { USER: '', URL: U }],
-    ['biBan', 'COMMAND', 'ban member [USER] from [URL]', { USER: '', URL: U }],
-    ['biUnban', 'COMMAND', 'unban [USER] on [URL]', { USER: '', URL: U }],
-    ['biJoinRequests', 'REPORTER', 'pending join requests on [URL] as JSON', { URL: U }],
-    ['biAcceptRequest', 'COMMAND', 'accept join request from [USER] on [URL]', { USER: '', URL: U }],
-    ['biDenyRequest', 'COMMAND', 'deny join request from [USER] on [URL]', { USER: '', URL: U }],
+    ['biCommunity', 'REPORTER', 'details of server [URL] as JSON', { URL: U }],
+    ['biJoin', 'COMMAND', 'join server [URL]', { URL: U }],
+    ['biPending', 'BOOLEAN', 'join request pending in server [URL]?', { URL: U }],
+    ['biLeave', 'COMMAND', 'leave server [URL]', { URL: U }],
+    ['biMembers', 'REPORTER', 'members of server [URL] as JSON', { URL: U }],
+    ['biRoles', 'REPORTER', 'roles of server [URL] as JSON', { URL: U }],
+    ['biPermissions', 'REPORTER', 'my permission mask in server [URL]', { URL: U }],
+    ['biHasPermission', 'BOOLEAN', 'I have permission [PERMISSION] in channel [CHANNEL] in server [URL]?', { PERMISSION: ['SEND', 'bfPermissions'], CHANNEL: 'general', URL: U }],
+    ['biSetRole', 'COMMAND', '[ACTION] role [ROLE] for member [USER] in server [URL]', { ACTION: ['add', 'biRoleActions'], ROLE: '', USER: '', URL: U }],
+    ['biKick', 'COMMAND', 'kick member [USER] from server [URL]', { USER: '', URL: U }],
+    ['biBan', 'COMMAND', 'ban member [USER] from server [URL]', { USER: '', URL: U }],
+    ['biUnban', 'COMMAND', 'unban [USER] in server [URL]', { USER: '', URL: U }],
+    ['biJoinRequests', 'REPORTER', 'pending join requests in server [URL] as JSON', { URL: U }],
+    ['biAcceptRequest', 'COMMAND', 'accept join request from [USER] in server [URL]', { USER: '', URL: U }],
+    ['biDenyRequest', 'COMMAND', 'deny join request from [USER] in server [URL]', { USER: '', URL: U }],
 
     'Bonfire invites',
-    ['biCreateInvite', 'REPORTER', 'create invite on [URL] expires in [SECONDS] seconds (0 = never) max uses [USES] (0 = unlimited)', { URL: U, SECONDS: '0', USES: '0' }],
-    ['biInviteLink', 'REPORTER', 'invite link for code [CODE] on [URL]', { CODE: '', URL: U }],
-    ['biInviteInfo', 'REPORTER', 'invite [CODE] details on [URL] as JSON', { CODE: '', URL: U }],
-    ['biJoinInvite', 'COMMAND', 'join with invite [CODE] on [URL]', { CODE: '', URL: U }],
-    ['biInvites', 'REPORTER', 'invites of [URL] as JSON', { URL: U }],
-    ['biDeleteInvite', 'COMMAND', 'delete invite [CODE] on [URL]', { CODE: '', URL: U }],
+    ['biCreateInvite', 'REPORTER', 'create invite in server [URL] expires in [SECONDS] seconds (0 = never) max uses [USES] (0 = unlimited)', { URL: U, SECONDS: '0', USES: '0' }],
+    ['biInviteLink', 'REPORTER', 'link of invite [CODE] (server [URL] optional)', { CODE: '', URL: '' }],
+    ['biInviteInfo', 'REPORTER', 'invite [CODE] details as JSON (server [URL] optional)', { CODE: 'https://nookara.cc/i/vAkvrmUH', URL: '' }],
+    ['biJoinInvite', 'COMMAND', 'join with invite [CODE] (server [URL] optional)', { CODE: 'https://nookara.cc/i/vAkvrmUH', URL: '' }],
+    ['biInvites', 'REPORTER', 'invites of server [URL] as JSON', { URL: U }],
+    ['biDeleteInvite', 'COMMAND', 'delete invite [CODE] in server [URL]', { CODE: '', URL: U }],
 
     'Bonfire channels',
-    ['biChannels', 'REPORTER', 'channels of [URL] as JSON', { URL: U }],
-    ['biChannelId', 'REPORTER', 'channel id named [NAME] on [URL]', { NAME: 'general', URL: U }],
-    ['biChannelProp', 'REPORTER', '[PROP] of channel [CHANNEL] on [URL]', { PROP: ['topic', 'biChannelProps'], CHANNEL: 'general', URL: U }],
-    ['biCreateChannel', 'COMMAND', 'create [TYPE] channel [NAME] on [URL]', { TYPE: ['text', 'biChannelTypes'], NAME: 'new-channel', URL: U }],
-    ['biRenameChannel', 'COMMAND', 'rename channel [CHANNEL] to [NAME] on [URL]', { CHANNEL: 'general', NAME: 'chat', URL: U }],
-    ['biDeleteChannel', 'COMMAND', 'delete channel [CHANNEL] on [URL]', { CHANNEL: 'old-channel', URL: U }],
+    ['biChannels', 'REPORTER', 'channels of server [URL] as JSON', { URL: U }],
+    ['biChannelId', 'REPORTER', 'channel id named [NAME] in server [URL]', { NAME: 'general', URL: U }],
+    ['biChannelProp', 'REPORTER', '[PROP] of channel [CHANNEL] in server [URL]', { PROP: ['topic', 'biChannelProps'], CHANNEL: 'general', URL: U }],
+    ['biCreateChannel', 'COMMAND', 'create [TYPE] channel [NAME] in server [URL]', { TYPE: ['text', 'biChannelTypes'], NAME: 'new-channel', URL: U }],
+    ['biRenameChannel', 'COMMAND', 'rename channel [CHANNEL] to [NAME] in server [URL]', { CHANNEL: 'general', NAME: 'chat', URL: U }],
+    ['biDeleteChannel', 'COMMAND', 'delete channel [CHANNEL] in server [URL]', { CHANNEL: 'old-channel', URL: U }],
 
     'Bonfire messages',
-    ['biSend', 'COMMAND', 'send [TEXT] to channel [CHANNEL] on [URL]', { TEXT: 'Hello!', CHANNEL: 'general', URL: U }],
-    ['biReply', 'COMMAND', 'reply [TEXT] to message [ID] in channel [CHANNEL] on [URL]', { TEXT: 'Hello!', ID: '', CHANNEL: 'general', URL: U }],
-    ['biEdit', 'COMMAND', 'edit message [ID] to [TEXT] in channel [CHANNEL] on [URL]', { ID: '', TEXT: 'Edited', CHANNEL: 'general', URL: U }],
-    ['biSendAlias', 'COMMAND', 'send [TEXT] as bot [TOKEN] to channel id [CHANNEL] on [URL] with alias [NAME] and avatar [AVATAR]', { TEXT: 'Hello!', TOKEN: '', CHANNEL: '', URL: U, NAME: 'Narrator', AVATAR: '' }],
-    ['biEditAlias', 'COMMAND', 'set alias of message [ID] in channel id [CHANNEL] as bot [TOKEN] on [URL] to [NAME] and avatar [AVATAR] (blank name clears it)', { ID: '', CHANNEL: '', TOKEN: '', URL: U, NAME: '', AVATAR: '' }],
-    ['biDelete', 'COMMAND', 'delete message [ID] on [URL]', { ID: '', URL: U }],
-    ['biReact', 'COMMAND', 'react [EMOJI] to message [ID] on [URL]', { EMOJI: 'like', ID: '', URL: U }],
-    ['biUnreact', 'COMMAND', 'remove my reaction [EMOJI] from message [ID] on [URL]', { EMOJI: 'like', ID: '', URL: U }],
-    ['biPin', 'COMMAND', 'pin message [ID] on [URL]', { ID: '', URL: U }],
-    ['biUnpin', 'COMMAND', 'unpin message [ID] on [URL]', { ID: '', URL: U }],
-    ['biPins', 'REPORTER', 'pinned messages in channel [CHANNEL] on [URL] as JSON', { CHANNEL: 'general', URL: U }],
-    ['biMessages', 'REPORTER', 'messages in channel [CHANNEL] on [URL] as JSON', { CHANNEL: 'general', URL: U }],
-    ['biHistory', 'REPORTER', 'messages in channel [CHANNEL] on [URL] filters JSON [QUERY]', { CHANNEL: 'general', URL: U, QUERY: '{"limit":50}' }],
-    ['biMessage', 'REPORTER', 'message [ID] in channel [CHANNEL] on [URL] as JSON', { ID: '', CHANNEL: 'general', URL: U }],
-    ['biSearch', 'REPORTER', 'search [QUERY] in channel [CHANNEL] on [URL] as JSON', { QUERY: '', CHANNEL: 'general', URL: U }],
-    ['biSearchAll', 'REPORTER', 'search [QUERY] in the whole community on [URL] as JSON', { QUERY: '', URL: U }],
-    ['biMarkRead', 'COMMAND', 'mark channel [CHANNEL] as read on [URL] (up to message [ID], blank = latest)', { CHANNEL: 'general', ID: '', URL: U }],
-    ['biTyping', 'COMMAND', 'show me typing in channel [CHANNEL] on [URL]', { CHANNEL: 'general', URL: U }],
-    ['biTypingUsers', 'REPORTER', 'who is typing in channel [CHANNEL] on [URL] as JSON', { CHANNEL: 'general', URL: U }],
-    ['biWhenMessage', 'HAT', 'when a message is sent in [CHANNEL] on [URL]', { CHANNEL: 'general', URL: U }],
-    ['biWhenEvent', 'HAT', 'when [EVENT] happens on [URL]', { EVENT: ['chat_reactions', 'biEvents'], URL: U }],
-    ['biEventJson', 'REPORTER', 'latest event on [URL] as JSON', { URL: U }],
-    ['biLastText', 'REPORTER', 'last message text on [URL]', { URL: U }],
-    ['biLastAuthor', 'REPORTER', 'last message author on [URL]', { URL: U }],
-    ['biLastAlias', 'REPORTER', 'alias name of last message on [URL] (blank when none)', { URL: U }],
-    ['biLastId', 'REPORTER', 'last message id on [URL]', { URL: U }],
-    ['biLastChannel', 'REPORTER', 'last message channel on [URL]', { URL: U }],
-    ['biLastProp', 'REPORTER', '[PROP] of the latest message on [URL]', { PROP: ['author name', 'biLastProps'], URL: U }],
+    ['biSend', 'COMMAND', 'send [TEXT] to channel [CHANNEL] in server [URL]', { TEXT: 'Hello!', CHANNEL: 'general', URL: U }],
+    ['biReply', 'COMMAND', 'reply [TEXT] to message [ID] in channel [CHANNEL] in server [URL]', { TEXT: 'Hello!', ID: '', CHANNEL: 'general', URL: U }],
+    ['biEdit', 'COMMAND', 'edit message [ID] to [TEXT] in channel [CHANNEL] in server [URL]', { ID: '', TEXT: 'Edited', CHANNEL: 'general', URL: U }],
+    ['biSendAlias', 'COMMAND', 'send [TEXT] as bot [TOKEN] to channel id [CHANNEL] in server [URL] with alias [NAME] and avatar [AVATAR]', { TEXT: 'Hello!', TOKEN: '', CHANNEL: '', URL: U, NAME: 'Narrator', AVATAR: '' }],
+    ['biEditAlias', 'COMMAND', 'set alias of message [ID] in channel id [CHANNEL] as bot [TOKEN] in server [URL] to [NAME] and avatar [AVATAR] (blank name clears it)', { ID: '', CHANNEL: '', TOKEN: '', URL: U, NAME: '', AVATAR: '' }],
+    ['biDelete', 'COMMAND', 'delete message [ID] in server [URL]', { ID: '', URL: U }],
+    ['biReact', 'COMMAND', 'react [EMOJI] to message [ID] in server [URL]', { EMOJI: 'like', ID: '', URL: U }],
+    ['biUnreact', 'COMMAND', 'remove my reaction [EMOJI] from message [ID] in server [URL]', { EMOJI: 'like', ID: '', URL: U }],
+    ['biPin', 'COMMAND', 'pin message [ID] in server [URL]', { ID: '', URL: U }],
+    ['biUnpin', 'COMMAND', 'unpin message [ID] in server [URL]', { ID: '', URL: U }],
+    ['biPins', 'REPORTER', 'pinned messages in channel [CHANNEL] in server [URL] as JSON', { CHANNEL: 'general', URL: U }],
+    ['biMessages', 'REPORTER', 'messages in channel [CHANNEL] in server [URL] as JSON', { CHANNEL: 'general', URL: U }],
+    ['biHistory', 'REPORTER', 'messages in channel [CHANNEL] in server [URL] filters JSON [QUERY]', { CHANNEL: 'general', URL: U, QUERY: '{"limit":50}' }],
+    ['biMessage', 'REPORTER', 'message [ID] in channel [CHANNEL] in server [URL] as JSON', { ID: '', CHANNEL: 'general', URL: U }],
+    ['biSearch', 'REPORTER', 'search [QUERY] in channel [CHANNEL] in server [URL] as JSON', { QUERY: '', CHANNEL: 'general', URL: U }],
+    ['biSearchAll', 'REPORTER', 'search [QUERY] in all of server [URL] as JSON', { QUERY: '', URL: U }],
+    ['biMarkRead', 'COMMAND', 'mark channel [CHANNEL] as read in server [URL] (up to message [ID], blank = latest)', { CHANNEL: 'general', ID: '', URL: U }],
+    ['biTyping', 'COMMAND', 'show me typing in channel [CHANNEL] in server [URL]', { CHANNEL: 'general', URL: U }],
+    ['biTypingUsers', 'REPORTER', 'who is typing in channel [CHANNEL] in server [URL] as JSON', { CHANNEL: 'general', URL: U }],
+    ['biWhenMessage', 'HAT', 'when a message is sent in [CHANNEL] in server [URL]', { CHANNEL: 'general', URL: U }],
+    ['biWhenEvent', 'HAT', 'when [EVENT] happens in server [URL]', { EVENT: ['chat_reactions', 'biEvents'], URL: U }],
+    ['biEventJson', 'REPORTER', 'latest event in server [URL] as JSON', { URL: U }],
+    ['biLastText', 'REPORTER', 'last message text in server [URL]', { URL: U }],
+    ['biLastAuthor', 'REPORTER', 'last message author in server [URL]', { URL: U }],
+    ['biLastAlias', 'REPORTER', 'alias name of last message in server [URL] (blank when none)', { URL: U }],
+    ['biLastId', 'REPORTER', 'last message id in server [URL]', { URL: U }],
+    ['biLastChannel', 'REPORTER', 'last message channel in server [URL]', { URL: U }],
+    ['biLastProp', 'REPORTER', '[PROP] of the latest message in server [URL]', { PROP: ['author name', 'biLastProps'], URL: U }],
 
     'Bonfire media',
-    ['biUpload', 'REPORTER', 'upload file [FILE] named [FILENAME] for channel [CHANNEL] on [URL] as attachment JSON', { FILE: '', FILENAME: 'file.png', CHANNEL: 'general', URL: U }],
-    ['biImportMedia', 'REPORTER', 'import media from [MEDIA_URL] for channel [CHANNEL] on [URL] as attachment JSON', { MEDIA_URL: 'https://', CHANNEL: 'general', URL: U }],
-    ['biSendAttachments', 'COMMAND', 'send [TEXT] with attachments JSON [ATTACHMENTS] to channel [CHANNEL] on [URL]', { TEXT: '', ATTACHMENTS: '[]', CHANNEL: 'general', URL: U }],
-    ['biSendFile', 'COMMAND', 'send [TEXT] with file [FILE] named [FILENAME] to channel [CHANNEL] on [URL]', { TEXT: '', FILE: '', FILENAME: 'file.png', CHANNEL: 'general', URL: U }],
+    ['biUpload', 'REPORTER', 'upload file [FILE] named [FILENAME] for channel [CHANNEL] in server [URL] as attachment JSON', { FILE: '', FILENAME: 'file.png', CHANNEL: 'general', URL: U }],
+    ['biImportMedia', 'REPORTER', 'import media from [MEDIA_URL] for channel [CHANNEL] in server [URL] as attachment JSON', { MEDIA_URL: 'https://', CHANNEL: 'general', URL: U }],
+    ['biSendAttachments', 'COMMAND', 'send [TEXT] with attachments JSON [ATTACHMENTS] to channel [CHANNEL] in server [URL]', { TEXT: '', ATTACHMENTS: '[]', CHANNEL: 'general', URL: U }],
+    ['biSendFile', 'COMMAND', 'send [TEXT] with file [FILE] named [FILENAME] to channel [CHANNEL] in server [URL]', { TEXT: '', FILE: '', FILENAME: 'file.png', CHANNEL: 'general', URL: U }],
 
     'Bonfire stickers',
-    ['biStickers', 'REPORTER', 'stickers of [URL] as JSON', { URL: U }],
-    ['biSendSticker', 'COMMAND', 'send sticker [STICKER] to channel [CHANNEL] on [URL]', { STICKER: '', CHANNEL: 'general', URL: U }],
-    ['biAddSticker', 'REPORTER', 'add sticker named [NAME] from file [FILE] filename [FILENAME] on [URL] as JSON', { NAME: 'sticker', FILE: '', FILENAME: 'sticker.png', URL: U }],
-    ['biRenameSticker', 'COMMAND', 'rename sticker [STICKER] to [NAME] on [URL]', { STICKER: '', NAME: 'sticker', URL: U }],
-    ['biDeleteSticker', 'COMMAND', 'delete sticker [STICKER] on [URL]', { STICKER: '', URL: U }],
-    ['biMessageSticker', 'REPORTER', 'sticker of message [ID] in channel [CHANNEL] on [URL] as JSON', { ID: '', CHANNEL: 'general', URL: U }],
+    ['biStickers', 'REPORTER', 'stickers of server [URL] as JSON', { URL: U }],
+    ['biSendSticker', 'COMMAND', 'send sticker [STICKER] to channel [CHANNEL] in server [URL]', { STICKER: '', CHANNEL: 'general', URL: U }],
+    ['biAddSticker', 'REPORTER', 'add sticker named [NAME] from file [FILE] filename [FILENAME] in server [URL] as JSON', { NAME: 'sticker', FILE: '', FILENAME: 'sticker.png', URL: U }],
+    ['biRenameSticker', 'COMMAND', 'rename sticker [STICKER] to [NAME] in server [URL]', { STICKER: '', NAME: 'sticker', URL: U }],
+    ['biDeleteSticker', 'COMMAND', 'delete sticker [STICKER] in server [URL]', { STICKER: '', URL: U }],
+    ['biMessageSticker', 'REPORTER', 'sticker of message [ID] in channel [CHANNEL] in server [URL] as JSON', { ID: '', CHANNEL: 'general', URL: U }],
 
     'Bonfire bots',
-    ['biBots', 'REPORTER', 'bots on [URL] as JSON', { URL: U }],
-    ['biCreateBot', 'REPORTER', 'create bot [NAME] description [DESCRIPTION] on [URL] (shows the token once) as JSON', { NAME: 'MyBot', DESCRIPTION: '', URL: U }],
-    ['biRemoveBot', 'COMMAND', 'remove bot [BOT] from [URL]', { BOT: '', URL: U }],
-    ['biAddGalleryBot', 'COMMAND', 'add gallery bot [BOT] to the community on [URL]', { BOT: '', URL: U }],
+    ['biBots', 'REPORTER', 'bots in server [URL] as JSON', { URL: U }],
+    ['biCreateBot', 'REPORTER', 'create bot [NAME] description [DESCRIPTION] in server [URL] (shows the token once) as JSON', { NAME: 'MyBot', DESCRIPTION: '', URL: U }],
+    ['biRemoveBot', 'COMMAND', 'remove bot [BOT] from server [URL]', { BOT: '', URL: U }],
+    ['biAddGalleryBot', 'COMMAND', 'add gallery bot [BOT] to server [URL]', { BOT: '', URL: U }],
 
     'Bonfire bot DMs (Nookara)',
     ['biOpenBotDm', 'COMMAND', 'open DM with user [ID] as bot [TOKEN]', { ID: '', TOKEN: '' }],
@@ -4026,8 +4055,8 @@
     ['biBotDmError', 'REPORTER', 'last bot DM error', {}],
 
     'Bonfire advanced',
-    ['biApi', 'REPORTER', 'call [METHOD] [PATH] on [URL] options JSON [OPTIONS]', { METHOD: ['GET', 'biMethods'], PATH: '/servers', URL: U, OPTIONS: '{}' }],
-    ['biWebhook', 'COMMAND', 'send [TEXT] as webhook [WEBHOOK_URL]', { TEXT: 'Hello!', WEBHOOK_URL: 'https://chat.ikelene.net/api/v1/webhooks/ID/TOKEN' }],
+    ['biApi', 'REPORTER', 'call [METHOD] [PATH] on the homeserver of server [URL] options JSON [OPTIONS]', { METHOD: ['GET', 'biMethods'], PATH: '/servers', URL: U, OPTIONS: '{}' }],
+    ['biWebhook', 'COMMAND', 'send [TEXT] as webhook [WEBHOOK_URL]', { TEXT: 'Hello!', WEBHOOK_URL: 'https://chat.nookara.cc/api/v1/webhooks/ID/TOKEN' }],
   ];
   const instanceCanonical = value => {
     if (value === null || value === undefined) return 'null';
@@ -4070,63 +4099,70 @@
     return list.map(instanceAttachment);
   };
   const instanceNumber = (value, fallback = 0) => { const n = Number(bfString(value).trim()); return Number.isFinite(n) ? n : fallback; };
-  // homeservers (2.0.13): a server is slug@domain on a homeserver that hosts many. A [URL] can be the homeserver's url (its default
-  // server, as before) or one server: slug@domain, an Ember link (…#/s/slug@domain/…) or an invite page link (https://host/i/slug[/code]).
-  const HS_SLUG = /^[a-z0-9](?:[a-z0-9-]{1,30}[a-z0-9])$/;
+  // server IDs (2.1.0): a server is named by its ID (s9bff74b337) and nothing else: no url, no slug, no address. The extension
+  // finds the homeserver itself: it asks Nookara which homeservers the account uses, signs in to each once and lists the servers
+  // the account is in (the directory, sid -> homeserver). Only two things still name a homeserver: an invite (a link or a code)
+  // and the blocks for homeservers with their own accounts (username + password), which take the homeserver's domain.
   const HS_DOMAIN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*(?::\d{1,5})?$/;
   const HS_CODE = /^[A-Za-z0-9_-]{1,64}$/;
-  // 'slug@domain[/code]' -> { slug, domain, code } | null
-  const hsAddress = text => {
-    const m = /^([^@\s/]+)@([^@\s/]+)(?:\/([^/\s]*))?\/?$/.exec(bfString(text).trim());
-    if (!m) return null;
-    const slug = m[1].toLowerCase(), domain = m[2].toLowerCase(), code = m[3] || null;
-    if (!HS_SLUG.test(slug) || slug.includes('--') || !HS_DOMAIN.test(domain) || (code && !HS_CODE.test(code))) return null;
-    return { slug, domain, code };
+  const HS_SID = /^s[0-9a-f]{6,40}$/;
+  const hsNotAnId = () => new Error('Servers are named by their server ID now (like s9bff74b337): use the "my servers" block to find it.');
+  const hsNotIn = (sid, why = '') => new Error(`You are not in a server with ID ${sid}${why}: join it with an invite link first ("join with invite").`);
+  // server objects as blocks hand them out: no slug, no address
+  const hsStrip = server => {
+    if (!server || typeof server !== 'object') return server;
+    const { slug, address, ...rest } = server;
+    return rest;
   };
-  // anything that names one server (and maybe an invite code) -> { slug, domain | null, origin | null, code | null } | null
-  const hsParse = value => {
+  const hsHost = origin => { try { return new URL(origin).host; } catch { return ''; } };
+  const HS_NOOKARA = 'nookara.cc';
+  const hsNotSignedIn = () => new Error('Not signed in: use "sign in to Ember with homeserver" (or sign in with the Nookara Login extension).');
+  const hsLetsIn = discovery => !['', 'none'].includes(bfString(discovery?.federation?.accepts_remote || ''));
+  const hsEnding = held => held.expires !== undefined && held.expires - Date.now() < 60000;
+  const hsTokens = (account, tokens) => {
+    if (!tokens.access_token || !tokens.refresh_token) throw new Error('Invalid sign-in response.');
+    return Object.assign(account, { access: tokens.access_token, refresh: tokens.refresh_token, expires: Date.now() + (Number(tokens.expires_in) || 3600) * 1000 });
+  };
+  const hsDomainOf = (origin, discovery) => bfString(discovery?.homeserver?.domain || '') || hsHost(origin);
+  // an invite as people paste it -> { url (a link its homeserver answers) | origin | domain, code | null, last } | null.
+  // Links: https://nookara.cc/i/<code>, older https://domain/i/<name>/<code>, an old Nookara link (…#/i/<homeserver>/invite/<code>),
+  // Ember's #/i/<name>@<domain>/<code>, <name>@<domain>/<code>, or just the code.
+  const hsInviteParse = value => {
     const text = bfString(value).trim();
     if (!text || /\s/.test(text)) return null;
-    const route = /#\/([si])\/([^/?#]+)(?:\/([^/?#]+))?/.exec(text); // Ember: #/s/slug@domain[/cid[/mid]] and #/i/slug@domain[/code]
+    const old = /#\/i\/([^/]+)\/invite\/([A-Za-z0-9_-]+)/.exec(text);
+    if (old) {
+      let origin = old[1];
+      try { origin = decodeURIComponent(origin); } catch { /* keep as is */ }
+      return { url: null, origin: /^https?:\/\//i.test(origin) ? origin : 'https://' + origin, domain: null, code: old[2], last: old[2] };
+    }
+    const route = /#\/i\/([^/?#]+)\/([A-Za-z0-9_-]+)/.exec(text);
     if (route) {
-      let who = route[2];
+      let who = route[1];
       try { who = decodeURIComponent(who); } catch { return null; }
-      const a = !/^https?:/i.test(who) && hsAddress(who);
-      if (a) return { slug: a.slug, domain: a.domain, origin: null, code: route[1] === 'i' && route[3] && HS_CODE.test(route[3]) ? route[3] : null };
-      return null;
+      const domain = who.slice(who.lastIndexOf('@') + 1).toLowerCase();
+      return who.includes('@') && HS_DOMAIN.test(domain) ? { url: null, origin: null, domain, code: route[2], last: route[2] } : null;
     }
     if (/^https?:\/\//i.test(text)) {
       let u;
       try { u = new URL(text); } catch { return null; }
-      const m = /^(?:\/[^/]+)*\/i\/([^/]+)(?:\/([^/]+))?\/?$/.exec(u.pathname); // the homeserver's invite page
-      if (!m || u.username || u.password) return null;
-      const slug = m[1].toLowerCase();
-      if (!HS_SLUG.test(slug) || (m[2] && !HS_CODE.test(m[2]))) return null;
-      return { slug, domain: null, origin: u.origin, code: m[2] || null };
+      const m = /^(?:\/[^/]+)*\/i\/([^/]+)(?:\/([^/]+))?\/?$/.exec(u.pathname);
+      if (!m || u.username || u.password || !HS_CODE.test(m[2] || m[1])) return null;
+      // one part after /i/: the homeserver says which invite (or listed server) it is
+      return { url: u.origin + u.pathname.replace(/\/$/, ''), origin: null, domain: null, code: m[2] || null, last: m[2] || m[1] };
     }
-    const a = hsAddress(text);
-    return a ? { slug: a.slug, domain: a.domain, origin: null, code: a.code } : null;
+    const at = /^[^@\s/]+@([^@\s/]+)\/([A-Za-z0-9_-]+)\/?$/.exec(text);
+    if (at) return HS_DOMAIN.test(at[1].toLowerCase()) ? { url: null, origin: null, domain: at[1].toLowerCase(), code: at[2], last: at[2] } : null;
+    return HS_CODE.test(text) ? { url: null, origin: null, domain: null, code: text, last: text } : null;
   };
-  // an invite can be pasted as a bare code, as an old Nookara/Bonfire invite link (VELORA/chat#/i/<instance>/invite/<code>),
-  // or (homeservers) as https://domain/i/slug/code, slug@domain/code or Ember's #/i/slug@domain/code. `origin` is a [URL] reference.
-  const instanceParseInvite = (code, url) => {
-    const text = bfString(code).trim();
-    const link = text.match(/#\/i\/([^/]+)\/invite\/([A-Za-z0-9_-]+)/);
-    if (link) {
-      let origin = link[1];
-      try { origin = decodeURIComponent(origin); } catch { /* keep as is */ }
-      return { origin: /^https?:\/\//i.test(origin) ? origin : 'https://' + origin, code: link[2] };
-    }
-    const hs = hsParse(text);
-    if (hs?.code) return { origin: hs.origin ? `${hs.origin}/i/${hs.slug}` : `${hs.slug}@${hs.domain}`, code: hs.code };
-    return { origin: bfString(url).trim(), code: text.split('/').pop() };
-  };
+  // just the code of an invite (a link's last part)
+  const hsInviteCode = value => hsInviteParse(value)?.last || bfString(value).trim().replace(/\/+$/, '').split('/').pop();
   Object.assign(NookaraExtension.prototype, {
     _instanceUrlOrigin(value) {
       let url;
-      try { url = new URL(bfString(value).trim()); } catch { throw new Error('Invalid Ember server URL.'); }
+      try { url = new URL(bfString(value).trim()); } catch { throw new Error('Invalid homeserver address.'); }
       if (url.username || url.password || (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === 'localhost'))) {
-        throw new Error('Ember servers require HTTPS (HTTP is allowed only on localhost).');
+        throw new Error('Homeservers require HTTPS (HTTP is allowed only on localhost).');
       }
       return url.origin;
     },
@@ -4140,34 +4176,460 @@
       const domain = bfString(discovery?.homeserver?.domain || '').toLowerCase();
       if (domain && HS_DOMAIN.test(domain)) (this._hsOrigins ||= new Map()).set(domain, origin);
     },
-    // a [URL] input -> { origin, slug | null, domain | null, key, ref }. key names one connection: the origin for a homeserver's
-    // default server (what every older project uses), origin|slug for one server of a homeserver.
-    _instanceRef(value) {
-      const keyed = /^(https?:\/\/[^|/\s]+)\|([a-z0-9-]{3,32})$/.exec(bfString(value).trim()); // a connection key, origin|slug
-      if (keyed) value = `${keyed[1]}/i/${keyed[2]}`;
-      const hs = hsParse(value);
-      if (hs) {
-        const origin = hs.origin ? this._instanceUrlOrigin(hs.origin) : this._hsOriginOf(hs.domain);
-        return { origin, slug: hs.slug, domain: hs.domain, key: `${origin}|${hs.slug}`, ref: hs.domain ? `${hs.slug}@${hs.domain}` : `${origin}/i/${hs.slug}` };
-      }
-      const origin = this._instanceUrlOrigin(value);
-      return { origin, slug: null, domain: null, key: origin, ref: origin };
-    },
-    _instanceOrigin(value) { return this._instanceRef(value).origin; },
-    _instanceKey(value) { return this._instanceRef(value).key; },
-    // like _instanceRef, but asks a domain's /.well-known/ember who serves it when it isn't known yet (one delegation step)
-    async _instanceResolveRef(value) {
-      const hs = hsParse(value);
-      if (hs?.domain && !this._hsOrigins?.has(hs.domain)) {
-        const first = this._hsOriginOf(hs.domain);
+    // a [homeserver] slot (only the blocks for homeservers with their own accounts have one): its domain, like chat.example.org.
+    // Asks the domain's /.well-known/ember who serves it when that isn't known yet (one delegation step).
+    async _hsHomeserverOrigin(value) {
+      const text = bfString(value).trim().toLowerCase().replace(/\/+$/, '');
+      if (HS_SID.test(text)) throw new Error('This block needs a homeserver (like chat.example.org), not a server ID.');
+      if (/^https?:\/\/[^/\s]+$/.test(text)) return this._instanceUrlOrigin(text);
+      if (!text || !HS_DOMAIN.test(text)) throw new Error('Enter the homeserver (like chat.example.org).');
+      if (!this._hsOrigins?.has(text)) {
+        const first = this._hsOriginOf(text);
         try {
           let d = await this._instanceFetch(first, '/.well-known/ember');
           let origin = first;
           if (typeof d.homeserver === 'string') { origin = this._instanceUrlOrigin(d.homeserver); d = await this._instanceFetch(origin, '/.well-known/ember'); }
-          if (bfString(d.homeserver?.domain).toLowerCase() === hs.domain) (this._hsOrigins ||= new Map()).set(hs.domain, origin);
+          if (bfString(d.homeserver?.domain).toLowerCase() === text) (this._hsOrigins ||= new Map()).set(text, origin);
         } catch { /* fall back to https://domain */ }
       }
-      return this._instanceRef(value);
+      return this._hsOriginOf(text);
+    },
+    // a server slot -> the server ID in it. Anything else (a url, name@domain, an invite link, a homeserver's name) is refused.
+    _serverId(value) {
+      const text = bfString(value).trim();
+      if (!text) throw new Error('Enter a server ID (like s9bff74b337): the "my servers" block lists yours.');
+      if (!HS_SID.test(text)) throw hsNotAnId();
+      return text;
+    },
+    // a server slot -> { origin, sid, key, ref }, from the directory as it is now. key names one connection: origin|sid.
+    _instanceRef(value) {
+      const sid = this._serverId(value), entry = this._hsDir?.get(sid);
+      if (!entry) throw hsNotIn(sid);
+      return { origin: entry.origin, sid, key: `${entry.origin}|${sid}`, ref: sid };
+    },
+    // like _instanceRef, but looks the account's homeservers over again first when the ID isn't known (one re-scan)
+    async _instanceResolveRef(value) {
+      const sid = this._serverId(value);
+      if (!this._hsDir?.has(sid)) {
+        await this._hsScan(true);
+        if (!this._hsDir?.has(sid)) {
+          const failed = [...(this._hsScanErrors || new Map())].map(([origin, message]) => `${hsHost(origin)}: ${message}`);
+          throw hsNotIn(sid, failed.length ? ` (could not look on ${failed.join('; ')})` : '');
+        }
+      }
+      return this._instanceRef(sid);
+    },
+    // ── the directory: every server the account is in, on every homeserver it uses ──
+    _hsDirSet(origin, server, { member = true, pending = false } = {}) {
+      const sid = bfString(server?.sid);
+      if (!HS_SID.test(sid)) return;
+      const had = (this._hsDir ||= new Map()).get(sid);
+      this._hsDir.set(sid, { sid, origin, server: { ...(had?.origin === origin ? had.server : null), ...server }, member, pending });
+    },
+    // what a homeserver's GET /servers answered: those are the servers the account is in there
+    _hsDirFill(origin, servers) {
+      const dir = (this._hsDir ||= new Map()), seen = new Set((servers || []).map(server => bfString(server?.sid)));
+      for (const [sid, entry] of dir) if (entry.origin === origin && entry.member && !seen.has(sid)) dir.delete(sid);
+      for (const server of servers || []) this._hsDirSet(origin, server);
+    },
+    _hsKnownOrigins() {
+      return [...new Set([...(this._hsListed || []), ...(this._hsSessions || new Map()).keys(), ...[...(this._hsDir || new Map()).values()].map(entry => entry.origin)])];
+    },
+    // look over the homeservers once (lazily, on the first block that names a server), again when forced: at most every 5 s
+    _hsScan(force = false) {
+      if (this._hsScanning) return this._hsScanning;
+      if (this._hsScannedAt && (!force || Date.now() - this._hsScannedAt < 5000)) return Promise.resolve();
+      const run = this._hsScanNow();
+      this._hsScanning = run;
+      run.then(() => { this._hsScannedAt = Date.now(); }, () => {}).then(() => { if (this._hsScanning === run) this._hsScanning = null; });
+      return run;
+    },
+    async _hsScanNow() {
+      const sessions = (this._hsSessions ||= new Map());
+      const origins = new Set(sessions.keys()); // homeservers signed in to with their own accounts
+      const home = this._hsHome();
+      let nookara = false;
+      if (home) {
+        // the account's own homeserver and the ones this project has used before
+        origins.add(home.origin);
+        for (const domain of this._hsUsed || []) { try { origins.add(await this._hsHomeserverOrigin(domain)); } catch { /* skip */ } }
+      } else {
+        try { if (!this._token) throw hsNotSignedIn(); this._requireScope(SCOPES.CHAT); nookara = true; }
+        catch (error) { if (!sessions.size) throw error; }
+      }
+      if (nookara) {
+        // the homeservers this account uses (the same list Ember keeps)
+        const listed = [];
+        for (const item of (await this._bfRequest('/bonfire/instances')).instances || []) {
+          try { listed.push(this._instanceUrlOrigin(item.url)); } catch { /* skip a bad entry */ }
+        }
+        this._hsListed = listed;
+        for (const origin of listed) origins.add(origin);
+      }
+      const errors = new Map();
+      await Promise.all([...origins].map(async origin => {
+        try { await this._hsListServers(origin); }
+        catch (error) { errors.set(origin, error.message); }
+      }));
+      this._hsScanErrors = errors;
+    },
+    async _hsListServers(origin) {
+      const data = await this._hsRequest(origin, '/servers');
+      this._hsDirFill(origin, data.servers || []);
+      return data.servers || [];
+    },
+    // one session per homeserver, shared by the directory and by every server connection on it
+    _hsSession(origin, credentials = null) {
+      const sessions = (this._hsSessions ||= new Map()), pending = (this._hsSigning ||= new Map());
+      if (!credentials) {
+        const have = sessions.get(origin);
+        if (have && !hsEnding(have)) return Promise.resolve(have); // (one that is about to run out is made again)
+        const running = pending.get(origin);
+        if (running) return running;
+      }
+      const run = this._hsSignIn(origin, credentials);
+      pending.set(origin, run);
+      run.then(() => {}, () => {}).then(() => { if (pending.get(origin) === run) pending.delete(origin); });
+      return run;
+    },
+    // credentials = an account of that homeserver ({ username, password, register? }); none = the account signed in with the Ember
+    // sign-in (_hsHome), else the Nookara account
+    async _hsSignIn(origin, credentials) {
+      const token = this._token;
+      if (!credentials) {
+        const home = this._hsHome();
+        if (home) return this._hsSignInHome(origin, home);
+        if (!token) throw hsNotSignedIn();
+        this._requireScope(SCOPES.CHAT);
+      }
+      const discovery = await this._instanceDiscovery(origin);
+      let auth;
+      if (credentials) {
+        auth = await this._instanceFetch(origin, credentials.register ? '/api/v1/auth/register' : '/api/v1/auth/login', 'POST', { username: credentials.username, password: credentials.password });
+      } else {
+        if (!this._instanceTakesNookara(discovery)) {
+          // a homeserver with its own accounts that lets others in: the Nookara account visits from nookara.cc, its homeserver
+          const nookara = hsLetsIn(discovery) ? await this._hsHomeserverOrigin(HS_NOOKARA) : origin;
+          if (nookara === origin) throw new Error(`The homeserver ${hsDomainOf(origin, discovery)} has its own accounts and does not let in others: sign in there with the "sign in to Ember with homeserver" block.`);
+          const visit = await this._hsVisit(origin, nookara);
+          if (this._token !== token) throw new Error('Nookara account changed while connecting.');
+          return this._hsKeep(origin, { origin, ...visit, velora: true, discovery });
+        }
+        // only this Nookara-side request sees the account token
+        const response = await fetch(SERVER_HTTP + '/bonfire/instance-token', {
+          method: 'POST', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(15000),
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ instance: origin }),
+        });
+        const data = await response.json();
+        if (!response.ok || data.error) throw (this._scopeErrorFromData(data) || new Error(data.error || `HTTP ${response.status}`));
+        if (!data.token || data.token === token || data.aud !== origin) throw new Error('Invalid instance token response.');
+        auth = await this._instanceFetch(origin, '/api/v1/auth/velora', 'POST', { token: data.token });
+        if (this._token !== token) throw new Error('Nookara account changed while connecting.');
+      }
+      if (!auth.session || auth.session === this._token || !auth.user) throw new Error('Invalid instance session response.');
+      if (credentials) this._hsPassword = { origin, domain: hsDomainOf(origin, discovery), password: true };
+      return this._hsKeep(origin, { origin, session: auth.session, user: auth.user, velora: !credentials, discovery });
+    },
+    // a homeserver's session, new or made again: the connections open there go on with it
+    _hsKeep(origin, hs) {
+      (this._hsSessions ||= new Map()).set(origin, hs);
+      for (const state of this._instances.values()) if (state.origin === origin && state.session) { state.session = hs.session; state.user = hs.user; state.velora = hs.velora; }
+      return hs;
+    },
+    _hsDrop(origin, session) {
+      const hs = this._hsSessions?.get(origin);
+      if (hs && (!session || hs.session === session)) this._hsSessions.delete(origin);
+      if (session && this._emberAccount?.access === session) this._emberAccount.expires = 0;
+    },
+    // a request to a homeserver outside any one server's connection; a session that ran out is made again once
+    async _hsRequest(origin, path, method = 'GET', body = null, api = '/api/v1') {
+      for (let attempt = 0; ; attempt++) {
+        const hs = await this._hsSession(origin);
+        try { return await this._instanceFetch(origin, api + path, method, body, hs.session); }
+        catch (error) {
+          if (error.status !== 401) throw error;
+          this._hsDrop(origin, hs.session);
+          if (attempt || !(hs.velora || hs.home)) throw error;
+        }
+      }
+    },
+    // ── the Ember account (2.2.0): the Ember blocks sign people in themselves, on the homeserver their account lives on ──
+    // "sign in to Ember with homeserver": the homeserver hands out a code (device sign-in, PROTOCOL 4a.1), its own page opens and
+    // asks the person, and this gets the tokens. No password and no token is ever in the project. That account is then used
+    // everywhere: directly on its own homeserver, and on others with a token its homeserver signs for them (federation).
+    // Without one, everything works with the Nookara Login extension as before.
+    // -> { origin, domain, … } of the account in use, or null (= the Nookara account). An account signed in to with the username
+    // and password block counts when nobody is signed in to Nookara.
+    _hsHome() {
+      if (this._emberAccount) return this._emberAccount;
+      return !this._token && this._hsPassword && this._hsSessions?.has(this._hsPassword.origin) ? this._hsPassword : null;
+    },
+    // a visit: the account of homeserver `from` signs in to `origin`. The token is made for the address it is sent to and no other.
+    async _hsVisit(origin, from) {
+      const pass = await this._hsRequest(from, '/auth/remote-token', 'POST', { audience: origin }, '/api/v2');
+      const auth = await this._instanceFetch(origin, '/api/v2/auth/remote', 'POST', { token: pass.token });
+      if (!auth.access_token) throw new Error('Invalid homeserver session response.');
+      const { user } = await this._instanceFetch(origin, '/api/v1/me', 'GET', null, auth.access_token);
+      return { session: auth.access_token, user, expires: Date.now() + (Number(auth.expires_in) || 3600) * 1000 };
+    },
+    async _hsSignInHome(origin, home) {
+      const discovery = await this._instanceDiscovery(origin);
+      let made;
+      if (origin === home.origin) {
+        if (home.password) throw new Error(`Signed out of ${home.domain}: sign in again.`);
+        const session = await this._emberToken(home);
+        made = { session, expires: home.expires, user: (await this._instanceFetch(origin, '/api/v1/me', 'GET', null, session)).user };
+      } else {
+        if (!hsLetsIn(discovery)) throw new Error(`The homeserver ${hsDomainOf(origin, discovery)} does not let in accounts from other homeservers.`);
+        made = await this._hsVisit(origin, home.origin);
+      }
+      if (this._hsHome() !== home) throw new Error('Ember account changed while connecting.');
+      return this._hsKeep(origin, { origin, ...made, velora: false, home: true, discovery });
+    },
+    // the account's access token, renewed when it is about to run out
+    _emberToken(account) {
+      if (!hsEnding(account)) return Promise.resolve(account.access);
+      return account.renewing ||= this._instanceFetch(account.origin, '/api/v2/auth/device/token', 'POST', { grant_type: 'refresh_token', refresh_token: account.refresh })
+        .then(tokens => { hsTokens(account, tokens); return account.access; }, error => {
+          if (error.status !== 400 && error.status !== 401 && error.status !== 403) throw error; // (offline, or the homeserver is down: try again later)
+          if (this._emberAccount === account) { this._emberAccount = null; this._hsForgetAccount(); }
+          throw new Error(`Your sign-in to ${account.domain} ended: sign in again.`);
+        }).finally(() => { account.renewing = null; });
+    },
+    // what the account in use could see, and its connections. Homeservers signed in to with a password stay.
+    _hsForgetAccount() {
+      for (const [origin, hs] of [...(this._hsSessions || [])]) {
+        if (!hs.velora && !hs.home) continue;
+        this._hsSessions.delete(origin);
+        for (const [sid, entry] of [...(this._hsDir || [])]) if (entry.origin === origin) this._hsDir.delete(sid);
+        for (const state of [...this._instances.values()]) {
+          if (state.origin !== origin) continue;
+          state.cancelled = true; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'disconnected'); this._instances.delete(state.key);
+        }
+      }
+      this._hsSigning?.clear();
+      this._hsListed = []; this._hsScannedAt = 0; this._hsScanErrors = null; this._hsInvites = null; this._hsAutoAt?.clear();
+    },
+    _emberSignOut() {
+      this._emberSigning?.cancel();
+      const account = this._emberAccount;
+      if (!account) return;
+      const visits = [...(this._hsSessions || new Map()).values()].filter(hs => hs.home && hs.origin !== account.origin);
+      this._emberAccount = null;
+      this._hsForgetAccount();
+      // its sessions end on the homeservers too (nobody has to wait for that)
+      for (const [origin, session] of [[account.origin, account.access], ...visits.map(hs => [hs.origin, hs.session])]) {
+        fetch(origin + '/api/v1/auth/logout', { method: 'POST', credentials: 'omit', headers: { Authorization: `Bearer ${session}` }, keepalive: true }).catch(() => {});
+      }
+    },
+    async _emberSignIn(value) {
+      const domain = bfString(value).trim().replace(/^.*@/, '') || HS_NOOKARA; // (alice@example.org works too)
+      if (this._emberSigning) { if (this._emberSigning.domain === domain) return this._emberSigning.done; this._emberSigning.cancel(); }
+      let cancel, popup = null, hide = () => {};
+      const cancelled = new Promise((_, reject) => { cancel = () => reject(new Error('Sign-in cancelled.')); });
+      cancelled.catch(() => {});
+      const signing = this._emberSigning = { domain, cancel };
+      const step = work => Promise.race([work, cancelled]);
+      const run = async () => {
+        const origin = await step(this._hsHomeserverOrigin(domain));
+        const discovery = await step(this._instanceDiscovery(origin));
+        const name = hsDomainOf(origin, discovery);
+        if (!discovery.login?.device_authorization_url) throw new Error(`The homeserver ${name} can't sign people in to projects yet: it needs an update. The block with a username and password still works.`);
+        const title = typeof document === 'undefined' ? '' : bfString(document.title || '').slice(0, 48);
+        const asked = await step(this._instanceFetch(origin, '/api/v2/auth/device', 'POST', { client_name: title || 'A Scratch project' }));
+        const link = bfString(asked.verification_uri_complete || asked.verification_uri);
+        this._instanceUrlOrigin(link); // (https only)
+        // opened blank first, so the homeserver's page has no hold on this one
+        const open = () => {
+          try {
+            popup = window.open('about:blank', 'ember_login', `popup,width=520,height=${Math.max(320, Math.min(760, (window.screen?.availHeight || 900) - 80))}`);
+            if (popup) { popup.opener = null; popup.location.href = link; }
+          } catch (_) { popup = null; }
+        };
+        open();
+        hide = this._emberWaiting(name, bfString(asked.user_code), open, cancel);
+        let wait = Math.max(1, Number(asked.interval) || 3);
+        const until = Date.now() + (Number(asked.expires_in) || 900) * 1000;
+        for (;;) {
+          await step(new Promise(resolve => setTimeout(resolve, wait * 1000)));
+          if (Date.now() > until) throw new Error('The sign-in took too long. Try again.');
+          let tokens;
+          try { tokens = await step(this._instanceFetch(origin, '/api/v2/auth/device/token', 'POST', { grant_type: 'urn:ietf:params:oauth:grant-type:device_code', device_code: asked.device_code })); }
+          catch (error) {
+            if (error.message === 'slow_down') { wait += 5; continue; }
+            if (error.message === 'authorization_pending' || (error.message !== 'Sign-in cancelled.' && (!error.status || error.status >= 500 || error.status === 429))) continue;
+            if (error.message === 'access_denied') throw new Error('The sign-in was refused.');
+            if (error.message === 'expired_token') throw new Error('The sign-in took too long. Try again.');
+            throw error;
+          }
+          this._emberSigning = null;
+          this._emberSignOut(); // (the account that was signed in before)
+          this._hsForgetAccount();
+          this._emberAccount = hsTokens({ origin, domain: name, account: tokens.account || {} }, tokens);
+          await this._hsSession(origin);
+          this._lastActionSuccess = true; this._lastActionOutput = JSON.stringify({ ok: true });
+          return;
+        }
+      };
+      signing.done = run().catch(error => { this._lastActionSuccess = false; this._lastActionOutput = JSON.stringify({ error: error.message }); throw error; })
+        .finally(() => { hide(); try { popup?.close(); } catch (_) {} if (this._emberSigning === signing) this._emberSigning = null; });
+      return signing.done;
+    },
+    // a small note while someone signs in: the code to compare, the page again (popups get blocked or closed), and a way out
+    _emberWaiting(domain, code, open, cancel) {
+      if (typeof document === 'undefined' || !document.body) return () => {};
+      const make = (tag, css, text) => { const el = document.createElement(tag); el.style.cssText = css; if (text) el.textContent = text; return el; };
+      const box = make('div', 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:16px;background:#141417;color:#e7e7ea;border:1px solid #3a3a44;font:14px/1.45 system-ui,sans-serif;text-align:left');
+      const button = (text, css, fn) => { const el = make('button', `font:inherit;padding:7px 12px;margin:12px 8px 0 0;cursor:pointer;border:1px solid #3a3a44;${css}`, text); el.type = 'button'; el.addEventListener('click', fn); return el; };
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Signing in to Ember');
+      box.append(make('div', 'font-weight:600', `Signing in with ${domain}`), make('div', 'margin-top:4px', 'Continue on the page that opened. It should show this code:'),
+        make('div', 'margin-top:6px;font:600 20px/1.3 ui-monospace,monospace;letter-spacing:2px', code),
+        button('Open the page', 'background:#9d8ad1;color:#0e0e10', open), button('Cancel', 'background:transparent;color:inherit', cancel));
+      document.body.append(box);
+      return () => box.remove();
+    },
+    // signed in with the Ember sign-in, a homeserver's password, or Nookara Login
+    hsSignIn({ HOMESERVER }) { return this._emberSignIn(HOMESERVER); },
+    hsSignOut() {
+      this._emberSignOut();
+      const own = this._hsPassword;
+      if (!own) return;
+      const hs = this._hsSessions?.get(own.origin);
+      this._hsPassword = null;
+      if (!hs || hs.velora) return;
+      hs.home = true; this._hsForgetAccount();
+      fetch(own.origin + '/api/v1/auth/logout', { method: 'POST', credentials: 'omit', headers: { Authorization: `Bearer ${hs.session}` }, keepalive: true }).catch(() => {});
+    },
+    hsSignedIn() { return !!(this._hsHome() || this._authenticated); },
+    _emberWho() {
+      const home = this._hsHome();
+      if (home) {
+        const a = home.account || this._hsSessions?.get(home.origin)?.user || {}, name = bfString(a.username || '');
+        return { id: /@/.test(bfString(a.id || '')) ? a.id : `${a.id}@${home.domain}`, username: name, handle: bfString(a.handle || '') || `${name}@${home.domain}`, display_name: bfString(a.display_name || '') || name,
+          homeserver: home.domain, picture: bfString(a.avatar_url || a.pfp || '') };
+      }
+      if (!this._authenticated) return null;
+      const name = bfString(this._username || ''), profile = this._accountObj || {};
+      return { id: `v:${this._user?.id}@${HS_NOOKARA}`, username: name, handle: `${name}@${HS_NOOKARA}`, display_name: bfString(profile.account?.display_name || '') || name, homeserver: HS_NOOKARA, picture: bfString(profile.profile?.pfp || '') };
+    },
+    hsAccount({ PROP }) {
+      const who = this._emberWho();
+      if (!who) return '';
+      const prop = bfString(PROP).trim().toLowerCase().replace(/ /g, '_');
+      return prop === 'json' ? JSON.stringify(who) : who[prop] ?? '';
+    },
+    // ── custom profile fields (PROTOCOL 4c.9): any key and value on the account's profile, kept by its homeserver ──
+    async _hsProfileApi(path, method = 'GET', body = null) {
+      const origin = this._hsHome()?.origin || await this._hsHomeserverOrigin(HS_NOOKARA);
+      try { return await this._hsRequest(origin, path, method, body, '/api/v2'); }
+      catch (error) {
+        if (error.status === 404 && /^(not_found|HTTP 404)$/.test(error.message)) throw new Error('Your homeserver has no profile fields yet: it needs an update.');
+        throw error;
+      }
+    },
+    _hsFieldKey(value) {
+      const key = bfString(value).trim();
+      if (!/^[a-z][a-z0-9_.-]{0,254}$/.test(key)) throw new Error('A profile field is named with small letters, numbers, _ . or - and starts with a letter (like favourite_game).');
+      return key;
+    },
+    // alice@example.org, an id (l:5@example.org), or a username of the same homeserver -> the id
+    async _hsUserId(value) {
+      const ref = bfString(value).trim().replace(/^@/, ''), home = this._hsHome();
+      if (/^[vl]:\d+@/i.test(ref)) return ref;
+      const own = home?.domain || HS_NOOKARA;
+      if (/^[vl]:\d+$/i.test(ref)) return `${ref}@${own}`;
+      const at = ref.lastIndexOf('@'), name = at < 0 ? ref : ref.slice(0, at), domain = at < 0 ? own : ref.slice(at + 1).toLowerCase();
+      if (!name || !HS_DOMAIN.test(domain)) throw new Error('Enter a user like alice@nookara.cc.');
+      const origin = await this._hsHomeserverOrigin(domain), api = bfString((await this._instanceDiscovery(origin)).social?.api_url || `${origin}/api/v2`).replace(/\/+$/, '');
+      this._instanceUrlOrigin(api);
+      const r = await fetch(`${api}/users/lookup?handle=${encodeURIComponent(name)}`, { credentials: 'omit', signal: AbortSignal.timeout(15000) });
+      const d = await r.json().catch(() => ({})), user = d.user || d;
+      if (!r.ok || !user.id) throw new Error(d.error || `HTTP ${r.status}`);
+      return /@/.test(user.id) ? user.id : `${user.id}@${domain}`;
+    },
+    async _hsFieldsOf(value) {
+      if (!bfString(value).trim()) return (await this._hsProfileApi('/profile/fields')).fields || {};
+      return (await this._hsProfileApi(`/social/profile/${encodeURIComponent(await this._hsUserId(value))}/fields?fresh=1`)).fields || {};
+    },
+    async hsFields({ USER }) { return JSON.stringify(await this._hsFieldsOf(USER)); },
+    async hsField({ KEY, USER }) {
+      const key = this._hsFieldKey(KEY), fields = await this._hsFieldsOf(USER);
+      if (!Object.prototype.hasOwnProperty.call(fields, key) || fields[key] === null) return '';
+      return typeof fields[key] === 'object' ? JSON.stringify(fields[key]) : fields[key];
+    },
+    // text, numbers and true / false as they are; a JSON list or object as one
+    async hsSetField({ KEY, VALUE }) {
+      let value = typeof VALUE === 'number' || typeof VALUE === 'boolean' ? VALUE : bfString(VALUE);
+      if (typeof value === 'string' && /^\s*[[{]/.test(value)) { try { value = JSON.parse(value); } catch { /* just text */ } }
+      await this._hsProfileApi(`/profile/fields/${encodeURIComponent(this._hsFieldKey(KEY))}`, 'PUT', { value });
+    },
+    async hsDeleteField({ KEY }) {
+      try { await this._hsProfileApi(`/profile/fields/${encodeURIComponent(this._hsFieldKey(KEY))}`, 'DELETE'); }
+      catch (error) { if (error.message !== 'field_not_found') throw error; }
+    },
+    // signing out of Nookara forgets what the Nookara account could see
+    _hsReset() {
+      for (const [origin, hs] of this._hsSessions || []) {
+        if (!hs.velora) continue;
+        this._hsSessions.delete(origin);
+        for (const [sid, entry] of this._hsDir || []) if (entry.origin === origin) this._hsDir.delete(sid);
+      }
+      this._hsListed = []; this._hsScannedAt = 0; this._hsScanErrors = null; this._hsInvites = null;
+    },
+    // joining through Nookara puts the homeserver on the account's list, so the server shows in Ember too
+    async _hsRememberHomeserver(origin) {
+      if (!this._hsSessions?.get(origin)?.velora || !this._token) return;
+      const list = (await this._bfRequest('/bonfire/instances')).instances || [];
+      const same = item => { try { return this._instanceUrlOrigin(item.url) === origin; } catch { return false; } };
+      if (!list.some(same)) await this._bfRequest('/bonfire/instances', 'PUT', { instances: [...list.map(item => ({ url: item.url })), { url: origin }] });
+      if (!(this._hsListed ||= []).includes(origin)) this._hsListed.push(origin);
+    },
+    // an invite (a link or a code) -> { origin (its homeserver), code, server: { sid, name, … }, url }. Public: nobody signs in.
+    // `hint` is a server ID whose homeserver a bare code is tried on first.
+    async _hsInvite(value, hint = '') {
+      const p = hsInviteParse(value);
+      if (!p) throw new Error('Enter an invite link (like https://nookara.cc/i/Ab3dE7Kq) or an invite code.');
+      const cache = (this._hsInvites ||= new Map()), key = `${bfString(value).trim()}\n${bfString(hint).trim()}`;
+      const hit = cache.get(key);
+      if (hit && Date.now() - hit.at < 30000) return hit.invite;
+      // the invite's own page answers JSON; its host may hand over to the homeserver (nookara.cc/i/x -> chat.nookara.cc/i/x)
+      const page = async url => {
+        const r = await fetch(url, { credentials: 'omit', headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+        const d = await r.json().catch(() => null);
+        if (!r.ok || !d?.server?.sid) { const error = new Error(d?.error || (r.ok ? 'invite_not_found' : `HTTP ${r.status}`)); error.status = r.status; throw error; }
+        return { origin: this._instanceUrlOrigin(new URL(r.url || url).origin), code: bfString(d.code || p.code || ''), server: d.server, url: bfString(d.url || '') };
+      };
+      const api = async origin => ({ origin, code: p.code, server: (await this._instanceFetch(origin, `/api/v1/invite/${encodeURIComponent(p.code)}`)).server, url: '' });
+      let invite = null;
+      if (p.url) invite = await page(p.url);
+      else if (p.origin) invite = await api(this._instanceUrlOrigin(p.origin));
+      else if (p.domain) invite = await api(await this._hsHomeserverOrigin(p.domain));
+      else {
+        // just a code: the hinted server's homeserver, then Nookara's invite links, then every homeserver the account uses
+        let last = null;
+        const tried = new Set(), first = [];
+        try { first.push(this._instanceRef(hint).origin); } catch { /* no hint */ }
+        const attempt = async (origin, how) => {
+          if (invite || tried.has(origin)) return;
+          tried.add(origin);
+          try { invite = await how(); } catch (error) { last = error; }
+        };
+        for (const origin of first) await attempt(origin, () => api(origin));
+        await attempt(SERVER_HTTP, () => page(`${SERVER_HTTP}/i/${encodeURIComponent(p.code)}`));
+        for (const origin of this._hsKnownOrigins()) await attempt(origin, () => api(origin));
+        if (!invite) throw last || new Error('invite_not_found');
+      }
+      if (!HS_SID.test(bfString(invite.server?.sid))) throw new Error('invite_not_found');
+      cache.set(key, { at: Date.now(), invite });
+      while (cache.size > 50) cache.delete(cache.keys().next().value);
+      return invite;
+    },
+    // the link to share for an invite: what the homeserver says, else <invites.url_base><code>
+    async _hsInviteLink(origin, code, url = '') {
+      if (/^https:\/\/[^\s?#]+$/i.test(bfString(url || ''))) return bfString(url);
+      let base = '';
+      try { base = bfString((this._hsSessions?.get(origin)?.discovery || (await this._instanceInfoOf(origin)).discovery)?.invites?.url_base || ''); } catch { /* offline: the homeserver's own page */ }
+      return (/^https?:\/\/[^?#\s]+\/$/.test(base) ? base : `${origin}/i/`) + encodeURIComponent(bfString(code));
     },
     async _instanceFetch(origin, path, method = 'GET', body = null, session = null) {
       const options = { method, credentials: 'omit', redirect: 'error', headers: {}, signal: AbortSignal.timeout(15000) };
@@ -4184,7 +4646,7 @@
         }
         this._lastActionSuccess = true;
         // auth responses contain sessions, so never expose them in operation reporters
-        this._lastActionOutput = JSON.stringify(path.startsWith('/api/v1/auth/') ? { ok: true } : data);
+        this._lastActionOutput = JSON.stringify(/^\/api\/v\d+\/auth\//.test(path) ? { ok: true } : data);
         return data;
       } catch (error) {
         this._lastActionOutput = JSON.stringify({ error: error.message });
@@ -4192,56 +4654,84 @@
       }
     },
     _instanceState(value) {
-      const ref = this._instanceRef(value), state = this._instances.get(ref.key);
-      if (!state?.session || !state.ready) throw new Error(`not connected to ${ref.slug ? ref.ref : ref.origin}: use the connect block`);
+      const sid = this._serverId(value), entry = this._hsDir?.get(sid), state = entry && this._instances.get(`${entry.origin}|${sid}`);
+      if (!state?.session || !state.ready) throw new Error(`Not connected to server ${sid} yet: use "connect to server" (or any block that reads or sends in it) first.`);
       return state;
     },
-    // Every operation requires a project-initiated connection; reporters never sign in.
-    async _instanceEnsure(value) { return this._instanceState(value); },
-    // Join commands are project-initiated, so they may connect first; otherwise a join before connecting silently fails and leaves a non-member.
-    async _instanceForJoin(value) {
-      const known = this._instanceLookup(value);
+    // Blocks connect on their own: the first one that names a server finds its homeserver, signs in and opens the connection.
+    async _instanceEnsure(value) {
+      const ref = await this._instanceResolveRef(value);
+      const known = this._instances.get(ref.key);
       if (known?.session && known.ready) return known;
-      await this._connectInstance(value);
-      return this._instanceState(value);
+      await this._connectInstance(ref.sid);
+      const state = this._instances.get(ref.key);
+      if (!state?.session || !state.ready) throw new Error(`Could not connect to server ${ref.sid}.`);
+      return state;
     },
+    // hats and yes/no blocks can't wait: they read what is connected, and start connecting in the background (at most every 15 s)
     _instanceLookup(value) {
-      try { return this._instances.get(this._instanceKey(value)) || null; } catch { return null; }
+      let sid;
+      try { sid = this._serverId(value); } catch { return null; }
+      const entry = this._hsDir?.get(sid), state = entry ? this._instances.get(`${entry.origin}|${sid}`) || null : null;
+      if (!state?.ready && (this._token || this._emberAccount || this._hsSessions?.size)) {
+        const tries = (this._hsAutoAt ||= new Map());
+        if (Date.now() - (tries.get(sid) || 0) > 15000 && (entry || !this._hsScannedAt || Date.now() - this._hsScannedAt > 15000)) {
+          tries.set(sid, Date.now());
+          this._instanceEnsure(sid).catch(() => {});
+        }
+      }
+      return state;
     },
     async _instanceRequest(state, path, method = 'GET', body = null) {
-      if (this._instances.get(state.key) !== state || !state.session) throw new Error('Ember server disconnected.');
-      try { return await this._instanceFetch(state.origin, '/api/v1' + path, method, body, state.session); }
-      catch (error) {
-        if (error.status === 401) { this._instanceSigningKey = null; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'error', error.message); }
-        throw error;
+      for (let attempt = 0; ; attempt++) {
+        await this._hsFresh(state);
+        if (this._instances.get(state.key) !== state || !state.session) throw new Error('Ember server disconnected.');
+        const used = state.session;
+        try { return await this._instanceFetch(state.origin, '/api/v1' + path, method, body, used); }
+        catch (error) {
+          if (error.status !== 401) throw error;
+          const hs = this._hsSessions?.get(state.origin);
+          this._hsDrop(state.origin, used);
+          if (!attempt && hs?.expires) { try { await this._hsSession(state.origin); continue; } catch { /* signed out: the connection ends */ } }
+          this._instanceSigningKey = null; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'error', error.message);
+          throw error;
+        }
       }
+    },
+    // a connection whose homeserver session is about to run out gets a new one (_hsKeep puts it in place)
+    async _hsFresh(state) {
+      const hs = this._hsSessions?.get(state.origin);
+      if (hs && state.session && hsEnding(hs)) await this._hsSession(state.origin);
     },
     _stopInstance(state, cancel = true) {
       clearTimeout(state.retryTimer);
       clearTimeout(state.watchdog);
       clearInterval(state.heartbeat);
       state.ready = false;
-      if (cancel && state.connectReject) { const reject = state.connectReject; state.connectReject = null; reject(new Error('Instance connection cancelled.')); }
+      if (cancel && state.connectReject) { const reject = state.connectReject; state.connectReject = null; reject(new Error('Server connection cancelled.')); }
       const socket = state.socket;
       state.socket = null;
       if (socket) { socket.onclose = null; socket.onmessage = null; socket.onopen = null; socket.onerror = null; socket.close(); }
     },
     _disposeInstances() {
+      this._emberSignOut(); // (another project does not get this one's account)
+      this._hsPassword = null; this._hsUsed?.clear();
       for (const state of this._instances.values()) { state.cancelled = true; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'disconnected'); }
       this._instances.clear();
       this._instancePending?.clear();
+      this._hsSessions?.clear(); this._hsDir?.clear(); this._hsListed = []; this._hsScannedAt = 0; this._hsScanErrors = null; this._hsInvites = null; this._hsAutoAt?.clear();
       this._instanceSigningKey = null;
       this._instanceSigningToken = null;
     },
-    // credentials = local-account login; opts.noJoin = connect without joining the community (invite flow);
-    // opts.remember === false = don't save this URL in the project (used when connecting to the person's own server list)
-    _connectInstance(value, credentials = null, opts = {}) {
-      const key = this._instanceKey(value);
+    // one connection per server (origin|sid). The homeserver session is shared, so connecting a second server there signs in to nothing.
+    async _connectInstance(value) {
+      const ref = await this._instanceResolveRef(value);
       this._instancePending ||= new Map();
-      if (!credentials) { const running = this._instancePending.get(key); if (running) return running; }
-      const run = this._connectInstanceNow(value, credentials, opts || {});
-      this._instancePending.set(key, run);
-      run.then(() => {}, () => {}).then(() => { if (this._instancePending.get(key) === run) this._instancePending.delete(key); });
+      const running = this._instancePending.get(ref.key);
+      if (running) return running;
+      const run = this._connectInstanceNow(ref);
+      this._instancePending.set(ref.key, run);
+      run.then(() => {}, () => {}).then(() => { if (this._instancePending.get(ref.key) === run) this._instancePending.delete(ref.key); });
       return run;
     },
     // the discovery document under its old names (accounts_mode velora); /.well-known/ember only when the old path is gone
@@ -4257,52 +4747,33 @@
     // Nookara accounts sign in with a Nookara instance token: on an instance in Nookara mode, and on a homeserver whose accounts
     // ARE Nookara accounts (accounts.nookara_identity, like the homeserver of nookara.cc)
     _instanceTakesNookara(d) { return d?.accounts_mode === 'velora' || d?.accounts?.nookara_identity === true; },
-    async _connectInstanceNow(value, credentials, opts) {
-      const ref = await this._instanceResolveRef(value);
-      const { origin, key } = ref;
+    async _connectInstanceNow(ref) {
+      const { origin, key, sid } = ref;
       const previous = this._instances.get(key);
       if (previous) this._stopInstance(previous);
-      const state = { origin, key, slug: ref.slug, ref: ref.ref, session: null, channels: new Map(), messages: new Map(), attempts: 0, ready: false, last: null,
+      const state = { origin, key, sid, ref: sid, session: null, channels: new Map(), messages: new Map(), attempts: 0, ready: false, last: null,
         chatEvt: Object.create(null), typing: Object.create(null), eventFlags: new Set(), lastEvent: null, detail: null, detailAt: 0 };
       this._instances.set(key, state);
       this._instanceTransition(state, 'connecting');
       try {
-        if (!credentials) this._requireScope(SCOPES.CHAT);
-        state.discovery = await this._instanceDiscovery(origin);
-        let auth;
-        if (credentials) {
-          auth = await this._instanceFetch(origin, credentials.register ? '/api/v1/auth/register' : '/api/v1/auth/login', 'POST', { username: credentials.username, password: credentials.password });
-        } else {
-          if (!this._instanceTakesNookara(state.discovery)) throw new Error('This server has its own accounts: use the connect block with a username and password (its sign-in page is only for Ember apps).');
-          // only this Nookara-side request sees the account token
-          const response = await fetch(SERVER_HTTP + '/bonfire/instance-token', {
-            method: 'POST', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(15000),
-            headers: { Authorization: `Bearer ${this._token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ instance: origin }),
-          });
-          const data = await response.json();
-          if (!response.ok || data.error) throw (this._scopeErrorFromData(data) || new Error(data.error || `HTTP ${response.status}`));
-          if (!data.token || data.token === this._token || data.aud !== origin) throw new Error('Invalid instance token response.');
-          auth = await this._instanceFetch(origin, '/api/v1/auth/velora', 'POST', { token: data.token });
-        }
+        const hs = await this._hsSession(origin);
         if (this._instances.get(key) !== state || state.cancelled) throw new Error('Ember connection cancelled.');
-        if (!auth.session || auth.session === this._token || !auth.user) throw new Error('Invalid instance session response.');
-        state.session = auth.session;
-        state.user = auth.user;
-        state.velora = !credentials;
-        const servers = await this._instanceRequest(state, '/servers');
-        if (ref.slug) {
-          // one server of the homeserver, by its address
-          const found = await this._instanceFetch(origin, `/api/v1/servers/resolve?address=${encodeURIComponent(ref.slug)}`);
-          state.community = (servers.servers || []).find(server => server.sid === found.sid) || { sid: found.sid, slug: found.slug, address: found.address };
-        } else state.community = state.discovery.community;
-        let member = !!state.community && (servers.servers || []).some(server => server.sid === state.community.sid);
-        if (state.community && !member && opts.join === true) {
-          const joined = await this._instanceRequest(state, `/servers/${encodeURIComponent(state.community.sid)}/join`, 'POST', {});
-          state.pending = !!joined.pending;
-          member = !state.pending;
-        }
-        if (state.community && member && !state.pending) await this._instanceDetail(state);
-        if (opts.remember !== false) this._instanceURLs.add(ref.ref);
+        state.discovery = hs.discovery;
+        state.session = hs.session;
+        state.user = hs.user;
+        state.velora = hs.velora;
+        (this._hsUsed ||= new Set()).add(hsDomainOf(origin, hs.discovery));
+        const mine = (await this._instanceRequest(state, '/servers')).servers || [];
+        const entry = this._hsDir?.get(sid);
+        this._hsDirFill(origin, mine);
+        // a server asked to join (an invite or a join request waiting for approval) is known but not in that list yet
+        const found = mine.find(server => server.sid === sid);
+        state.community = found || entry?.server || { sid };
+        state.pending = !found && !!entry?.pending;
+        if (!found && !state.pending) throw hsNotIn(sid);
+        if (!found && !this._hsDir.has(sid)) this._hsDir.set(sid, { ...entry, member: false });
+        if (found) await this._instanceDetail(state);
+        this._instanceURLs.add(sid);
         await this._instanceSocket(state);
       } catch (error) {
         if (this._instances.get(key) === state && !state.cancelled) { this._stopInstance(state); state.session = null; this._instanceTransition(state, 'error', error.message); }
@@ -4324,21 +4795,27 @@
       if (state.detail && Date.now() - state.detailAt < 3000) return state.detail;
       return this._instanceDetail(state);
     },
+    // the channels a name can mean. Every new server has a text channel "general" and a voice channel "General": the one written
+    // exactly like that wins, then the one that isn't a voice channel
+    _instanceNamed(state, ref) {
+      const name = ref.replace(/^#/, ''), matches = [...state.channels.values()].filter(item => item.name.toLowerCase() === name.toLowerCase());
+      if (matches.length < 2) return matches;
+      for (const some of [matches.filter(item => item.name === name), matches.filter(item => item.type !== 'voice')]) if (some.length === 1) return some;
+      return matches;
+    },
     async _instanceChannel(state, value) {
       const ref = bfString(value).trim();
-      const name = ref.replace(/^#/, '').toLowerCase();
       if (!state.channels.size) await this._instanceDetail(state);
-      const matches = [...state.channels.values()].filter(item => item.name.toLowerCase() === name);
-      if (!state.channels.has(ref) && matches.length > 1) throw new Error('Ambiguous channel name: use the connect block and the channel ID.');
+      const matches = this._instanceNamed(state, ref);
+      if (!state.channels.has(ref) && matches.length > 1) throw new Error('Ambiguous channel name: use the channel ID.');
       const channel = state.channels.get(ref) || matches[0];
-      if (!channel) throw new Error('Channel not found on the connected instance: use the connect block and the channel ID.');
+      if (!channel) throw new Error('Channel not found in that server: use the channel ID.');
       return channel;
     },
     // sync channel lookup for hats (only knows channels of an already loaded community)
     _instanceChannelSync(state, value) {
       const ref = bfString(value).trim();
-      const name = ref.replace(/^#/, '').toLowerCase();
-      const matches = [...state.channels.values()].filter(item => item.name.toLowerCase() === name);
+      const matches = this._instanceNamed(state, ref);
       return state.channels.get(ref) || (matches.length === 1 ? matches[0] : null);
     },
     _instanceRemember(state, message) {
@@ -4361,7 +4838,7 @@
       catch (error) { fail(error); return; }
       state.socket = socket;
       let pong = true;
-      state.watchdog = setTimeout(() => fail(new Error('Instance gateway timed out.')), 10000);
+      state.watchdog = setTimeout(() => fail(new Error('Server gateway timed out.')), 10000);
       socket.onopen = () => { if (state.socket === socket) socket.send(JSON.stringify({ type: 'auth', session: state.session })); };
       socket.onmessage = event => {
         if (state.socket !== socket) return;
@@ -4382,7 +4859,7 @@
             if (socket.readyState === 1) socket.send(JSON.stringify({ type: 'ping' }));
           }, 25000);
         }
-        if (frame.type === 'auth_error' || frame.type === 'error' || (frame.type === 'chat_error' && !state.ready)) { fail(new Error(frame.error || frame.message || 'Instance gateway error.')); return; }
+        if (frame.type === 'auth_error' || frame.type === 'error' || (frame.type === 'chat_error' && !state.ready)) { fail(new Error(frame.error || frame.message || 'Server gateway error.')); return; }
         if (frame.type === 'pong') { pong = true; return; }
         // a homeserver hosts many servers and one session hears all of them: this connection keeps to its own server's frames
         const frameSid = typeof frame.server === 'string' ? frame.server : frame.server?.sid || frame.message?.server || null;
@@ -4391,7 +4868,7 @@
         // every other frame becomes an event the "when [EVENT] happens" hat can see
         if (frame.type && frame.type !== 'auth_success') {
           state.eventFlags.add(frame.type); state.eventFlags.add('any'); state.lastEvent = frame;
-          this._bfLastEvent = { ...frame, instance: state.origin };
+          this._bfLastEvent = { ...frame, server_id: state.sid, homeserver: hsDomainOf(state.origin, state.discovery) };
           this._bfEvents.set(frame.type, true); this._bfEvents.set('any', true);
         }
         if (frame.type === 'chat_message' && frame.message) {
@@ -4400,7 +4877,7 @@
           state.last = message;
           // keeps the older "when message received" / "latest channel post" blocks working for Bonfire servers
           state.chatEvt[message.channel] = true; this._chatEvt['*'] = true;
-          this._lastChatMsg = { ...message, server: state.community?.sid || '', instance: state.origin };
+          this._lastChatMsg = { ...message, server: state.community?.sid || '', homeserver: hsDomainOf(state.origin, state.discovery) };
           const typing = state.typing[message.channel];
           if (typing && message.author) delete typing[message.author.username];
           this._instanceEvent = state;
@@ -4429,20 +4906,19 @@
           finally { this._gameEvent19 = null; }
         }
         if (frame.type === 'chat_join_result' && frame.accepted) state.pending = false;
-        if (frame.type === 'chat_server_added') { state.community = frame.server; state.pending = false; }
+        if (frame.type === 'chat_server_added') { state.community = frame.server; state.pending = false; this._hsDirSet(state.origin, frame.server); }
         if (['chat_channels_update', 'chat_server_update', 'chat_server_added', 'chat_join_result', 'chat_roles_update', 'chat_perms_changed', 'chat_member_update'].includes(frame.type)) state.detailAt = 0;
         if (['chat_channels_update', 'chat_server_update', 'chat_server_added', 'chat_join_result'].includes(frame.type)) {
           state.channels.clear();
           this._instanceDetail(state).catch(error => { state.error = error.message; });
         }
-        if (frame.type === 'chat_server_removed' && !state.slug) { state.community = null; state.channels.clear(); state.detail = null; }
-        if (frame.type === 'chat_server_removed' && state.slug) { state.channels.clear(); state.detail = null; }
+        if (frame.type === 'chat_server_removed') { state.channels.clear(); state.detail = null; }
         if (frame.type === 'instance_restarting') socket.close();
       };
-      socket.onerror = () => fail(new Error('Instance gateway error.'));
+      socket.onerror = () => fail(new Error('Server gateway error.'));
       socket.onclose = event => {
         if (state.socket !== socket) return;
-        const error = event.code === 4001 ? 'invalid_session' : event.code === 4003 ? 'banned' : `Instance gateway closed (${event.code || 1006}).`;
+        const error = event.code === 4001 ? 'invalid_session' : event.code === 4003 ? 'banned' : `Server gateway closed (${event.code || 1006}).`;
         state.connectReject = null;
         this._stopInstance(state, false);
         if (event.code === 4001 || event.code === 4003) state.session = null;
@@ -4533,15 +5009,10 @@
       if (!role) throw new Error('role_not_found');
       return role.rid;
     },
-    // the connection an ID-based block means: the one for [URL], or another connection on the same homeserver whose server is SID
-    _instanceForSid(value, sid) {
-      const want = bfString(sid).trim(), ref = this._instanceRef(value);
-      const own = this._instances.get(ref.key);
-      if (own?.ready && own.session && want && bfString(own.community?.sid) === want) return own;
-      const other = [...this._instances.values()].find(state => state.origin === ref.origin && state.ready && state.session && bfString(state.community?.sid) === want);
-      if (other) return other;
-      this._instanceState(value);
-      throw new Error('Server ID does not belong to this instance: connect to that server by its address (slug@domain) first.');
+    // the older "server ID [SERVER]" blocks had two slots: the server ID is in [SERVER]; [URL] is read only when that is empty
+    _idsServer(values) {
+      const server = bfString(values?.SERVER).trim();
+      return this._serverId(server && server !== 's1' ? server : (bfString(values?.URL).trim() || server));
     },
     _instanceSid(state) {
       if (state.pending) throw new Error('Community join request is pending approval.');
@@ -4549,12 +5020,11 @@
       return encodeURIComponent(state.community.sid);
     },
     // public facts about a server (discovery + instance info); uses the session when connected so admins also see the update status
-    async _instanceInfoOf(url) {
-      const origin = this._instanceOrigin(url);
+    async _instanceInfoOf(origin) {
       const cache = this._instanceInfoCache || (this._instanceInfoCache = new Map());
       const hit = cache.get(origin);
       if (hit && Date.now() - hit.at < 30000) return hit;
-      const session = [...this._instances.values()].find(state => state.origin === origin && state.session)?.session || null;
+      const session = this._hsSessions?.get(origin)?.session || null;
       const discovery = await this._instanceDiscovery(origin);
       let info = {};
       try { info = await this._instanceFetch(origin, '/api/v1/instance/info', 'GET', null, session); } catch { /* older servers: discovery only */ }
@@ -4563,44 +5033,74 @@
       return entry;
     },
     // ── connecting ──
-    biConnect({ URL }) { return this._connectInstance(URL); },
-    biConnectLocal({ URL, USERNAME, PASSWORD }) { return this._connectInstance(URL, { username: bfString(USERNAME), password: bfString(PASSWORD) }); },
-    biRegister({ URL, USERNAME, PASSWORD }) { return this._connectInstance(URL, { register: true, username: bfString(USERNAME), password: bfString(PASSWORD) }); },
+    // connect to server [URL]: nothing has to call this (blocks connect on their own). Blank looks the account's homeservers over again.
+    async _hsConnect({ URL }) {
+      if (!bfString(URL).trim()) { await this._hsScan(true); return; }
+      await this._instanceEnsure(URL);
+    },
+    biConnect(args) { return this._hsConnect(args); },
+    // homeservers with their own accounts: [URL] is the homeserver's domain here (the one place a host is typed)
+    async _hsLocalSignIn(URL, USERNAME, PASSWORD, register) {
+      const origin = await this._hsHomeserverOrigin(URL);
+      for (const state of [...this._instances.values()]) {
+        if (state.origin !== origin) continue;
+        state.cancelled = true; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'disconnected'); this._instances.delete(state.key);
+      }
+      this._hsSessions?.delete(origin);
+      await this._hsSession(origin, { register, username: bfString(USERNAME), password: bfString(PASSWORD) });
+      await this._hsListServers(origin);
+    },
+    biConnectLocal({ URL, USERNAME, PASSWORD }) { return this._hsLocalSignIn(URL, USERNAME, PASSWORD, false); },
+    biRegister({ URL, USERNAME, PASSWORD }) { return this._hsLocalSignIn(URL, USERNAME, PASSWORD, true); },
+    // closes that server's connection (blank: all of them). The homeserver session stays: other servers there share it.
     async biDisconnect({ URL }) {
-      const ref = this._instanceRef(URL), origin = ref.origin, state = this._instances.get(ref.key);
-      this._instanceURLs.delete(ref.ref);
-      if (!state) return;
-      state.cancelled = true;
-      this._stopInstance(state);
-      this._instanceTransition(state, 'disconnected');
-      const session = state.session; state.session = null;
-      if (session) await this._instanceFetch(origin, '/api/v1/auth/logout', 'POST', null, session);
+      const all = !bfString(URL).trim(), sid = all ? '' : this._serverId(URL);
+      for (const state of [...this._instances.values()]) {
+        if (!all && state.sid !== sid) continue;
+        this._instanceURLs.delete(state.sid);
+        this._hsAutoAt?.set(state.sid, Date.now() + 3600000); // a hat doesn't bring it straight back
+        state.cancelled = true;
+        this._stopInstance(state);
+        state.session = null;
+        this._instanceTransition(state, 'disconnected');
+        this._instances.delete(state.key);
+      }
     },
     biConnected({ URL }) { return !!this._instanceLookup(URL)?.ready; },
-    // the person's own server list on Nookara (follows them between devices); needs Chat Messaging
+    // the account's homeserver list on Nookara (hidden: the extension keeps it itself now). These two take a homeserver's domain.
     async biMyInstances() { return JSON.stringify(await this._bfRequest('/bonfire/instances')); },
     async biSaveInstance({ URL }) {
-      const origin = this._instanceOrigin(URL);
+      const origin = await this._hsHomeserverOrigin(URL);
       const list = (await this._bfRequest('/bonfire/instances')).instances || [];
       if (!list.some(item => item.url === origin)) await this._bfRequest('/bonfire/instances', 'PUT', { instances: [...list.map(item => ({ url: item.url })), { url: origin }] });
+      this._hsScannedAt = 0;
     },
     async biForgetInstance({ URL }) {
-      const origin = this._instanceOrigin(URL);
+      const origin = await this._hsHomeserverOrigin(URL);
       const list = (await this._bfRequest('/bonfire/instances')).instances || [];
       await this._bfRequest('/bonfire/instances', 'PUT', { instances: list.filter(item => item.url !== origin).map(item => ({ url: item.url })) });
+      this._hsScannedAt = 0;
     },
     biConnectedList() {
       return JSON.stringify([...this._instances.values()].filter(state => state.ready).map(state => ({
-        instance: state.origin, state: state.status, error: state.error || '', url: state.origin, name: state.community?.name || state.discovery?.name || '', sid: state.community?.sid || null, ready: !!state.ready, pending: !!state.pending, velora_account: !!state.velora, user: state.user?.id || null,
-        address: state.community?.address || null, homeserver: state.discovery?.homeserver?.domain || null, ref: state.ref || state.origin })));
+        id: state.sid, sid: state.sid, name: state.community?.name || '', icon: state.community?.icon ?? state.community?.icon_url ?? null, homeserver: hsDomainOf(state.origin, state.discovery),
+        state: state.status, error: state.error || '', ready: !!state.ready, pending: !!state.pending, velora_account: !!state.velora, user: state.user?.id || null })));
     },
+    // my servers as JSON: every server the account is in, on every homeserver it uses
+    async hsMyServers() {
+      await this._hsScan(true);
+      return JSON.stringify([...(this._hsDir || new Map()).values()].filter(entry => entry.member).map(entry => ({
+        id: entry.sid, name: bfString(entry.server?.name || ''), icon: entry.server?.icon ?? entry.server?.icon_url ?? null,
+        homeserver: hsDomainOf(entry.origin, this._hsSessions?.get(entry.origin)?.discovery) })));
+    },
+    async hsInviteServerId({ LINK }) { return bfString((await this._hsInvite(LINK)).server.sid); },
     // Nookara's hosting plans are gone: servers live on homeservers now (moved ones keep working there). Whatever Nookara still lists
     // comes back as before; when it lists nothing or the route is gone, the answer says so instead of failing.
     async biHostedServers() {
       let data;
       try { data = await this._bfRequest('/bonfire/hosting/servers'); }
       catch (error) { if (!/not_found|retired|hosting|disabled|unavailable|HTTP (404|410|5\d\d)/i.test(error.message)) throw error; data = { servers: [], error: error.message }; }
-      if (!Array.isArray(data?.servers) || !data.servers.length) data = { ...data, servers: Array.isArray(data?.servers) ? data.servers : [], hosting_plans: 'retired', note: 'Nookara no longer hosts Ember servers. Servers live on homeservers now: use their address (slug@domain).' };
+      if (!Array.isArray(data?.servers) || !data.servers.length) data = { ...data, servers: Array.isArray(data?.servers) ? data.servers : [], hosting_plans: 'retired', note: 'Nookara no longer hosts Ember servers. Servers live on homeservers now: the "my servers" block lists yours.' };
       return JSON.stringify(data);
     },
     async biDirectory({ QUERY, PAGE }) {
@@ -4611,10 +5111,12 @@
     },
     // ── about a server ──
     async biAbout({ PROP, URL }) {
-      const { discovery, info } = await this._instanceInfoOf(URL);
-      // one server of a homeserver: its own community entry (the listed one, else the connected one)
-      const ref = this._instanceRef(URL);
-      const d = !ref.slug ? discovery : { ...discovery, community: (discovery.communities || []).find(c => c.slug === ref.slug) || this._instances.get(ref.key)?.community || null };
+      const ref = await this._instanceResolveRef(URL), entry = this._hsDir.get(ref.sid);
+      const { discovery, info } = await this._instanceInfoOf(ref.origin);
+      // the server's own name, description and icon; the homeserver's build, accounts and limits
+      const c = hsStrip(this._instances.get(ref.key)?.community || entry.server || {});
+      const { community: _one, communities: _all, ...home } = discovery;
+      const d = { ...home, name: c.name || '', description: c.description || '', icon_url: c.icon ?? c.icon_url ?? '', community: c };
       const b = d.build || info.build || {};
       switch (bfString(PROP).toLowerCase()) {
         case 'name': return d.name || '';
@@ -4631,16 +5133,18 @@
         case 'join policy': return d.community?.join_policy || '';
         case 'community name': return d.community?.name || '';
         case 'community id': return d.community?.sid || '';
+        case 'homeserver': return hsDomainOf(ref.origin, discovery);
+        case 'homeserver name': return discovery.name || '';
         case 'read only': return !!d.read_only;
         case 'hosting plan': return d.managed?.plan || '';
         case 'max upload mb': return d.max_upload_mb ?? 0;
         // only admins of that server get an update status
         case 'update available': return !!info.update?.outdated;
-        default: return JSON.stringify({ discovery: d, info });
+        default: return JSON.stringify({ server: c, homeserver: { name: discovery.name || '', domain: hsDomainOf(ref.origin, discovery) }, discovery: home, info });
       }
     },
     async biHasFeature({ URL, FEATURE }) {
-      const f = (await this._instanceInfoOf(URL)).discovery.features || {};
+      const f = (await this._instanceInfoOf((await this._instanceResolveRef(URL)).origin)).discovery.features || {};
       switch (bfString(FEATURE).toLowerCase()) {
         case 'voice': return !!f.voice;
         case 'signing': return !!f.signing;
@@ -4653,7 +5157,7 @@
         default: return false;
       }
     },
-    async biServerName({ URL }) { const state = await this._instanceEnsure(URL); return state.community?.name || state.discovery.name || ''; },
+    async biServerName({ URL }) { const ref = await this._instanceResolveRef(URL); return bfString(this._instances.get(ref.key)?.community?.name || this._hsDir.get(ref.sid).server?.name || ''); },
     async biMyId({ URL }) { return (await this._instanceEnsure(URL)).user.id; },
     // Voice runs over the instance's own gateway (chat_rtc_* with room bf_<cid>). This extension can't join Bonfire-server voice
     // yet (its audio engine is wired to the Nookara socket), so this only reports what a client needs to know.
@@ -4661,25 +5165,50 @@
       const state = await this._instanceEnsure(URL), channel = await this._instanceChannel(state, CHANNEL);
       const features = (await this._instanceInfoOf(state.origin)).discovery.features || {};
       return JSON.stringify({ voice_available: !!features.voice, is_voice_channel: channel.type === 'voice', cid: channel.cid, name: channel.name, room: `bf_${channel.cid}`,
-        user_limit: channel.config?.user_limit ?? 0, allow_call_in: !!channel.config?.allow_call_in, gateway: state.origin.replace(/^http/, 'ws') + '/gateway', joinable_from_this_extension: false });
+        user_limit: channel.config?.user_limit ?? 0, allow_call_in: !!channel.config?.allow_call_in, joinable_from_this_extension: false });
     },
     // ── community ──
-    async biCommunity({ URL }) { const state = await this._instanceEnsure(URL); return JSON.stringify({ ...(await this._instanceDetailCached(state)).server, instance: state.origin }); },
+    async biCommunity({ URL }) { const state = await this._instanceEnsure(URL); return JSON.stringify({ ...hsStrip((await this._instanceDetailCached(state)).server), homeserver: hsDomainOf(state.origin, state.discovery) }); },
+    // joining by ID works for a server that lets people in without an invite (and for one the account is already in)
     async biJoin({ URL }) {
-      const state = await this._instanceForJoin(URL);
-      const data = await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/join`, 'POST', {});
-      if (data.pending) { state.pending = true; state.detailAt = 0; return; }
-      state.pending = false;
-      if (data.server) state.community = data.server;
-      state.channels.clear(); state.detailAt = 0;
-      await this._instanceDetail(state).catch(() => {});
-      this._instanceURLs.add(state.origin);
+      const sid = this._serverId(URL);
+      if (!this._hsDir?.has(sid)) await this._hsScan(true);
+      const entry = this._hsDir?.get(sid);
+      if (entry?.member) { await this._instanceEnsure(sid); return; }
+      let last = null;
+      const places = new Set(entry ? [entry.origin] : this._hsKnownOrigins());
+      if (!entry && this._hsHome()) { try { places.add(await this._hsHomeserverOrigin(HS_NOOKARA)); } catch { /* not there */ } }
+      for (const origin of places) {
+        let data;
+        try { data = await this._hsRequest(origin, `/servers/${encodeURIComponent(sid)}/join`, 'POST', {}); }
+        catch (error) { last = error; continue; }
+        await this._hsJoined(origin, data.server || entry?.server || { sid }, !!data.pending);
+        return;
+      }
+      if (last && last.status !== 404) throw last;
+      throw new Error(`No server with ID ${sid} can be joined without an invite: use "join with invite".`);
+    },
+    // after a join (by ID or by invite): the server joins the directory, its homeserver the account's list, and it connects
+    async _hsJoined(origin, server, pending) {
+      const sid = bfString(server?.sid);
+      this._hsDirSet(origin, server, { member: !pending, pending });
+      this._chatServers = null;
+      await this._hsRememberHomeserver(origin).catch(() => {});
+      this._hsAutoAt?.delete(sid);
+      await this._connectInstance(sid);
+      return this._instances.get(`${origin}|${sid}`);
     },
     biPending({ URL }) { return !!this._instanceLookup(URL)?.pending; },
     async biLeave({ URL }) {
-      const state = await this._instanceEnsure(URL, { noJoin: true });
+      const state = await this._instanceEnsure(URL);
       await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/leave`, 'POST', {});
-      state.pending = false; state.detail = null; state.channels.clear();
+      this._hsLeft(state);
+    },
+    _hsLeft(state) {
+      state.pending = false; state.detail = null; state.channels.clear(); this._chatServers = null;
+      this._hsDir?.delete(state.sid);
+      this._instanceURLs.delete(state.sid);
+      state.cancelled = true; this._stopInstance(state); state.session = null; this._instanceTransition(state, 'disconnected'); this._instances.delete(state.key);
     },
     async biMembers({ URL }) {
       const state = await this._instanceEnsure(URL);
@@ -4736,40 +5265,31 @@
       if (instanceNumber(SECONDS) > 0) body.expires_in = Math.floor(instanceNumber(SECONDS));
       if (instanceNumber(USES) > 0) body.max_uses = Math.floor(instanceNumber(USES));
       const invite = await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/invites`, 'POST', body);
-      return JSON.stringify({ ...invite, link: this._instanceInviteLink(state.origin, invite.code, state.community, state.discovery), legacy_link: this._instanceInviteLink(state.origin, invite.code) });
+      const link = await this._hsInviteLink(state.origin, invite.code, invite.url);
+      return JSON.stringify({ ...invite, link, legacy_link: link });
     },
-    // the link to share: on a homeserver (servers have addresses) its own invite page, <invites.url_base><slug>/<code>, which any
-    // Ember client opens; on an older one-server instance the Ember link it always was
-    _instanceInviteLink(origin, code, community = null, discovery = null) {
-      const base = bfString(discovery?.invites?.url_base || ''), slug = bfString(community?.slug || '');
-      if (slug && HS_SLUG.test(slug) && /^https?:\/\/[^?#\s]+\/$/.test(base)) return `${base}${slug}/${encodeURIComponent(bfString(code))}`;
-      return `${SERVER_HTTP}/chat#/i/${encodeURIComponent(origin)}/invite/${encodeURIComponent(bfString(code))}`;
-    },
+    // [CODE] is an invite link or just its code; [URL] is optional (the server a bare code belongs to)
     async biInviteLink({ CODE, URL }) {
-      const ref = this._instanceRef(URL), code = instanceParseInvite(CODE, URL).code, state = this._instances.get(ref.key);
-      let discovery = state?.discovery || null;
-      if (!discovery) { try { discovery = (await this._instanceInfoOf(ref.origin)).discovery; } catch { /* offline: the old form */ } }
-      const community = state?.community || (ref.slug ? { slug: ref.slug } : discovery?.community);
-      return this._instanceInviteLink(ref.origin, code, community, discovery);
+      const p = hsInviteParse(CODE);
+      // a bare code of a server the account is in needs no lookup
+      if (p && !p.url && !p.origin && !p.domain && HS_SID.test(bfString(URL).trim())) {
+        try { return await this._hsInviteLink((await this._instanceResolveRef(URL)).origin, p.code); } catch { /* ask around instead */ }
+      }
+      const invite = await this._hsInvite(CODE, URL);
+      return this._hsInviteLink(invite.origin, invite.code || hsInviteCode(CODE), invite.url);
     },
     async biInviteInfo({ CODE, URL }) {
-      const { origin, code } = instanceParseInvite(CODE, URL);
-      return JSON.stringify(await this._instanceFetch((await this._instanceResolveRef(origin)).origin, `/api/v1/invite/${encodeURIComponent(code)}`));
+      const invite = await this._hsInvite(CODE, URL);
+      return JSON.stringify({ server: hsStrip(invite.server), code: invite.code, link: await this._hsInviteLink(invite.origin, invite.code || hsInviteCode(CODE), invite.url) });
     },
-    async _instanceJoinInvite(originRef, code) {
-      const state = await this._instanceForJoin(originRef);
-      const data = await this._instanceRequest(state, `/join/${encodeURIComponent(code)}`, 'POST', {});
-      if (data.pending) { state.pending = true; return state; }
-      state.pending = false;
-      if (data.server) state.community = data.server;
-      state.channels.clear(); state.detailAt = 0;
-      await this._instanceDetail(state).catch(() => {});
-      this._instanceURLs.add(state.origin);
-      return state;
+    async _instanceJoinInvite(value, hint = '') {
+      const invite = await this._hsInvite(value, hint), sid = bfString(invite.server.sid);
+      const data = await this._hsRequest(invite.origin, invite.code ? `/join/${encodeURIComponent(invite.code)}` : `/servers/${encodeURIComponent(sid)}/join`, 'POST', {});
+      return this._hsJoined(invite.origin, data.server || invite.server, !!data.pending);
     },
-    async biJoinInvite({ CODE, URL }) { const { origin, code } = instanceParseInvite(CODE, URL); await this._instanceJoinInvite(origin, code); },
+    async biJoinInvite({ CODE, URL }) { await this._instanceJoinInvite(CODE, URL); },
     async biInvites({ URL }) { const state = await this._instanceEnsure(URL); return JSON.stringify((await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/invites`)).invites || []); },
-    async biDeleteInvite({ CODE, URL }) { const state = await this._instanceEnsure(URL); await this._instanceRequest(state, `/invites/${encodeURIComponent(instanceParseInvite(CODE, URL).code)}`, 'DELETE'); },
+    async biDeleteInvite({ CODE, URL }) { const state = await this._instanceEnsure(URL); await this._instanceRequest(state, `/invites/${encodeURIComponent(hsInviteCode(CODE))}`, 'DELETE'); },
     // ── channels ──
     async biChannels({ URL }) { const state = await this._instanceEnsure(URL); await this._instanceDetail(state); return JSON.stringify([...state.channels.values()]); },
     async biChannelId({ URL, NAME }) { return (await this._instanceChannel(await this._instanceEnsure(URL), NAME)).cid; },
@@ -4889,7 +5409,7 @@
     // Aliases are bot-only, so these two use a bot token on the Discord-style /bot/v1 routes (Authorization: Bot TOKEN).
     // Never put a real bot token in a project you share: anyone who opens it can read it.
     async _botAliasRequest(URL, TOKEN, path, method, body) {
-      const origin = this._instanceOrigin(URL), token = bfString(TOKEN).trim();
+      const origin = (await this._instanceResolveRef(URL)).origin, token = bfString(TOKEN).trim();
       if (!token) throw new Error('Enter the bot token.');
       this._lastActionSuccess = false;
       const response = await fetch(origin + '/bot/v1' + path, { method, credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(15000), headers: { Authorization: `Bot ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -5047,6 +5567,7 @@
       return this._instanceMultipart(state, `/media/upload?${query}`, form);
     },
     async _instanceMultipart(state, path, form) {
+      await this._hsFresh(state);
       this._lastActionSuccess = false;
       const response = await fetch(`${state.origin}/api/v1${path}`, { method: 'POST', credentials: 'omit', redirect: 'error', headers: { Authorization: `Bearer ${state.session}` }, body: form, signal: AbortSignal.timeout(120000) });
       const data = await response.json().catch(() => ({}));
@@ -5146,50 +5667,33 @@
     },
     biWebhook({ TEXT, WEBHOOK_URL }) {
       const url = new URL(bfString(WEBHOOK_URL).trim());
-      const origin = this._instanceOrigin(url.href);
+      const origin = this._instanceUrlOrigin(url.href);
       if (!/^\/api\/v1\/webhooks\/[^/]+\/[^/]+$/.test(url.pathname)) throw new Error('Invalid Ember webhook URL.');
       return this._instanceFetch(origin, url.pathname + url.search, 'POST', { content: bfString(TEXT) });
     },
-    serialize() { return { instances: [...this._instanceURLs] }; },
+    // (which servers and homeservers the project uses; never who is signed in)
+    serialize() { return { instances: [...this._instanceURLs], ...(this._hsUsed?.size ? { homeservers: [...this._hsUsed].slice(0, 20) } : {}) }; },
     deserialize(data) {
       this._disposeInstances();
       this._instanceURLs.clear();
       for (const value of Array.isArray(data?.instances) ? data.instances.slice(0, 100) : []) {
-        try { this._instanceURLs.add(this._instanceRef(value).ref); } catch { /* skip invalid saved origins */ }
+        if (HS_SID.test(bfString(value))) this._instanceURLs.add(bfString(value));
+      }
+      for (const value of Array.isArray(data?.homeservers) ? data.homeservers.slice(0, 20) : []) {
+        if (HS_DOMAIN.test(bfString(value))) (this._hsUsed ||= new Set()).add(bfString(value));
       }
       this._restoreInstances();
     },
     _restoreInstances() {
       // Saved URLs are project configuration only. The project decides when to connect and retry.
     },
-    // ── the older "server" blocks: [SERVER] can now be a Bonfire server URL or the name / id of a community on a server you're connected to ──
-    _bfMatchCommunity(state, key) {
-      const c = state.community;
-      if (!c) return false;
-      let host = '';
-      try { host = new URL(state.origin).host; } catch { /* ignore */ }
-      return [c.sid, c.name, c.address, state.slug ? null : state.origin, state.slug ? null : host, state.key].some(value => value && bfString(value).toLowerCase() === key);
-    },
-    _bfLooksLikeInstance(text) { return /^https?:\/\/[^\s/]+/i.test(text) || /^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?$/i.test(text); },
-    // only looks at servers that are already connected (hats poll this every frame, so it must not do any network)
+    // ── the older "server" blocks: [SERVER] is a server ID ──
+    // only looks at servers that are already connected (hats poll this every frame, so it must not wait on the network)
     _bfResolveSync(ref) {
-      const text = bfString(ref).trim();
-      if (!text) return null;
-      const key = text.toLowerCase().replace(/\/$/, '');
-      const matches = [...this._instances.values()].filter(state => state.ready && !state.pending && this._bfMatchCommunity(state, key));
-      if (matches.length === 1) return matches[0];
-      if (matches.length > 1) return null;
-      if (/^https?:\/\//i.test(text)) { const state = this._instanceLookup(text); if (state?.ready) return state; }
-      return null;
+      const state = bfString(ref).trim() ? this._instanceLookup(ref) : null;
+      return state?.ready && !state.pending ? state : null;
     },
-    async _bfResolveTarget(ref) {
-      const text = bfString(ref).trim();
-      const matches = [...this._instances.values()].filter(state => state.ready && !state.pending && this._bfMatchCommunity(state, text.toLowerCase().replace(/\/$/, '')));
-      if (matches.length > 1) throw new Error('Ambiguous server name: use the new ID-based block with instance URL and server ID.');
-      if (matches.length) return matches[0];
-      if (this._bfLooksLikeInstance(text)) return this._instanceState(/^https?:/i.test(text) ? text : 'https://' + text);
-      throw new Error('Server name could not be resolved on a connected instance: use the new ID-based block with instance URL, server ID and channel ID.');
-    },
+    async _bfResolveTarget(ref) { return this._instanceEnsure(ref); },
     _bfHatTarget(ref) { return this._bfResolveSync(ref); },
     // game + CloudLink routes have the same shape on Nookara (/chat/...) and on a Bonfire server (/api/v1/...)
     _bfApi(d, path, method = 'GET', body = null) {
@@ -5218,43 +5722,25 @@
       return { ...(await this._instanceDetailCached(state)), instance: state };
     };
 
-    // Saved rail entries use public discovery until explicitly connected. Membership is unknown then.
+    // the older "my servers" reporter (hidden): the directory in its old shape, without addresses
     proto.chatMyServers = async function () {
-      this._requireScope(SCOPES.CHAT);
-      const saved = (await this._bfRequest('/bonfire/instances')).instances || [];
-      const origins = new Set(saved.map(item => this._instanceOrigin(item.url)));
-      for (const state of this._instances.values()) if (state.session) origins.add(state.origin);
+      await this._hsScan(true);
       const list = [];
-      for (const origin of origins) {
-        const all = [...this._instances.values()].filter(item => item.origin === origin);
-        const state = all.find(item => item.session && item.ready) || all.find(item => item.session) || all[0];
-        try {
-          if (state?.session) {
-            const data = await this._instanceRequest(state, '/servers');
-            for (const server of data.servers || []) list.push(this._communityEntry(origin, server, !!state.ready, true));
-          } else {
-            const d = await this._instanceDiscovery(origin);
-            list.push(this._communityEntry(origin, d.community || {}, false, null, { membership: 'unknown', source: 'saved_instance', read_only: !!d.read_only }));
-          }
-        } catch (error) {
-          list.push(this._communityEntry(origin, {}, !!state?.ready, null, { membership: 'unknown', error: error.message }));
-        }
+      for (const entry of (this._hsDir || new Map()).values()) {
+        if (entry.member) list.push(this._communityEntry(entry.origin, entry.server, !!this._instances.get(`${entry.origin}|${entry.sid}`)?.ready, true));
       }
       this._chatServers = list;
       return JSON.stringify(list);
     };
-    const legacyJoin = proto.chatJoinServer;
+    // [SERVER]: a server ID, or an invite (a link or a code)
     proto.chatJoinServer = async function (args = {}) {
       const text = bfString(args.SERVER).trim();
-      const invite = text.match(/#\/i\/([^/]+)\/invite\/([A-Za-z0-9_-]+)/);
-      if (invite) { const parsed = instanceParseInvite(text, ''); await this._instanceJoinInvite(parsed.origin, parsed.code); return; }
-      if (this._bfLooksLikeInstance(text)) { return this.biJoin({ URL: /^https?:/i.test(text) ? text : 'https://' + text }); }
-      const state = await this._bfResolveTarget(text);
-      await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/join`, 'POST', {});
+      if (HS_SID.test(text) || !hsInviteParse(text)) return this.biJoin({ URL: text });
+      await this._instanceJoinInvite(text);
     };
     reroute('chatLeaveServer', async function (state) {
       await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/leave`, 'POST', {});
-      state.pending = false; state.detail = null; state.channels.clear(); this._chatServers = null;
+      this._hsLeft(state);
     });
     reroute('chatMembers', async function (state) {
       const data = await this._instanceRequest(state, `/servers/${this._instanceSid(state)}/members`);
@@ -5304,7 +5790,7 @@
 
     // game servers + CloudLink bridges, on Nookara communities (old) or Bonfire servers
     proto._gameChannel = async function (CHANNEL, SERVER) {
-      this._requireScope(SCOPES.CHAT);
+      if (!this._hsHome()) this._requireScope(SCOPES.CHAT);
       const { c, d } = await this._chatChannel(CHANNEL, SERVER);
       if (c.type !== 'game') throw new Error('Choose a game server channel.');
       return { c, d };
@@ -5333,7 +5819,7 @@
       }
     };
     proto._cloudlinkStatusOf = async function (CHANNEL, SERVER) {
-      this._requireScope(SCOPES.CHAT);
+      if (!this._hsHome()) this._requireScope(SCOPES.CHAT);
       const { c, d } = await this._chatChannel(CHANNEL, SERVER);
       if (c.type !== 'logs' || c.config?.mode !== 'cloudlink') throw new Error('Choose a CloudLink bridge channel.');
       return (await this._bfApi(d, `/channels/${encodeURIComponent(c.cid)}/cloudlink`)).status || {};
@@ -5350,22 +5836,23 @@
     if (['biWhenEvent', 'biEventJson', 'biLastText', 'biLastAuthor', 'biLastId', 'biLastChannel', 'biLastProp', 'biInviteLink', 'biInviteInfo', 'biJoinInvite', 'biChannelId'].includes(old)) continue;
     const opcode = old + 'Ids';
     const messageAction = ['biDelete', 'biReact', 'biUnreact', 'biPin', 'biUnpin'].includes(old);
-    const args = { ...defaults, SERVER: 's1', ...(messageAction ? { CHANNEL: 'c1' } : {}) };
+    const args = { ...defaults, SERVER: HS_DEFAULT_SID, URL: '', ...(messageAction ? { CHANNEL: 'c1' } : {}) };
     if ('CHANNEL' in args) args.CHANNEL = 'c1';
     if ('EMOJI' in args) args.EMOJI = 'like';
-    const label = text.replace(/\[URL\]/g, 'instance [URL] server ID [SERVER]').replace(/channel \[CHANNEL\]/g, 'channel ID [CHANNEL]') + (messageAction ? ' in channel ID [CHANNEL]' : '');
+    const label = text.replace(/(?:server )?\[URL\]/g, 'server ID [SERVER] (or [URL])').replace(/channel \[CHANNEL\]/g, 'channel ID [CHANNEL]') + (messageAction ? ' in channel ID [CHANNEL]' : '');
     idInstanceBlocks.push([opcode, type, label, args, old]);
     const implementation = NookaraExtension.prototype[old];
     NookaraExtension.prototype[opcode] = type === 'HAT' ? function (values) {
       const state = this._instanceEvent;
-      return !!state && state.ready && state.origin === this._instanceOrigin(values.URL) &&
-        bfString(state.community?.sid) === bfString(values.SERVER).trim() &&
-        bfString(state.last?.channel) === bfString(values.CHANNEL).trim();
+      let sid = '';
+      try { sid = this._idsServer(values); } catch { return false; }
+      return !!state && state.ready && state.sid === sid && bfString(state.last?.channel) === bfString(values.CHANNEL).trim();
     } : async function (values) {
-      const state = old === 'biJoin' ? await this._instanceForJoin(values.URL) : this._instanceForSid(values.URL, values.SERVER);
-      if (old !== 'biJoin') values = { ...values, URL: state.key };
+      const sid = this._idsServer(values);
+      values = { ...values, URL: sid, SERVER: sid };
+      if (old === 'biJoin') return implementation.call(this, values);
+      const state = await this._instanceEnsure(sid);
       if (state.velora) this._requireScope(SCOPES.CHAT);
-      if (!bfString(values.SERVER).trim() || bfString(state.community?.sid) !== bfString(values.SERVER).trim()) throw new Error('Server ID does not belong to this instance.');
       if ('CHANNEL' in args) {
         const detail = await this._instanceDetailCached(state);
         if (!(detail.channels || []).some(channel => bfString(channel.cid) === bfString(values.CHANNEL).trim())) throw new Error('Channel ID does not belong to this server; use the channel ID reporter.');
@@ -5379,36 +5866,38 @@
       if (state.status === status && (state.error || '') === error) return;
       state.status = status;
       state.error = error;
-      const event = { instance: state.origin, key: state.key || state.origin, state: status, error };
+      const event = { server: state.sid, key: state.key || state.origin, state: status, error };
       this._instanceStateEvent = event;
       try { this.runtime.startHats(EXT_ID + '_biWhenState', { STATE: status }); }
       finally { this._instanceStateEvent = null; }
     },
-    biConnectInstance({ URL }) { return this._connectInstance(URL); },
+    biConnectInstance(args) { return this._hsConnect(args); },
     biDisconnectInstance(args) { return this.biDisconnect(args); },
     biConnectionState({ URL }) { return this._instanceLookup(URL)?.status || 'disconnected'; },
     biConnectionError({ URL }) { return this._instanceLookup(URL)?.error || ''; },
     biWhenState({ URL, STATE }) {
       const event = this._instanceStateEvent;
-      try { return !!event && event.key === this._instanceKey(URL) && event.state === bfString(STATE); } catch { return false; }
+      try { return !!event && bfString(event.key).split('|').pop() === this._serverId(URL) && event.state === bfString(STATE); } catch { return false; }
     },
     _communityEntry(origin, server, connected, joined, extra = {}) {
-      return { ...server, instance: origin, sid: server.sid || null, name: server.name || '',
+      return { ...hsStrip(server), id: server.sid || null, homeserver: hsDomainOf(origin, this._hsSessions?.get(origin)?.discovery), sid: server.sid || null, name: server.name || '',
         description: server.description || '', icon: server.icon ?? server.icon_url ?? null,
         banner: server.banner ?? server.banner_url ?? null, member_count: server.member_count ?? null,
         role: server.role ?? server.roles ?? null, permissions: server.perms ?? server.permissions ?? null,
         unread: server.unread ?? server.unread_count ?? null, mentions: server.mentions ?? server.mention_count ?? null,
         connected, joined, legacy: false, ...extra };
     },
+    // (hidden) the servers the account is in on the homeserver of server [URL]; blank: on every homeserver
     async biServers({ URL }) {
+      if (!bfString(URL).trim()) return this.chatMyServers();
       const state = await this._instanceEnsure(URL);
       const data = await this._instanceRequest(state, '/servers');
       return JSON.stringify((data.servers || []).map(server => this._communityEntry(state.origin, server, state.ready, true)));
     },
-    async biServerChannels({ URL, SERVER }) {
-      const state = this._instanceForSid(URL, SERVER);
+    async biServerChannels(values) {
+      const state = await this._instanceEnsure(this._idsServer(values));
       const data = await this._instanceDetail(state);
-      return JSON.stringify((data.channels || []).map(channel => ({ ...channel, instance: state.origin, sid: state.community.sid })));
+      return JSON.stringify((data.channels || []).map(channel => ({ ...channel, sid: state.community.sid })));
     },
     async biFindChannelId({ URL, SERVER, NAME }) {
       const channels = JSON.parse(await this.biServerChannels({ URL, SERVER }));
@@ -5422,7 +5911,7 @@
   // Keep biConnect as a deprecated alias. No deserialization, reporter or hat may initiate login.
   NookaraExtension.prototype.biConnect = NookaraExtension.prototype.biConnectInstance;
   // v1.9: existing project opcodes are the decentralized API. Resolution never connects.
-  const migrationError = detail => new Error(detail + ': use the connect block and the server ID / channel ID (or an instance-scoped block).');
+  const migrationError = detail => new Error(detail + ': use the server ID / channel ID.');
   const uiRoute = path => /^\/chat\/(gifs|klipy|modmail|unfurl|notify|open|settings|emojis|sounds|hooks|bridge)(\/|$)/.test(path) ||
     /^\/chat\/media(\/|$)/.test(path) && !/^\/chat\/media\/(upload|external)$/.test(path) ||
     /\/(emojis|sounds|webhooks|cloudlink)(\/|$)/.test(path) || /\/layout$/.test(path);
@@ -5436,24 +5925,11 @@
       if (matches.length !== 1) throw migrationError(matches.length ? 'Ambiguous ' + what : what + ' not connected or not found');
       return matches[0];
     },
-    // [SERVER] -> { origin, key }: an old invite link or a url names a homeserver (its default server first), an address one server
-    _bfTargetOf(text) {
-      if (/#\/i\/[^/]+\/invite\//.test(text)) return { origin: this._instanceOrigin(instanceParseInvite(text, '').origin), key: null };
-      if (hsParse(text) || /^https?:\/\/[^|/\s]+\|/.test(text)) return { origin: null, key: this._instanceKey(text) };
-      if (this._bfLooksLikeInstance(text)) return { origin: this._instanceOrigin(/^https?:/i.test(text) ? text : 'https://' + text), key: null };
-      return { origin: null, key: null };
-    },
-    _bfPick19(states, text) {
-      const { origin, key } = this._bfTargetOf(text);
-      const ids = states.filter(s => text && bfString(s.community?.sid) === text);
-      if (ids.length) return ids;
-      if (key) return states.filter(s => s.key === key);
-      if (origin) { const all = states.filter(s => s.origin === origin), main = all.filter(s => s.key === origin); return main.length ? main : all; }
-      return states.filter(s => !text || this._bfMatchCommunity(s, text.toLowerCase()));
-    },
+    // [SERVER] / [SID]: a server ID (it connects on its own). Blank: the one connected server.
     async _bfResolveTarget(ref) {
       const text = bfString(ref).trim();
-      return this._choose19(this._bfPick19(this._connected19(), text), 'server');
+      if (!text) return this._choose19(this._connected19(), 'server');
+      return this._instanceEnsure(text);
     },
     async _channel19(ref, server) {
       if (server) { const state = await this._bfResolveTarget(server); return { state, channel: await this._instanceChannel(state, ref) }; }
@@ -5482,28 +5958,18 @@
     async _classic19(room) {
       if (room) return this._channel19(room);
       if (this._classicTarget19) {
-        const { origin, cid } = this._classicTarget19;
-        return this._channel19(cid, origin);
+        const { sid, cid } = this._classicTarget19;
+        return this._channel19(cid, sid);
       }
       return this._channel19('general');
     },
     async sendGlobalMessage({ MSG }) { const { state, channel } = await this._classic19(); return this._instanceWrite(state, channel, instanceBody(MSG)); },
     async sendRoomMessage({ MSG, ROOM }) { const { state, channel } = await this._classic19(ROOM); return this._instanceWrite(state, channel, instanceBody(MSG)); },
-    async getGlobalMessages() { const { state, channel } = await this._classic19(); return this.biMessages({ URL: state.origin, CHANNEL: channel.cid }); },
-    async getRoomMessages({ ROOM }) { const { state, channel } = await this._classic19(ROOM); return this.biMessages({ URL: state.origin, CHANNEL: channel.cid }); },
-    async joinRoom({ ROOM }) { const { state, channel } = await this._classic19(ROOM); this._classicTarget19 = { origin: state.origin, cid: channel.cid }; },
-    async setTyping({ STATE }) { const { state, channel } = await this._classic19(); return this.bfTypingState({ SERVER: state.origin, CHANNEL: channel.cid, STATE }); },
-    async typingUsers() { const { state, channel } = await this._classic19(); return this.chatTypingUsers({ SERVER: state.origin, CHANNEL: channel.cid }); },
-    async chatJoinServer({ SERVER }) {
-      const text = bfString(SERVER).trim();
-      if (/#\/i\/[^/]+\/invite\//.test(text)) { const parsed = instanceParseInvite(text, ''); return this._instanceJoinInvite(parsed.origin, parsed.code); }
-      const hs = hsParse(text); // homeservers: an invite link (https://domain/i/slug/code) or a server address (slug@domain)
-      if (hs?.code) { const parsed = instanceParseInvite(text, ''); return this._instanceJoinInvite(parsed.origin, parsed.code); }
-      if (hs) return this.biJoin({ URL: text });
-      if (this._bfLooksLikeInstance(text)) return this.biJoin({ URL: /^https?:/i.test(text) ? text : 'https://' + text });
-      const state = await this._bfResolveTarget(SERVER);
-      return this.biJoin({ URL: state.origin });
-    },
+    async getGlobalMessages() { const { state, channel } = await this._classic19(); return this.biMessages({ URL: state.sid, CHANNEL: channel.cid }); },
+    async getRoomMessages({ ROOM }) { const { state, channel } = await this._classic19(ROOM); return this.biMessages({ URL: state.sid, CHANNEL: channel.cid }); },
+    async joinRoom({ ROOM }) { const { state, channel } = await this._classic19(ROOM); this._classicTarget19 = { sid: state.sid, cid: channel.cid }; },
+    async setTyping({ STATE }) { const { state, channel } = await this._classic19(); return this.bfTypingState({ SERVER: state.sid, CHANNEL: channel.cid, STATE }); },
+    async typingUsers() { const { state, channel } = await this._classic19(); return this.chatTypingUsers({ SERVER: state.sid, CHANNEL: channel.cid }); },
     async chatTyping({ CHANNEL, SERVER }) { return this.bfTypingState({ CHANNEL, SERVER, STATE: 'on' }); },
     async bfTypingState({ CHANNEL, SERVER, STATE }) {
       const { state, channel } = await this._channel19(CHANNEL, SERVER);
@@ -5521,7 +5987,7 @@
       const event = this._instanceEvent;
       if (!event?.ready) return false;
       const ref = room || this._classicTarget19?.cid || 'general';
-      const target = this._channelSync19(ref, !room ? this._classicTarget19?.origin : undefined);
+      const target = this._channelSync19(ref, !room ? this._classicTarget19?.sid : undefined);
       return target?.state === event && bfString(target.channel.cid) === bfString(event.last?.channel);
     },
     whenGlobalMessageReceived() { return this._classicHat19(); },
@@ -5531,7 +5997,7 @@
     lastMessageUserJson() { return JSON.stringify(this._lastChatMsg?.author || {}); },
   });
   // Every old raw community route uses the same Bonfire path/shape (PROTOCOL section 6).
-  // Select the connected instance by sid, cid, invite origin or message ID; no implicit default with multiple instances.
+  // Select the server by sid, cid or message ID; no implicit default with several connected servers.
   for (const spec of nativeSpecs) {
     p19[spec.opcode] = uiRoute(spec.path) ? function () { return spec.blockType === 'reporter' ? '{}' : undefined; } : async function (args = {}) {
       this._lastActionSuccess = false;
@@ -5541,18 +6007,27 @@
         const values = { ...args };
         if (args.SID) { state = await this._bfResolveTarget(args.SID); values.SID = state.community.sid; }
         if (args.CID || options?.cid || options?.channel) {
-          const target = await this._channel19(args.CID || options.cid || options.channel, state?.origin);
+          const target = await this._channel19(args.CID || options.cid || options.channel, state?.sid);
           state = target.state; channel = target.channel; values.CID = channel.cid;
         }
         if (spec.path.startsWith('/chat/messages/')) { const target = await this._message19(args.ID); ({ state, channel, message } = target); }
-        if (args.CODE && /#\/i\//.test(bfString(args.CODE))) { state = await this._bfResolveTarget(args.CODE); values.CODE = instanceParseInvite(args.CODE, '').code; }
+        if (args.CODE && spec.path === '/chat/join/:code') {
+          // an invite (a link or a code) names its own homeserver
+          const joined = await this._instanceJoinInvite(args.CODE);
+          this._lastActionSuccess = true; this._lastActionOutput = JSON.stringify({ ok: true, pending: !!joined?.pending, server: hsStrip(joined?.community || null) });
+          return this._lastActionOutput;
+        }
+        if (args.CODE && spec.path === '/chat/invite/:code') {
+          this._lastActionOutput = JSON.stringify({ server: hsStrip((await this._hsInvite(args.CODE)).server) }); this._lastActionSuccess = true;
+          return this._lastActionOutput;
+        }
         state ||= await this._bfResolveTarget(options?.sid || options?.server || '');
         if (state.velora) for (const scope of spec.scopes) this._requireScope(scope);
         if (values.USERNAME && /\/(members|bans)\//.test(spec.path)) values.USERNAME = await this._instanceMemberId(state, values.USERNAME);
         let path = spec.path.slice('/chat'.length).replace(/:(\w+)\??/g, (_, key) => encodeURIComponent(bfString(values[key.toUpperCase()]).trim()));
         if (path === '/discover') path = '/servers';
         if (spec.upload && /\/(upload|external)$/.test(path)) {
-          channel ||= await this._instanceChannel(state, this._classicTarget19?.origin === state.origin ? this._classicTarget19.cid : 'general');
+          channel ||= await this._instanceChannel(state, this._classicTarget19?.sid === state.sid ? this._classicTarget19.cid : 'general');
           if (!state.channels.has(bfString(channel.cid))) throw migrationError('Upload channel is not in the selected server');
           const attachment = await this._instanceUpload(state, channel, args.FILE, args.FILENAME);
           return JSON.stringify(attachment);
@@ -5587,10 +6062,10 @@
     return { ...(await this._instanceDetailCached(state)), instance: state };
   };
   p19._bfResolveSync = function (ref) {
-    try {
-      const found = this._bfPick19(this._connected19(), bfString(ref).trim());
-      return found.length === 1 ? found[0] : null;
-    } catch { return null; }
+    const text = bfString(ref).trim();
+    if (!text) { const all = this._connected19(); return all.length === 1 ? all[0] : null; }
+    const state = this._instanceLookup(text);
+    return state?.ready && state.session ? state : null;
   };
   p19._channelSync19 = function (ref, server) {
     const state = server ? this._bfResolveSync(server) : null;
@@ -5629,7 +6104,7 @@
     return stop19.call(this, state, ...args);
   };
   // ── 2.0.13: homeservers, emojis, channel permissions ──
-  // Server blocks keep their [URL]: it can now also be one server of a homeserver (slug@domain, an invite link, an Ember link).
+  // Server blocks keep their [URL] argument: it holds a server ID (2.1.0).
   // Personal emojis live on Nookara (/chat/personal-emojis); server emojis and channel settings on the server (PROTOCOL §6).
   // A custom emoji goes into message text as <:name:eid> (<a:name:eid> when animated), personal or not.
   // ember-server's permission names (GET /api/v1/permissions, PROTOCOL 6.5); used when a server is too old to answer that route
@@ -5668,18 +6143,12 @@
   };
   Object.assign(NookaraExtension.prototype, {
     // ── homeservers ──
-    async hsAddress({ URL }) {
-      const ref = this._instanceRef(URL), state = this._instances.get(ref.key);
-      if (state?.community?.address) return state.community.address;
-      const d = state?.discovery || await this._instanceDiscovery((await this._instanceResolveRef(URL)).origin);
-      const domain = bfString(d.homeserver?.domain || '');
-      if (ref.slug) return domain ? `${ref.slug}@${domain}` : (ref.domain ? `${ref.slug}@${ref.domain}` : '');
-      return d.community?.address || (d.community?.slug && domain ? `${d.community.slug}@${domain}` : '');
-    },
+    // (hidden) servers have no address any more: blank
+    hsAddress() { return ''; },
+    // homeserver of server [URL]: the homeserver's domain, like nookara.cc
     async hsHomeserver({ URL }) {
-      const ref = this._instanceRef(URL), state = this._instances.get(ref.key);
-      const d = state?.discovery || await this._instanceDiscovery((await this._instanceResolveRef(URL)).origin);
-      return bfString(d.homeserver?.domain || ref.domain || '');
+      const ref = await this._instanceResolveRef(URL);
+      return hsDomainOf(ref.origin, this._hsSessions?.get(ref.origin)?.discovery || (await this._instanceInfoOf(ref.origin)).discovery);
     },
     // the domain part of a handle (alice@a.example) or an id from elsewhere (l:5@a.example); empty when it has none
     hsUserHomeserver({ USER }) {
@@ -5689,11 +6158,10 @@
       const domain = text.slice(at + 1).toLowerCase();
       return HS_DOMAIN.test(domain) ? domain : '';
     },
-    // the homeserver's listed servers, from its public discovery (no sign-in needed)
+    // (hidden) the servers a homeserver lists publicly, from its discovery (no sign-in); [URL] is the homeserver's domain
     async hsServersOn({ URL }) {
-      const d = await this._instanceDiscovery((await this._instanceResolveRef(URL)).origin);
-      const domain = bfString(d.homeserver?.domain || '');
-      return JSON.stringify((d.communities || (d.community ? [d.community] : [])).map(c => ({ ...c, address: c.address || (c.slug && domain ? `${c.slug}@${domain}` : null) })));
+      const d = await this._instanceDiscovery(await this._hsHomeserverOrigin(URL));
+      return JSON.stringify((d.communities || (d.community ? [d.community] : [])).map(hsStrip));
     },
     // ── personal emojis (Nookara) ──
     async _hsMyEmojiList() { return (await this._bfRequest('/chat/personal-emojis')).emojis || []; },
@@ -5908,13 +6376,6 @@
       for (const [name, arg] of inputs) values[name] = MENU_WORDS[arg.menu][Scratch.Cast.toString(values[name])] ?? values[name];
       return fn.call(this, values, ...rest);
     };
-  }
-
-  // no core yet: every block says so, instead of a confusing 'not logged in'
-  for (const block of veloraExt.getInfo().blocks) {
-    if (!block?.opcode || block.blockType === Scratch.BlockType.HAT || block.blockType === Scratch.BlockType.EVENT) continue;
-    const fn = veloraExt[block.opcode];
-    veloraExt[block.opcode] = function (...args) { this._core(); return fn.apply(this, args); };
   }
 
 

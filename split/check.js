@@ -50,7 +50,7 @@ function world() {
     crypto: globalThis.crypto,
   };
   ctx.window = { open: () => null, addEventListener() {}, removeEventListener() {}, screen: {}, location: { href: 'https://turbowarp.org/editor', origin: 'https://turbowarp.org' } };
-  ctx.document = { addEventListener() {}, createElement: () => ({ style: {}, click() {}, addEventListener() {} }), body: { appendChild() {} }, hidden: false };
+  ctx.document = { addEventListener() {}, createElement: () => ({ style: {}, click() {}, addEventListener() {}, setAttribute() {}, append() {}, remove() {} }), body: { appendChild() {}, append() {} }, hidden: false };
   ctx.navigator = {};
   ctx.localStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
   ctx.location = ctx.window.location;
@@ -216,6 +216,86 @@ async function callAll(exts, revive) {
   forums.load(fs.readFileSync(path.join(DIST, 'nookara-forums.js'), 'utf8'));
   if (await forums.registered[0].directory() === undefined) fail('forums directory');
   if (forums.calls[0] !== 'GET https://forums.nookara.cc/forums/api/directory') fail('forums url: ' + forums.calls[0]);
+
+  // 9. chat signs people in itself, without Nookara Login: an account of one homeserver, its servers there and on another one
+  {
+    const solo = world(), log = [], sockets = [];
+    const HOME = 'https://chat.home.example', AWAY = 'https://away.example';
+    let pending = 1, renewals = 0, valid = null, fields = { pet: 'fox' };
+    const servers = { [HOME]: ['saaaaaaaa01'], [AWAY]: ['sbbbbbbbb02'] };
+    const disco = (origin, domain) => ({ software: 'ember-server', protocol: 1, accounts_mode: 'local', homeserver: { domain }, federation: { accepts_remote: 'all' }, login: { device_authorization_url: origin + '/api/v2/auth/device' }, social: { api_url: origin + '/api/v2' } });
+    solo.ctx.fetch = async (url, o = {}) => {
+      const u = new URL(url), m = o.method || 'GET', auth = (o.headers?.Authorization || '').slice(7), body = typeof o.body === 'string' ? JSON.parse(o.body) : {};
+      log.push(`${m} ${u.href}${auth ? ' ' + auth : ''}`);
+      const ok = d => ({ ok: true, status: 200, json: async () => d }), no = (status, error) => ({ ok: false, status, json: async () => ({ error }) });
+      if (u.origin === 'https://home.example') return ok({ homeserver: HOME });
+      if (u.pathname.startsWith('/.well-known/')) return ok(u.origin === HOME ? disco(HOME, 'home.example') : disco(AWAY, 'away.example'));
+      if (u.pathname === '/api/v2/auth/device') return ok({ device_code: 'dc', user_code: 'BCDF-GHJK', verification_uri_complete: HOME + '/account/device?code=BCDF-GHJK', interval: 1, expires_in: 60 });
+      if (u.pathname === '/api/v2/auth/device/token') {
+        if (body.grant_type === 'refresh_token') { renewals++; valid = 'home-2'; return ok({ access_token: 'home-2', refresh_token: 'r2', expires_in: 3600 }); }
+        if (pending-- > 0) return no(400, 'authorization_pending');
+        valid = 'home-1';
+        return ok({ access_token: 'home-1', refresh_token: 'r1', expires_in: 3600, account: { id: 'l:1', username: 'alice', domain: 'home.example', handle: 'alice@home.example', display_name: 'Alice', avatar_url: null } });
+      }
+      if (u.pathname === '/api/v2/auth/remote') return body.token === `pass for ${AWAY}` ? ok({ access_token: 'away-1', refresh_token: 'x', expires_in: 3600 }) : no(401, 'invalid_token');
+      if (u.pathname === '/api/v2/users/lookup') return ok({ id: 'l:9', handle: 'bob@away.example' });
+      if (u.pathname.startsWith('/i/')) return ok({ code: 'abc', server: { sid: 'sbbbbbbbb02', name: 'Away' } });
+      if (auth !== (u.origin === HOME ? valid : 'away-1')) return no(401, 'invalid_session');
+      if (u.pathname === '/api/v2/auth/remote-token') return ok({ token: 'pass for ' + body.audience });
+      if (u.pathname === '/api/v1/me') return ok({ user: u.origin === HOME ? { id: 'l:1', username: 'alice', kind: 'local' } : { id: 'l:1@home.example', username: 'alice@home.example', kind: 'remote' } });
+      if (u.pathname === '/api/v1/servers') return ok({ servers: servers[u.origin].map(sid => ({ sid, name: sid })) });
+      if (/^\/api\/v1\/servers\/\w+$/.test(u.pathname)) return ok({ server: { sid: u.pathname.split('/').pop(), name: 'x' }, channels: [{ cid: 'c1', name: 'general', type: 'text' }], roles: [] });
+      if (u.pathname.startsWith('/api/v1/join/')) return ok({ server: { sid: 'sbbbbbbbb02', name: 'Away' } });
+      if (u.pathname.endsWith('/messages') && m === 'POST') return ok({ message: { id: '5', channel: 'c1', body: body.message } });
+      if (u.pathname === '/api/v2/profile/fields') return ok({ fields });
+      if (u.pathname.startsWith('/api/v2/profile/fields/')) { const key = u.pathname.split('/').pop(); if (m === 'PUT') fields[key] = body.value; else delete fields[key]; return ok({ ok: true }); }
+      if (u.pathname === '/api/v2/social/profile/l%3A9%40away.example/fields') return ok({ fields: { pet: 'cat' } });
+      return ok({});
+    };
+    solo.ctx.AbortSignal = AbortSignal;
+    solo.ctx.WebSocket = class {
+      constructor(url) { this.readyState = 1; sockets.push(url); setTimeout(() => this.onopen?.(), 0); }
+      send(text) { const f = JSON.parse(text); setTimeout(() => this.onmessage?.({ data: JSON.stringify(f.type === 'auth' ? { type: 'auth_success' } : { type: 'chat_ready' }) }), 0); }
+      close() { this.readyState = 3; }
+    };
+    solo.load(files.chat);
+    const me = solo.registered[0], same = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail(`own sign-in: ${what}: ${JSON.stringify(got)}`); };
+    const refuses = async (run, words, what) => { try { await run(); fail(`own sign-in: ${what} should fail`); } catch (error) { if (!words.test(error.message)) fail(`own sign-in: ${what}: ${error.message}`); } };
+    same(me.hsSignedIn({}), false, 'signed in at first');
+    await refuses(() => me.hsMyServers({}), /sign in to Ember/, 'my servers before signing in');
+    await refuses(() => me.biMyInstances({}), /Nookara Login/, 'a Nookara block without Nookara Login');
+    await me.hsSignIn({ HOMESERVER: 'alice@home.example' });
+    same([me.hsSignedIn({}), me.hsAccount({ PROP: 'handle' }), me.hsAccount({ PROP: 'id' }), me.hsAccount({ PROP: 'display name' }), me.hsAccount({ PROP: 'homeserver' })], [true, 'alice@home.example', 'l:1@home.example', 'Alice', 'home.example'], 'the account');
+    same(JSON.parse(await me.hsMyServers({})).map(s => [s.id, s.homeserver]), [['saaaaaaaa01', 'home.example']], 'my servers');
+    await me.biSend({ TEXT: 'hi', CHANNEL: 'general', URL: 'saaaaaaaa01' });
+    await me.biJoinInvite({ CODE: AWAY + '/i/abc', URL: '' });
+    await me.biSend({ TEXT: 'hi', CHANNEL: 'general', URL: 'sbbbbbbbb02' });
+    if (!log.includes(`POST ${AWAY}/api/v1/channels/c1/messages away-1`)) fail('own sign-in: no message on the other homeserver');
+    if (log.some(x => x.startsWith(`POST ${AWAY}`) && /home-\d/.test(x))) fail('own sign-in: the home token went to another homeserver');
+    same(await me.biMyId({ URL: 'sbbbbbbbb02' }), 'l:1@home.example', 'my id on the other homeserver');
+    await me.hsSetField({ KEY: 'score', VALUE: 7 }); await me.hsSetField({ KEY: 'save', VALUE: '{"level":2}' });
+    same([fields.score, fields.save, await me.hsField({ KEY: 'save', USER: '' }), await me.hsField({ KEY: 'nope', USER: '' }), await me.hsField({ KEY: 'pet', USER: 'bob@away.example' })], [7, { level: 2 }, '{"level":2}', '', 'cat'], 'profile fields');
+    await me.hsDeleteField({ KEY: 'score' });
+    same(JSON.parse(await me.hsFields({ USER: '' })), { pet: 'fox', save: { level: 2 } }, 'fields after deleting one');
+    await refuses(() => me.hsSetField({ KEY: 'Bad Key', VALUE: 'x' }), /small letters/, 'a bad field name');
+    valid = 'gone'; // the homeserver ended the session early: it is renewed and the block carries on
+    await me.biSend({ TEXT: 'again', CHANNEL: 'general', URL: 'saaaaaaaa01' });
+    same([renewals, me.biConnected({ URL: 'saaaaaaaa01' })], [1, true], 'renewing');
+    const saved = JSON.stringify(me.serialize());
+    if (/home-|away-|r1|r2|alice/.test(saved)) fail('own sign-in: the project keeps who is signed in: ' + saved);
+    same(JSON.parse(saved).homeservers, ['home.example', 'away.example'], 'homeservers in the project');
+    me.hsSignOut({});
+    same([me.hsSignedIn({}), me.biConnected({ URL: 'saaaaaaaa01' })], [false, false], 'after signing out');
+    if (!log.includes(`POST ${HOME}/api/v1/auth/logout home-2`) || !log.includes(`POST ${AWAY}/api/v1/auth/logout away-1`)) fail('own sign-in: sessions not ended');
+    pending = 99;
+    const waiting = me.hsSignIn({ HOMESERVER: 'home.example' });
+    setTimeout(() => me.hsSignOut({}), 50);
+    await refuses(() => waiting, /cancelled/, 'a cancelled sign-in');
+    // voice channels need no Nookara Login either, calls do
+    const v = world(); v.load(files.voice);
+    if (v.registered[0].inVoice({}) !== false) fail('voice: in voice? without the core');
+    await refuses(() => v.registered[0].voiceCallUser({ USER: 'x' }), /Nookara Login/, 'a Nookara call without Nookara Login');
+  }
 
   console.log(`${Object.keys(a).length} blocks compared, ${diffs.length} differ, ${lost.length} requests lost, ${gained.length} extra`);
   if (process.argv.includes('--verbose')) {
