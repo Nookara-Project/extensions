@@ -32,6 +32,13 @@ node check.js
 - `check.js` runs the blocks of the old extension and the split ones against the same fake server and compares results and requests. It also checks missing-core errors, load order, socket frames, logout and the project converter. Blocks that wait on a popup or a real socket reply are only checked to exist.
 - Commit the rebuilt `dist/` and `migrate/block-map.json`.
 
+## Polls, forums and dynamic channels (2.3.0)
+
+- Polls: send one, vote, read it, who voted, end it. Event `chat_poll`.
+- Forums: list posts, make one, lock / pin, delete. A post is a channel of its own, so the other channel blocks take its channel id.
+- Dynamic channels: what a plugin shows, whether it is online, its logs, and pressing a button (also under a message). Bots can send messages with parts.
+- The Minecraft blocks also work on servers where game channels became dynamic channels (Ember Link 0.3). There, what a command prints comes as console lines.
+
 ## Nookara Chat signs people in itself (2.2.0)
 
 `nookara-chat.js` no longer needs the core. The "sign in to Ember" block takes a homeserver (or a handle like `alice@example.org`), shows that homeserver's own sign-in page, and the Ember blocks then work with that account, there and on other homeservers. The extension ids and every older block are unchanged: a project that signs in through Nookara Login runs as before. Nookara's own blocks (instant messages, friends, payments) still need the core, and say so.

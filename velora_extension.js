@@ -1,4 +1,4 @@
-// Nookara Scratch Extension v2.2.1 (2.2.1: the blue status; 2.2.0: Ember blocks have their own sign-in, for an account on any homeserver; profile fields; games played outside Hyperfocus) (Ember, formerly Bonfire: servers are named by their server ID (like s9bff74b337) and connect on their own; invite links https://nookara.cc/i/<code>; emojis, channel permissions; Nookara identity + Instant Messages, status + rich presence, bot gallery)
+// Nookara Scratch Extension v2.3.0 (2.3.0: polls, forums, dynamic channels, parts under bot messages; 2.2.1: the blue status; 2.2.0: Ember blocks have their own sign-in, for an account on any homeserver; profile fields; games played outside Hyperfocus) (Ember, formerly Bonfire: servers are named by their server ID (like s9bff74b337) and connect on their own; invite links https://nookara.cc/i/<code>; emojis, channel permissions; Nookara identity + Instant Messages, status + rich presence, bot gallery)
 // https://nookara.cc
 (function () {
   'use strict';
@@ -6,7 +6,7 @@
   const SERVER_HTTP = 'https://nookara.cc';
   const SERVER_WS   = 'wss://nookara.cc';
   const EXT_ID      = 'velora';
-  const EXTENSION_VERSION = '2.2.1';
+  const EXTENSION_VERSION = '2.3.0';
 
   // copy pasted from auth.js's SCOPES obj, gotta keep these two in sync by hand
   // since this file can't just require() the server code lol
@@ -6539,7 +6539,7 @@
       bfPermissions: { acceptReporters: true, items: Object.keys(VELORA_PERMS) },
       bfCloudlinkProps: { acceptReporters: true, items: ['state', 'online count', 'online users (JSON)', 'url', 'room', 'error', 'JSON'] },
       bfGameProps: { acceptReporters: true, items: ['online', 'player count', 'max players', 'players (JSON)', 'MOTD', 'version', 'last seen', 'JSON'] },
-      bfEvents: { acceptReporters: true, items: ['any', 'chat_ready', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_pins_update', 'chat_message_pinned', 'chat_starboard', 'chat_typing', 'chat_read', 'chat_server_update', 'chat_channels_update', 'chat_server_removed', 'chat_roles_update', 'chat_perms_changed', 'chat_member_update', 'chat_members_stale', 'chat_emojis_update', 'chat_voice_state', 'chat_call_state', 'chat_ephemeral', 'chat_error', 'presence_update', 'im_received', 'im_edited', 'im_reactions', 'im_deleted', 'im_pins_update', 'dm_typing', 'roomMessage', 'room_message_edited', 'room_message_reactions', 'room_message_deleted', 'room_pins_update', 'group_update', 'group_removed', 'modmail', 'modmail_staff', 'voice_sound', 'voice_sound_failed', 'game_status', 'game_console', 'game_linked', 'game_unlinked'] },
+      bfEvents: { acceptReporters: true, items: ['any', 'chat_ready', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_pins_update', 'chat_message_pinned', 'chat_starboard', 'chat_typing', 'chat_read', 'chat_server_update', 'chat_channels_update', 'chat_server_removed', 'chat_roles_update', 'chat_perms_changed', 'chat_member_update', 'chat_members_stale', 'chat_emojis_update', 'chat_voice_state', 'chat_call_state', 'chat_ephemeral', 'chat_error', 'presence_update', 'im_received', 'im_edited', 'im_reactions', 'im_deleted', 'im_pins_update', 'dm_typing', 'roomMessage', 'room_message_edited', 'room_message_reactions', 'room_message_deleted', 'room_pins_update', 'group_update', 'group_removed', 'modmail', 'modmail_staff', 'voice_sound', 'voice_sound_failed', 'game_status', 'game_console', 'game_linked', 'game_unlinked', 'chat_poll', 'chat_forum_post', 'chat_forum_post_delete', 'dynamic_view', 'dynamic_log', 'dynamic_status'] },
     };
     return info;
   };
@@ -6985,7 +6985,7 @@
     async _cloudlinkStatusOf(CHANNEL, SERVER) {
       this._requireScope(SCOPES.CHAT);
       const { c } = await this._chatChannel(CHANNEL, SERVER);
-      if (c.type !== 'logs' || c.config?.mode !== 'cloudlink') throw new Error('Choose a CloudLink bridge channel.');
+      if (c.config?.mode !== 'cloudlink') throw new Error('Choose a CloudLink bridge channel.');
       return (await this._bfRequest(`/chat/channels/${encodeURIComponent(c.cid)}/cloudlink`)).status || {};
     },
     async bfCloudlinkStatus({ PROP, CHANNEL, SERVER }) {
@@ -7475,10 +7475,10 @@
       biFeatures: { acceptReporters: true, items: ['voice', 'signing', 'uploads', 'youtube', 'minecraft', 'discord bridge', 'fluxer bridge', 'cloudlink bridge'] },
       hsAccountProps: { acceptReporters: true, items: ['handle', 'username', 'display name', 'id', 'homeserver', 'picture', 'JSON'] },
       biRoleActions: { acceptReporters: false, items: ['add', 'remove'] },
-      biChannelTypes: { acceptReporters: true, items: ['text', 'voice', 'logs', 'welcome', 'link', 'starboard'] },
+      biChannelTypes: { acceptReporters: true, items: ['text', 'voice', 'forum', 'dynamic', 'welcome', 'link', 'starboard'] },
       biChannelProps: { acceptReporters: true, items: ['id', 'name', 'type', 'topic', 'locked', 'can post', 'JSON'] },
       biMethods: { acceptReporters: false, items: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] },
-      biEvents: { acceptReporters: true, items: ['any', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_typing', 'chat_pins_update', 'chat_message_pinned', 'chat_mention', 'chat_member_update', 'chat_channels_update', 'chat_roles_update', 'chat_server_update', 'chat_identity_update', 'chat_join_request', 'chat_join_result', 'chat_starboard', 'chat_stickers_update', 'chat_voice_state', 'instance_restarting', 'game_status', 'game_console'] },
+      biEvents: { acceptReporters: true, items: ['any', 'chat_message', 'chat_message_update', 'chat_message_delete', 'chat_reactions', 'chat_typing', 'chat_pins_update', 'chat_message_pinned', 'chat_mention', 'chat_member_update', 'chat_channels_update', 'chat_roles_update', 'chat_server_update', 'chat_identity_update', 'chat_join_request', 'chat_join_result', 'chat_starboard', 'chat_stickers_update', 'chat_voice_state', 'instance_restarting', 'game_status', 'game_console', 'chat_poll', 'chat_forum_post', 'chat_forum_post_delete', 'dynamic_view', 'dynamic_log', 'dynamic_status'] },
       biLastProps: { acceptReporters: true, items: ['text', 'author name', 'author display name', 'author id', 'alias name', 'alias avatar', 'alias unmarked?', 'channel', 'id', 'reply to', 'signed', 'server says verified', 'attachments', 'JSON'] },
     };
     return info;
@@ -8073,7 +8073,7 @@
         const data = response.status === 204 ? {} : await response.json();
         if (!response.ok || data.error) {
           const error = new Error(data.error || data.message || `HTTP ${response.status}`);
-          error.status = response.status;
+          error.status = response.status; error.data = data;
           throw error;
         }
         this._lastActionSuccess = true;
@@ -8324,17 +8324,19 @@
           state.eventFlags.add('chat_pins_update'); this._bfEvents.set('chat_pins_update', true);
         }
         if (frame.type === 'chat_message_delete') state.messages.delete(bfString(frame.id));
+        if (frame.type === 'chat_poll') { const kept = state.messages.get(bfString(frame.id)); if (kept) kept.poll = { ...frame.poll, mine: frame.poll?.mine || kept.poll?.mine }; }
         if (frame.type === 'chat_typing' && frame.channel) {
           const users = state.typing[frame.channel] || (state.typing[frame.channel] = Object.create(null));
           const who = bfString(frame.username || frame.user_id);
           if (frame.typing === false) delete users[who]; else users[who] = Date.now() + 7000;
         }
-        if (frame.type === 'game_status' || frame.type === 'game_console') {
+        if (['game_status', 'game_console', 'dynamic_status', 'dynamic_view', 'dynamic_log'].includes(frame.type)) {
+          const isLog = frame.type === 'game_console' || frame.type === 'dynamic_log';
           this._gameEvt = this._gameEvt || Object.create(null);
-          this._gameEvt[`${frame.type === 'game_status' ? 'status' : 'console'}:${frame.channel}`] = true;
-          if (frame.type === 'game_console' && Array.isArray(frame.lines) && frame.lines.length) this._gameLastLine = frame.lines[frame.lines.length - 1];
+          this._gameEvt[`${isLog ? 'console' : 'status'}:${frame.channel}`] = true;
+          if (isLog && Array.isArray(frame.lines) && frame.lines.length) this._gameLastLine = frame.lines[frame.lines.length - 1];
           this._gameEvent19 = { state, frame };
-          try { this.runtime.startHats(EXT_ID + (frame.type === 'game_status' ? '_bfWhenGameStatus' : '_bfWhenGameConsole')); }
+          try { this.runtime.startHats(EXT_ID + (isLog ? '_bfWhenGameConsole' : '_bfWhenGameStatus')); }
           finally { this._gameEvent19 = null; }
         }
         if (frame.type === 'chat_join_result' && frame.accepted) state.pending = false;
@@ -9241,24 +9243,33 @@
     proto._gameChannel = async function (CHANNEL, SERVER) {
       if (!this._hsHome()) this._requireScope(SCOPES.CHAT);
       const { c, d } = await this._chatChannel(CHANNEL, SERVER);
-      if (c.type !== 'game') throw new Error('Choose a game server channel.');
-      return { c, d };
+      if (c.type !== 'game' && c.type !== 'dynamic') throw new Error('Choose a game server channel.');
+      return { c, d, dynamic: c.type === 'dynamic' };
     };
     proto.bfGameServers = async function ({ SERVER }) {
-      const d = await this._chatServer(SERVER);
-      return JSON.stringify((await this._bfApi(d, `/game/servers/${encodeURIComponent(d.server.sid)}/instances`)).instances || []);
+      const d = await this._chatServer(SERVER), sid = encodeURIComponent(d.server.sid);
+      try { return JSON.stringify((await this._bfApi(d, `/plugins/servers/${sid}`)).plugins || []); }
+      catch (error) { if (error?.status !== 404) throw error; } // a server from before dynamic channels
+      return JSON.stringify((await this._bfApi(d, `/game/servers/${sid}/instances`)).instances || []);
     };
     proto._gameStatusOf = async function (CHANNEL, SERVER) {
-      const { c, d } = await this._gameChannel(CHANNEL, SERVER);
-      return this._bfApi(d, `/game/channels/${encodeURIComponent(c.cid)}/status`);
+      const { c, d, dynamic } = await this._gameChannel(CHANNEL, SERVER);
+      if (!dynamic) return this._bfApi(d, `/game/channels/${encodeURIComponent(c.cid)}/status`);
+      return emGameStatus(await this._bfApi(d, `/dynamic/channels/${encodeURIComponent(c.cid)}`));
     };
     proto.bfGameConsole = async function ({ CHANNEL, SERVER }) {
-      const { c, d } = await this._gameChannel(CHANNEL, SERVER);
+      const { c, d, dynamic } = await this._gameChannel(CHANNEL, SERVER);
+      if (dynamic) return JSON.stringify((await this._bfApi(d, `/dynamic/channels/${encodeURIComponent(c.cid)}/logs/console`)).lines || []);
       return JSON.stringify((await this._bfApi(d, `/game/channels/${encodeURIComponent(c.cid)}/console`)).lines || []);
     };
     proto.bfGameCommand = async function ({ COMMAND, CHANNEL, SERVER }) {
-      const { c, d } = await this._gameChannel(CHANNEL, SERVER);
+      const { c, d, dynamic } = await this._gameChannel(CHANNEL, SERVER);
       this._gameOutput = '';
+      if (dynamic) { // the console page of Ember Link: what the command says comes as lines of the log
+        const r = await this._bfApi(d, `/dynamic/channels/${encodeURIComponent(c.cid)}/action`, 'POST', { id: 'run', values: { line: bfString(COMMAND) } });
+        this._gameOutput = bfString(r.toast?.text ?? r.toast ?? '');
+        return;
+      }
       try {
         const data = await this._bfApi(d, `/game/channels/${encodeURIComponent(c.cid)}/console`, 'POST', { command: bfString(COMMAND) });
         this._gameOutput = Array.isArray(data.output) ? data.output.join('\n') : bfString(data.output || '');
@@ -9270,7 +9281,7 @@
     proto._cloudlinkStatusOf = async function (CHANNEL, SERVER) {
       if (!this._hsHome()) this._requireScope(SCOPES.CHAT);
       const { c, d } = await this._chatChannel(CHANNEL, SERVER);
-      if (c.type !== 'logs' || c.config?.mode !== 'cloudlink') throw new Error('Choose a CloudLink bridge channel.');
+      if (c.config?.mode !== 'cloudlink') throw new Error('Choose a CloudLink bridge channel.');
       return (await this._bfApi(d, `/channels/${encodeURIComponent(c.cid)}/cloudlink`)).status || {};
     };
   }
@@ -9596,7 +9607,7 @@
   };
   p19._gameHat = function (kind, { SERVER, CHANNEL }) {
     const event = this._gameEvent19;
-    if (!event || event.frame.type !== (kind === 'status' ? 'game_status' : 'game_console')) return false;
+    if (!event || !(kind === 'status' ? ['game_status', 'dynamic_status', 'dynamic_view'] : ['game_console', 'dynamic_log']).includes(event.frame.type)) return false;
     const state = this._bfResolveSync(SERVER);
     const channel = state && this._instanceChannelSync(state, CHANNEL);
     return state === event.state && !!channel && bfString(channel.cid) === bfString(event.frame.channel);
@@ -9773,7 +9784,38 @@
     ['hsEffectivePerms', 'REPORTER', 'permissions of member [USER] in channel [CHANNEL] in server [URL] as JSON', { USER: '', CHANNEL: 'general', URL: U }],
     ['hsMemberCan', 'BOOLEAN', 'can member [USER] [PERMISSION] in channel [CHANNEL] in server [URL]?', { USER: '', PERMISSION: ['send_messages', 'hsChannelPerms'], CHANNEL: 'general', URL: U }],
     ['hsPermissionNames', 'REPORTER', '[KIND] permission names in server [URL] as JSON', { KIND: ['channel', 'hsPermKinds'], URL: U }],
+    'Bonfire polls',
+    ['emSendPoll', 'REPORTER', 'send poll [QUESTION] with answers [ANSWERS] open for [MINUTES] minutes in channel [CHANNEL] in server [URL] and get its message id', { QUESTION: 'What do we eat?', ANSWERS: 'Pizza, Soup', MINUTES: '1440', CHANNEL: 'general', URL: U }],
+    ['emVote', 'COMMAND', 'vote for answer number [ANSWERS] in poll [ID] in server [URL] (blank takes my vote back)', { ANSWERS: '1', ID: '', URL: U }],
+    ['emPoll', 'REPORTER', 'poll [ID] in channel [CHANNEL] in server [URL] as JSON', { ID: '', CHANNEL: 'general', URL: U }],
+    ['emVoters', 'REPORTER', 'who voted in poll [ID] in server [URL] as JSON', { ID: '', URL: U }],
+    ['emEndPoll', 'COMMAND', 'end poll [ID] in server [URL]', { ID: '', URL: U }],
+    'Bonfire forums',
+    ['emPosts', 'REPORTER', 'posts in forum [CHANNEL] in server [URL] with [QUERY] in the title as JSON', { CHANNEL: 'forum', URL: U, QUERY: '' }],
+    ['emCreatePost', 'REPORTER', 'make post [NAME] with message [TEXT] in forum [CHANNEL] in server [URL] and get its channel id', { NAME: 'My post', TEXT: 'Hello!', CHANNEL: 'forum', URL: U }],
+    ['emSetPost', 'COMMAND', 'set [PROP] of post [POST] in server [URL] to [STATE]', { PROP: ['locked', 'emPostProps'], POST: 'c0123456789', URL: U, STATE: ['on', 'onOff'] }],
+    ['emDeletePost', 'COMMAND', 'delete post [POST] in server [URL]', { POST: 'c0123456789', URL: U }],
+    'Bonfire dynamic channels',
+    ['emDynamic', 'REPORTER', 'what dynamic channel [CHANNEL] in server [URL] shows as JSON', { CHANNEL: 'lunch', URL: U }],
+    ['emDynamicOnline', 'BOOLEAN', 'is the plugin of channel [CHANNEL] in server [URL] online?', { CHANNEL: 'lunch', URL: U }],
+    ['emDynamicLog', 'REPORTER', 'lines of log [LOG] in dynamic channel [CHANNEL] in server [URL] as JSON', { LOG: 'console', CHANNEL: 'console', URL: U }],
+    ['emPress', 'REPORTER', 'press button [ID] with inputs [VALUES] in dynamic channel [CHANNEL] in server [URL] and get the answer as JSON', { ID: 'vote.pizza', VALUES: '{}', CHANNEL: 'lunch', URL: U }],
+    ['emPressMessage', 'REPORTER', 'press button [ID] with inputs [VALUES] under message [MESSAGE] in server [URL] and get the answer as JSON', { ID: 'order', VALUES: '{"size":"l"}', MESSAGE: '', URL: U }],
+    ['emBotParts', 'COMMAND', 'send [TEXT] with parts [PARTS] as bot [TOKEN] to channel id [CHANNEL] in server [URL]', { TEXT: 'Pizza night!', PARTS: '[{"type":"button","id":"order","label":"Order"}]', TOKEN: '', CHANNEL: '', URL: U }],
   ];
+  // ── 2.3.0: polls, forums, dynamic channels and parts under bot messages (PROTOCOL 6.8, 6.9, 14.3, 18) ──
+  // the parts of a page, also those inside other parts
+  const emParts = list => (Array.isArray(list) ? list : []).flatMap(part => [part, ...emParts(part?.children || part?.body)]);
+  // what the older Minecraft blocks read, from the page or the chat of Ember Link 0.3
+  const emGameStatus = data => {
+    const parts = emParts([...(data.view?.body || []), ...(data.view?.header || [])]), status = {};
+    const bar = parts.find(p => p.type === 'progress' && p.label === 'Players'), badge = parts.map(p => p.type === 'badge' && /^(\d+) \/ (\d+) playing$/.exec(p.text)).find(Boolean);
+    if (bar || badge) status.players = { online: Number(bar ? bar.value : badge[1]) || 0, max: Number(bar ? bar.max : badge[2]) || 0, list: parts.filter(p => p.type === 'list' && p.layout === 'grid').flatMap(p => p.items || []).map(i => ({ name: i.title })) };
+    const card = parts.find(p => p.type === 'card'), version = parts.filter(p => p.type === 'fields').flatMap(p => p.items || []).find(i => i.label === 'Version');
+    if (card?.title) status.motd = card.title;
+    if (version) status.version = bfString(version.text ?? version.value);
+    return { online: !!data.online, last_seen: data.last_seen || 0, instance: data.plugin, status, view: data.view };
+  };
   const hsFriendBlock = ['hsFriendsPresence', 'REPORTER', 'friends with their status as JSON', {}];
   const hsMakeBlock = ([opcode, type, text, args]) => bfBlock(opcode, Scratch.BlockType[type], text,
     Object.fromEntries(Object.entries(args).map(([name, spec]) => [name, Array.isArray(spec) ? bfArg(spec[0], spec[1]) : bfArg(spec)])));
@@ -9797,6 +9839,7 @@
     }
     info.menus = { ...info.menus,
       hsEmojiProps: { acceptReporters: true, items: ['message text', 'id', 'name', 'url', 'animated', 'JSON'] },
+      emPostProps: { acceptReporters: true, items: ['locked', 'pinned'] },
       hsPermStates: { acceptReporters: true, items: ['allow', 'deny', 'inherit'] },
       hsPermKinds: { acceptReporters: true, items: ['channel', 'role', 'all'] },
       hsChannelPerms: { acceptReporters: true, items: Object.keys(HS_PERMS.channel) },
@@ -9824,6 +9867,86 @@
     async hsServersOn({ URL }) {
       const d = await this._instanceDiscovery(await this._hsHomeserverOrigin(URL));
       return JSON.stringify((d.communities || (d.community ? [d.community] : [])).map(hsStrip));
+    },
+
+    // ── polls ──
+    async emSendPoll({ QUESTION, ANSWERS, MINUTES, CHANNEL, URL }) {
+      const state = await this._instanceEnsure(URL), channel = await this._emChannel(state, CHANNEL), text = bfString(ANSWERS).trim(), minutes = Number(MINUTES) || 0;
+      const answers = (text.startsWith('[') ? this._bfJson(text, true) : text.split(',')).map(a => bfString(a).trim()).filter(Boolean);
+      const question = instanceBody(QUESTION), signature = await this._instanceSignature(state, channel, question, null, null);
+      const { message } = await this._instanceRequest(state, `/channels/${encodeURIComponent(channel.cid)}/messages`, 'POST', { message: question, poll: { answers, duration: minutes > 0 ? minutes : null }, ...(signature ? { signature } : {}) });
+      if (message) this._instanceRemember(state, message);
+      return bfString(message?.id);
+    },
+    async emVote({ ANSWERS, ID, URL }) {
+      const answers = (bfString(ANSWERS).match(/\d+/g) || []).map(Number);
+      await this._instanceRequest(await this._instanceEnsure(URL), `/messages/${encodeURIComponent(instanceId(ID))}/poll/vote`, 'PUT', { answers });
+    },
+    async emPoll({ ID, CHANNEL, URL }) {
+      const state = await this._instanceEnsure(URL), message = await this._instanceMessage(state, await this._emChannel(state, CHANNEL), ID);
+      if (!message.poll) throw new Error('That message is not a poll.');
+      return JSON.stringify({ question: message.message ?? message.body ?? '', ...message.poll });
+    },
+    async emVoters({ ID, URL }) { return JSON.stringify((await this._instanceRequest(await this._instanceEnsure(URL), `/messages/${encodeURIComponent(instanceId(ID))}/poll/voters`)).answers || []); },
+    async emEndPoll({ ID, URL }) { await this._instanceRequest(await this._instanceEnsure(URL), `/messages/${encodeURIComponent(instanceId(ID))}/poll/end`, 'POST', {}); },
+
+    // ── forums: a post is a channel of its own, so every channel block takes its channel id ──
+    // an older post isn't in the server's channel list: fetched by its id and kept
+    async _emChannel(state, value) {
+      try { return await this._instanceChannel(state, value); }
+      catch (error) {
+        const cid = bfString(value).trim();
+        if (!/^c[0-9a-f]{6,}$/i.test(cid)) throw error;
+        return (await this._instanceRequest(state, `/channels/${encodeURIComponent(cid)}`)).channel;
+      }
+    },
+    async emPosts({ CHANNEL, URL, QUERY }) {
+      const state = await this._instanceEnsure(URL), channel = await this._instanceChannel(state, CHANNEL), q = bfString(QUERY).trim();
+      return JSON.stringify((await this._instanceRequest(state, `/channels/${encodeURIComponent(channel.cid)}/posts${q ? '?q=' + encodeURIComponent(q) : ''}`)).posts || []);
+    },
+    async emCreatePost({ NAME, TEXT, CHANNEL, URL }) {
+      const state = await this._instanceEnsure(URL), channel = await this._instanceChannel(state, CHANNEL);
+      const made = await this._instanceRequest(state, `/channels/${encodeURIComponent(channel.cid)}/posts`, 'POST', { name: bfString(NAME).trim(), message: instanceBody(TEXT) });
+      if (made.channel) state.channels.set(made.cid, made.channel);
+      return bfString(made.cid);
+    },
+    async emSetPost({ PROP, POST, URL, STATE }) {
+      const prop = bfString(PROP).trim().toLowerCase();
+      if (!['locked', 'pinned'].includes(prop)) throw new Error('Choose locked or pinned.');
+      const state = await this._instanceEnsure(URL), post = await this._emChannel(state, POST);
+      if (!post.forum) throw new Error('That channel is not a forum post.');
+      await this._instanceRequest(state, `/channels/${encodeURIComponent(post.cid)}`, 'PATCH', { [prop]: /^(on|true|yes|1)$/i.test(bfString(STATE).trim()) });
+    },
+    async emDeletePost({ POST, URL }) {
+      const state = await this._instanceEnsure(URL), post = await this._emChannel(state, POST);
+      if (!post.forum) throw new Error('That channel is not a forum post.'); // never a whole channel by mistake
+      await this._instanceRequest(state, `/channels/${encodeURIComponent(post.cid)}`, 'DELETE');
+      state.channels.delete(post.cid);
+    },
+
+    // ── dynamic channels: a plugin draws them, as data ──
+    async _emDynamic(CHANNEL, URL, rest = '', method = 'GET', body) {
+      const state = await this._instanceEnsure(URL), channel = await this._instanceChannel(state, CHANNEL);
+      if (channel.type !== 'dynamic') throw new Error('Choose a dynamic channel.');
+      return this._instanceRequest(state, `/dynamic/channels/${encodeURIComponent(channel.cid)}${rest}`, method, body);
+    },
+    async emDynamic({ CHANNEL, URL }) { return JSON.stringify(await this._emDynamic(CHANNEL, URL)); },
+    async emDynamicOnline({ CHANNEL, URL }) { return !!(await this._emDynamic(CHANNEL, URL)).online; },
+    async emDynamicLog({ LOG, CHANNEL, URL }) { return JSON.stringify((await this._emDynamic(CHANNEL, URL, `/logs/${encodeURIComponent(bfString(LOG).trim())}`)).lines || []); },
+    // an input that isn't right is an answer too: { ok: false, errors: { <input id>: text } }
+    async _emAnswer(request) {
+      try { return JSON.stringify(await request); }
+      catch (error) { if (error.message === 'invalid_values' && error.data?.errors) return JSON.stringify({ ok: false, errors: error.data.errors }); throw error; }
+    },
+    async emPress({ ID, VALUES, CHANNEL, URL }) { return this._emAnswer(this._emDynamic(CHANNEL, URL, '/action', 'POST', { id: bfString(ID).trim(), values: this._bfJson(VALUES || '{}') })); },
+    async emPressMessage({ ID, VALUES, MESSAGE, URL }) {
+      return this._emAnswer(this._instanceRequest(await this._instanceEnsure(URL), `/dynamic/messages/${encodeURIComponent(instanceId(MESSAGE))}/action`, 'POST', { id: bfString(ID).trim(), values: this._bfJson(VALUES || '{}') }));
+    },
+    // Never put a real bot token in a project you share: anyone who opens it can read it.
+    async emBotParts({ TEXT, PARTS, TOKEN, CHANNEL, URL }) {
+      const channel = bfString(CHANNEL).trim();
+      if (!/^\d+$/.test(channel)) throw new Error('Enter the numeric channel id.');
+      await this._botAliasRequest(URL, TOKEN, `/channels/${channel}/messages`, 'POST', { content: bfString(TEXT), ui: this._bfJson(PARTS, true) });
     },
 
     // ── personal emojis (Nookara) ──
