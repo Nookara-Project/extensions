@@ -7472,7 +7472,7 @@
     info.blocks.push(bfBlock('extensionVersion', Scratch.BlockType.REPORTER, 'Nookara extension version'));
     info.menus = { ...info.menus,
       biInstanceProps: { acceptReporters: true, items: ['name', 'description', 'icon url', 'homeserver', 'homeserver name', 'version', 'commit', 'build id', 'built at', 'protocol', 'accounts mode', 'registration', 'member count', 'join policy', 'community name', 'community id', 'read only', 'hosting plan', 'max upload MB', 'update available', 'JSON'] },
-      biFeatures: { acceptReporters: true, items: ['voice', 'signing', 'uploads', 'youtube', 'minecraft', 'discord bridge', 'fluxer bridge', 'cloudlink bridge'] },
+      biFeatures: { acceptReporters: true, items: ['voice', 'signing', 'uploads', 'youtube', 'minecraft', 'polls', 'forums', 'dynamic channels', 'discord bridge', 'fluxer bridge', 'cloudlink bridge'] },
       hsAccountProps: { acceptReporters: true, items: ['handle', 'username', 'display name', 'id', 'homeserver', 'picture', 'JSON'] },
       biRoleActions: { acceptReporters: false, items: ['add', 'remove'] },
       biChannelTypes: { acceptReporters: true, items: ['text', 'voice', 'forum', 'dynamic', 'welcome', 'link', 'starboard'] },
@@ -8586,7 +8586,10 @@
         case 'signing': return !!f.signing;
         case 'uploads': return !!f.uploads;
         case 'youtube': return !!f.youtube;
-        case 'minecraft': return !!f.minecraft;
+        case 'minecraft': return !!(f.minecraft || f.dynamic_ui);
+        case 'polls': return !!f.polls;
+        case 'forums': return !!f.forums;
+        case 'dynamic channels': return !!f.dynamic_ui;
         case 'discord bridge': return !!f.bridges?.discord;
         case 'fluxer bridge': return !!f.bridges?.fluxer;
         case 'cloudlink bridge': return !!f.bridges?.cloudlink;

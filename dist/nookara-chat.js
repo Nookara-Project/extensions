@@ -505,7 +505,7 @@
           hsAccountProps: { acceptReporters: true, items: ['handle', 'username', 'display name', 'id', 'homeserver', 'picture', 'JSON'] },
           biConnectionStates: { acceptReporters: true, items: ['connecting', 'connected', 'disconnected', 'error'] },
           biInstanceProps: { acceptReporters: true, items: ['name', 'description', { text: 'icon', value: 'icon url' }, 'homeserver', 'homeserver name', 'version', 'commit', { text: 'build', value: 'build id' }, { text: 'build date', value: 'built at' }, 'protocol', { text: 'accounts', value: 'accounts mode' }, 'registration', 'member count', { text: 'who can join', value: 'join policy' }, { text: 'server name', value: 'community name' }, { text: 'server id', value: 'community id' }, 'read only', { text: 'plan', value: 'hosting plan' }, { text: 'upload limit (MB)', value: 'max upload MB' }, 'update available', 'JSON'] },
-          biFeatures: { acceptReporters: true, items: ['voice', 'signing', 'uploads', 'youtube', 'minecraft', 'discord bridge', 'fluxer bridge', 'cloudlink bridge'] },
+          biFeatures: { acceptReporters: true, items: ['voice', 'signing', 'uploads', 'youtube', 'minecraft', 'polls', 'forums', 'dynamic channels', 'discord bridge', 'fluxer bridge', 'cloudlink bridge'] },
           bfPermissions: { acceptReporters: true, items: [{ text: 'send messages', value: 'SEND' }, { text: 'manage channels', value: 'MANAGE_CHANNELS' }, { text: 'manage server', value: 'MANAGE_SERVER' }, { text: 'manage roles', value: 'MANAGE_ROLES' }, { text: 'kick', value: 'KICK' }, { text: 'ban', value: 'BAN' }, { text: 'manage messages', value: 'MANAGE_MESSAGES' }, { text: 'mention everyone', value: 'MENTION_EVERYONE' }, { text: 'attach files', value: 'ATTACH' }, { text: 'admin', value: 'ADMIN' }, { text: 'view', value: 'VIEW' }, { text: 'manage users', value: 'MANAGE_USERS' }, { text: 'unmarked aliases', value: 'UNMARKED_ALIASES' }, { text: 'change nickname', value: 'CHANGE_NICKNAME' }, { text: 'manage nicknames', value: 'MANAGE_NICKNAMES' }, { text: 'customize profile', value: 'CUSTOMIZE_PROFILE' }, { text: 'add reactions', value: 'ADD_REACTIONS' }, { text: 'embed links', value: 'EMBED_LINKS' }, { text: 'read history', value: 'READ_HISTORY' }, { text: 'use external emojis', value: 'USE_EXTERNAL_EMOJIS' }, { text: 'pin messages', value: 'PIN_MESSAGES' }, { text: 'connect', value: 'CONNECT' }, { text: 'speak', value: 'SPEAK' }, { text: 'video', value: 'VIDEO' }, { text: 'stream', value: 'STREAM' }, { text: 'use soundboard', value: 'USE_SOUNDBOARD' }] },
           biRoleActions: { acceptReporters: false, items: ['add', 'remove'] },
           biChannelProps: { acceptReporters: true, items: ['id', 'name', 'type', 'topic', 'locked', 'can post', 'JSON'] },
@@ -5171,7 +5171,10 @@
         case 'signing': return !!f.signing;
         case 'uploads': return !!f.uploads;
         case 'youtube': return !!f.youtube;
-        case 'minecraft': return !!f.minecraft;
+        case 'minecraft': return !!(f.minecraft || f.dynamic_ui);
+        case 'polls': return !!f.polls;
+        case 'forums': return !!f.forums;
+        case 'dynamic channels': return !!f.dynamic_ui;
         case 'discord bridge': return !!f.bridges?.discord;
         case 'fluxer bridge': return !!f.bridges?.fluxer;
         case 'cloudlink bridge': return !!f.bridges?.cloudlink;
