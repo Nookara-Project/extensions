@@ -1,4 +1,4 @@
-// Nookara Scratch Extension v2.2.0 (2.2.0: Ember blocks have their own sign-in, for an account on any homeserver; profile fields; games played outside Hyperfocus) (Ember, formerly Bonfire: servers are named by their server ID (like s9bff74b337) and connect on their own; invite links https://nookara.cc/i/<code>; emojis, channel permissions; Nookara identity + Instant Messages, status + rich presence, bot gallery)
+// Nookara Scratch Extension v2.2.1 (2.2.1: the blue status; 2.2.0: Ember blocks have their own sign-in, for an account on any homeserver; profile fields; games played outside Hyperfocus) (Ember, formerly Bonfire: servers are named by their server ID (like s9bff74b337) and connect on their own; invite links https://nookara.cc/i/<code>; emojis, channel permissions; Nookara identity + Instant Messages, status + rich presence, bot gallery)
 // https://nookara.cc
 (function () {
   'use strict';
@@ -6,7 +6,7 @@
   const SERVER_HTTP = 'https://nookara.cc';
   const SERVER_WS   = 'wss://nookara.cc';
   const EXT_ID      = 'velora';
-  const EXTENSION_VERSION = '2.2.0';
+  const EXTENSION_VERSION = '2.2.1';
 
   // copy pasted from auth.js's SCOPES obj, gotta keep these two in sync by hand
   // since this file can't just require() the server code lol
@@ -581,7 +581,7 @@
           onOff: { acceptReporters: false, items: ['on', 'off'] },
           callAnswer: { acceptReporters: false, items: ['accept', 'decline'] },
           serviceMenu: { acceptReporters: true, items: Object.keys(SERVICE_BITS) },
-          statusMenu: { acceptReporters: false, items: ['online', 'idle', 'dnd', 'invisible'] },
+          statusMenu: { acceptReporters: false, items: ['online', 'idle', 'dnd', 'blue', 'invisible'] },
           dmPrivacyOptions: { acceptReporters: true, items: ['everyone', 'friends only', 'members in my servers'] },
           savedKinds: { acceptReporters: false, items: ['channel', 'dm'] },
           activityTypes: { acceptReporters: true, items: ['playing', 'listening', 'watching', 'competing', 'streaming', 'custom'] },

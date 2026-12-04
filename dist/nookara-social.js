@@ -181,7 +181,7 @@
         blocks,
         menus: {
           activityTypes: { acceptReporters: false, items: ['playing', 'listening', 'watching', 'competing', 'streaming', 'custom'] },
-          statusMenu: { acceptReporters: false, items: ['online', 'idle', 'dnd', 'invisible'] },
+          statusMenu: { acceptReporters: false, items: ['online', 'idle', 'dnd', 'blue', 'invisible'] },
           dmPrivacyOptions: { acceptReporters: true, items: ['everyone', { text: 'friends', value: 'friends only' }, { text: 'server members', value: 'members in my servers' }] },
           savedKinds: { acceptReporters: false, items: ['channel', 'dm'] },
         },
