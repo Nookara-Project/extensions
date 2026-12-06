@@ -1829,6 +1829,8 @@
       this._dmBundles.set(key, v);
       return v;
     }
+    // my username (this._user is the account object)
+    _dmMe() { return String(this._username || this._user?.username || this._accountObj?.account?.username || ''); }
     _dmActive(b) { return [{ kid: b.kid, enc_pub: b.enc_pub }, ...((b.clients?.list || []).filter(c => !c.revoked_at).map(c => ({ kid: c.kid, enc_pub: c.enc_pub })))]; }
 
     // the unlock window
@@ -1849,7 +1851,7 @@
       return new Promise((resolve) => {
         const t = setTimeout(() => { this._keysReqs.delete(id); resolve({ error: 'timeout' }); }, timeout);
         this._keysReqs.set(id, { resolve, t });
-        try { this._keysWin.postMessage({ nk: 'keys', id, user: this._user || '', ...msg }, SERVER_HTTP); }
+        try { this._keysWin.postMessage({ nk: 'keys', id, user: this._dmMe(), ...msg }, SERVER_HTTP); }
         catch (_) { clearTimeout(t); this._keysReqs.delete(id); resolve({ error: 'window_closed' }); }
       });
     }
@@ -1940,7 +1942,7 @@
         const r = await this._keysSend({ op: 'keys' }, 300000);
         if (r.error) throw this._dmError(r.error);
         const k = r.keys || {};
-        if (!this._user || String(k.user).toLowerCase() !== String(this._user).toLowerCase()) throw this._dmError('wrong_account');
+        if (!this._dmMe() || String(k.user).toLowerCase() !== this._dmMe().toLowerCase()) throw this._dmError('wrong_account');
         const S = crypto.subtle;
         this._dmKeys = {
           user: k.user, user_id: String(k.user_id), kid: k.kid, enc_pub: k.enc_pub, sig_pub: k.sig_pub,
@@ -1971,7 +1973,7 @@
         const fresh = tries > 0;
         const them = await this._dmBundle(to, fresh);
         if (them.none) return this._http('/im/send', 'POST', { to, message: text }); // they turned out to have none
-        const mine = await this._dmBundle(this._user, fresh);
+        const mine = await this._dmBundle(this._dmKeys.user || this._dmMe(), fresh);
         if (mine.none || mine.b.kid !== this._dmKeys.kid) { this.lockDMs(); throw this._dmError('keys_changed'); }
         const enc = await this._nkeEncrypt(text, this._dmKeys.user_id, them.b.user_id, [...this._dmActive(them.b), ...this._dmActive(mine.b)]);
         data = await this._http('/im/send', 'POST', { to, enc });
@@ -2012,7 +2014,7 @@
         if (!p) { out.push(mark(m)); continue; }
         let signature = 'none';
         if (m.enc.sig) {
-          const sender = String(m.from_id) === this._dmKeys.user_id ? this._user : m.from;
+          const sender = String(m.from_id) === this._dmKeys.user_id ? (this._dmKeys.user || this._dmMe()) : m.from;
           const b = (await this._dmBundle(sender).catch(() => null))?.b;
           const pub = !b ? null : b.kid === m.enc.signer ? b.sig_pub : ((b.clients?.list || []).find(c => c.kid === m.enc.signer) || (b.past || []).find(c => c.kid === m.enc.signer))?.sig_pub;
           signature = !pub ? 'unknown' : (await this._nkeVerify(pub, m.enc.sig, this._nkeSigInput(m.from_id, m.to_id, m.edited_at ? m.id : 0, m.enc.iv, m.enc.ct, m.enc.commit))) ? 'valid' : 'invalid';
