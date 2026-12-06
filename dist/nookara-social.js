@@ -127,7 +127,9 @@
           { opcode: 'lastIMJson', blockType: Scratch.BlockType.REPORTER, text: 'last DM as JSON' },
           { opcode: 'lastIMStatusReply', blockType: Scratch.BlockType.REPORTER, text: 'status the last DM replied to' },
           { opcode: 'lastIMDelivered', blockType: Scratch.BlockType.BOOLEAN, text: 'last DM delivered?' },
-          { opcode: 'unlockDMs', blockType: Scratch.BlockType.COMMAND, text: 'unlock encrypted DMs' },
+          { opcode: 'unlockDMsPasscode', blockType: Scratch.BlockType.COMMAND, text: 'unlock encrypted DMs with PIN or password [SECRET]', arguments: { SECRET: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'unlockDMsRecovery', blockType: Scratch.BlockType.COMMAND, text: 'unlock encrypted DMs with recovery code [CODE]', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'unlockDMs', blockType: Scratch.BlockType.COMMAND, text: 'unlock encrypted DMs in a Nookara window', hideFromPalette: true },
           { opcode: 'lockDMs', blockType: Scratch.BlockType.COMMAND, text: 'lock encrypted DMs' },
           { opcode: 'dmsUnlocked', blockType: Scratch.BlockType.BOOLEAN, text: 'encrypted DMs unlocked?' },
           { opcode: 'openDMKeyWindow', blockType: Scratch.BlockType.COMMAND, text: 'open encrypted DMs window', hideFromPalette: true },
@@ -522,11 +524,65 @@
         timeout: 'The unlock window did not answer in time. Try "unlock encrypted DMs" again.',
         not_approved: 'Unlocking encrypted DMs was refused in the unlock window.',
         wrong_account: 'The unlock window is signed in to a different account than this project.',
-        e2ee_locked: 'Encrypted DMs are locked. Run "unlock encrypted DMs" first.',
-        keys_changed: 'Your encryption keys changed. Run "unlock encrypted DMs" again.',
+        e2ee_locked: 'You both use encrypted DMs: unlock them first with "unlock encrypted DMs with PIN or password".',
+        keys_changed: 'Your encryption keys changed. Unlock encrypted DMs again.',
       };
       return new Error(say[code] || `Encrypted DMs: ${code}`);
     }
+    // ── unlocking in the project (like any other client): the PIN / password or recovery code opens the account's locked copy ──
+    // GET /im/keys/me says how it was locked; the secret is stretched here (Argon2id for a PIN/password, HKDF for a recovery code),
+    // half of it shown to Nookara (POST /im/keys/unlock answers the locked copy), the other half opens it. Nookara never sees the secret.
+    _argon2() {
+      if (typeof hashwasm !== 'undefined' && hashwasm.argon2id) return Promise.resolve(hashwasm);
+      if (this._argonLoading) return this._argonLoading;
+      this._argonLoading = new Promise((ok, no) => {
+        const s = document.createElement('script');
+        s.src = `${SERVER_HTTP}/assets/vendor/hash-wasm-argon2-4.12.0.umd.min.js`; // hash-wasm (MIT), the same Argon2id Ember uses
+        s.onload = () => (typeof hashwasm !== 'undefined' ? ok(hashwasm) : no(new Error('argon2_unavailable')));
+        s.onerror = () => { this._argonLoading = null; no(new Error("Couldn't load what unlocks encrypted DMs. Check your connection.")); };
+        document.head.appendChild(s);
+      });
+      return this._argonLoading;
+    }
+    async _unlockWith(kind, secret) {
+      if (!this._authenticated) throw new Error('Not logged in');
+      this._requireScope(SCOPES.VMAIL_READ);
+      if (!secret) throw new Error(kind === 'recovery' ? 'Enter your recovery code.' : 'Enter your PIN or password.');
+      const me = await this._http('/im/keys/me');
+      if (me.error) throw new Error(me.message || me.error);
+      if (!me.has) throw new Error('Set up encrypted DMs in Ember first.');
+      const b = kind === 'recovery' ? me.recovery : me.passcode;
+      if (!b) throw new Error('This account has no way to unlock that way.');
+      if (kind === 'passcode' && b.locked) throw new Error('Too many wrong PINs. Unlock with your recovery code instead.');
+      const S = crypto.subtle, te = new TextEncoder();
+      let bytes;
+      if (kind === 'recovery') {
+        const clean = String(secret).toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V');
+        const base = await S.importKey('raw', te.encode(clean), 'HKDF', false, ['deriveBits']);
+        bytes = new Uint8Array(await S.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: this._nkeUnb64(b.salt), info: te.encode('nke1 recovery') }, base, 512));
+      } else {
+        const p = b.params || { m: 65536, t: 3, p: 1 };
+        const hw = await this._argon2();
+        bytes = await hw.argon2id({ password: String(secret), salt: this._nkeUnb64(b.salt), parallelism: p.p, iterations: p.t, memorySize: p.m, hashLength: 64, outputType: 'binary' });
+      }
+      const wrap = await S.importKey('raw', bytes.slice(0, 32), 'AES-GCM', false, ['decrypt']);
+      const blob = await this._http('/im/keys/unlock', 'POST', { kind, auth: this._nkeB64(bytes.slice(32, 64)) });
+      if (blob.error === 'wrong_passcode') throw new Error(`Wrong PIN or password. ${blob.tries_left} tries left.`);
+      if (blob.error === 'passcode_locked') throw new Error('Too many wrong PINs. Unlock with your recovery code instead.');
+      if (blob.error === 'wrong_recovery_code') throw new Error('Wrong recovery code.');
+      if (blob.error) throw new Error(blob.message || blob.error);
+      let k;
+      try { k = JSON.parse(new TextDecoder().decode(await S.decrypt({ name: 'AES-GCM', iv: this._nkeUnb64(blob.iv), additionalData: te.encode('nke1 backup') }, wrap, this._nkeUnb64(blob.ct)))); }
+      catch (_) { throw new Error("Couldn't open your keys."); }
+      this._dmKeys = {
+        user: me.username, user_id: String(me.user_id), kid: me.kid, enc_pub: k.enc_pub, sig_pub: k.sig_pub,
+        encPriv: await S.importKey('jwk', k.enc_priv, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']),
+        sigPriv: await S.importKey('jwk', k.sig_priv, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']),
+      };
+      this._dmBundles.clear();
+    }
+    unlockDMsPasscode({ SECRET } = {}) { return this._unlockWith('passcode', Scratch.Cast.toString(SECRET)); }
+    unlockDMsRecovery({ CODE } = {}) { return this._unlockWith('recovery', Scratch.Cast.toString(CODE).trim()); }
     // opens the window, waits for the person (up to 5 minutes), keeps the keys
     async unlockDMs() {
       if (!this._authenticated) throw new Error('Not logged in');
@@ -571,7 +627,7 @@
       return !!theirs.kid;
     }
     async _sendSealed(to, text) {
-      if (!this._dmKeys) await this.unlockDMs();
+      if (!this._dmKeys) throw this._dmError('e2ee_locked');
       let data = null;
       for (let tries = 0; tries < 2; tries++) {
         const fresh = tries > 0;
