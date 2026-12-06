@@ -127,7 +127,7 @@
           { opcode: 'lastIMJson', blockType: Scratch.BlockType.REPORTER, text: 'last DM as JSON' },
           { opcode: 'lastIMStatusReply', blockType: Scratch.BlockType.REPORTER, text: 'status the last DM replied to' },
           { opcode: 'lastIMDelivered', blockType: Scratch.BlockType.BOOLEAN, text: 'last DM delivered?' },
-          { opcode: 'unlockDMsPasscode', blockType: Scratch.BlockType.COMMAND, text: 'unlock encrypted DMs with PIN or password [SECRET]', arguments: { SECRET: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
+          { opcode: 'unlockDMsPasscode', blockType: Scratch.BlockType.COMMAND, text: 'unlock encrypted DMs with password [SECRET]', arguments: { SECRET: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
           { opcode: 'unlockDMsRecovery', blockType: Scratch.BlockType.COMMAND, text: 'unlock encrypted DMs with recovery code [CODE]', arguments: { CODE: { type: Scratch.ArgumentType.STRING, defaultValue: '' } } },
           { opcode: 'unlockDMs', blockType: Scratch.BlockType.COMMAND, text: 'unlock encrypted DMs in a Nookara window', hideFromPalette: true },
           { opcode: 'lockDMs', blockType: Scratch.BlockType.COMMAND, text: 'lock encrypted DMs' },
@@ -524,7 +524,7 @@
         timeout: 'The unlock window did not answer in time. Try "unlock encrypted DMs" again.',
         not_approved: 'Unlocking encrypted DMs was refused in the unlock window.',
         wrong_account: 'The unlock window is signed in to a different account than this project.',
-        e2ee_locked: 'You both use encrypted DMs: unlock them first with "unlock encrypted DMs with PIN or password".',
+        e2ee_locked: 'You both use encrypted DMs: unlock them first with "unlock encrypted DMs with password".',
         keys_changed: 'Your encryption keys changed. Unlock encrypted DMs again.',
       };
       return new Error(say[code] || `Encrypted DMs: ${code}`);
@@ -547,13 +547,13 @@
     async _unlockWith(kind, secret) {
       if (!this._authenticated) throw new Error('Not logged in');
       this._requireScope(SCOPES.VMAIL_READ);
-      if (!secret) throw new Error(kind === 'recovery' ? 'Enter your recovery code.' : 'Enter your PIN or password.');
+      if (!secret) throw new Error(kind === 'recovery' ? 'Enter your recovery code.' : 'Enter your DM password.');
       const me = await this._http('/im/keys/me');
       if (me.error) throw new Error(me.message || me.error);
       if (!me.has) throw new Error('Set up encrypted DMs in Ember first.');
       const b = kind === 'recovery' ? me.recovery : me.passcode;
       if (!b) throw new Error('This account has no way to unlock that way.');
-      if (kind === 'passcode' && b.locked) throw new Error('Too many wrong PINs. Unlock with your recovery code instead.');
+      if (kind === 'passcode' && b.locked) throw new Error('Too many wrong passwords. Unlock with your recovery code instead.');
       const S = crypto.subtle, te = new TextEncoder();
       let bytes;
       if (kind === 'recovery') {
@@ -567,8 +567,8 @@
       }
       const wrap = await S.importKey('raw', bytes.slice(0, 32), 'AES-GCM', false, ['decrypt']);
       const blob = await this._http('/im/keys/unlock', 'POST', { kind, auth: this._nkeB64(bytes.slice(32, 64)) });
-      if (blob.error === 'wrong_passcode') throw new Error(`Wrong PIN or password. ${blob.tries_left} tries left.`);
-      if (blob.error === 'passcode_locked') throw new Error('Too many wrong PINs. Unlock with your recovery code instead.');
+      if (blob.error === 'wrong_passcode') throw new Error(`Wrong password. ${blob.tries_left} tries left.`);
+      if (blob.error === 'passcode_locked') throw new Error('Too many wrong passwords. Unlock with your recovery code instead.');
       if (blob.error === 'wrong_recovery_code') throw new Error('Wrong recovery code.');
       if (blob.error) throw new Error(blob.message || blob.error);
       let k;
