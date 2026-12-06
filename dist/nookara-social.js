@@ -12,6 +12,7 @@
 
   const API_VERSION = 1;
   const CORE_URL = 'https://ikelene.net/gallery/extensions/nookara-login.js';
+  const SERVER_HTTP = 'https://nookara.cc';
   const EXT_ID = 'ikelenenookarasocial';
 
   class NookaraExtension {
@@ -23,6 +24,11 @@
       this._lastIM = null;
       this._lastIMDelivered = false;
       this._imUnread = 0;
+      this._keysWin = null;
+      this._keysState = 'closed';
+      this._keysReqs = new Map();
+      this._keysSeq = 0;
+      this._keysListening = false;
       this._imPending = new Map();
       this._evtIMReceived = false;
       this._evtIMFromMap = {};
@@ -119,6 +125,8 @@
           { opcode: 'lastIMJson', blockType: Scratch.BlockType.REPORTER, text: 'last DM as JSON' },
           { opcode: 'lastIMStatusReply', blockType: Scratch.BlockType.REPORTER, text: 'status the last DM replied to' },
           { opcode: 'lastIMDelivered', blockType: Scratch.BlockType.BOOLEAN, text: 'last DM delivered?' },
+          { opcode: 'openDMKeyWindow', blockType: Scratch.BlockType.COMMAND, text: 'open encrypted DMs window' },
+          { opcode: 'dmKeyWindowState', blockType: Scratch.BlockType.REPORTER, text: 'encrypted DMs window status' },
           { opcode: 'getIMThread', blockType: Scratch.BlockType.REPORTER, text: 'DMs with [USER] as JSON', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: 'username' } } },
           { opcode: 'getIMConversations', blockType: Scratch.BlockType.REPORTER, text: 'my DMs as JSON' },
           { opcode: 'getIMUnread', blockType: Scratch.BlockType.REPORTER, text: 'unread DMs' },
@@ -297,13 +305,9 @@
           break;
         // Instant Messages
         case 'im_received': {
-          const m = msg.message || {};
-          this._lastIM = m;
-          this._imUnread++;
-          this._evtMailReceived = true; // old 'when vMail received' hat
-          this._evtIMReceived = true;
-          this._evtIMFromMap[Scratch.Cast.toString(m.from || '').toLowerCase()] = true;
-          if (Array.isArray(this._mail)) this._mail.unshift({ ...m, from_username: m.from, subject: '' });
+          const m0 = msg.message || {};
+          if (m0.enc && this._keysState === 'ready') { this._openIMs([m0]).then(([o]) => this._imArrived(o)).catch(() => this._imArrived({ ...m0, encrypted: true })); break; }
+          this._imArrived(m0.enc ? { ...m0, encrypted: true } : m0);
           break;
         }
         case 'im_unread':
@@ -414,21 +418,144 @@
       this._status = STATUS;
       this._wsSend({ type: 'set_status', status: STATUS });
     }
-    // DMs are end-to-end encrypted, and a project can't keep keys safe (its storage is shared with whatever else runs on that site), so these blocks say so
-    // DMs with people are end-to-end encrypted, but DMs with BOTS never are: send those as plain text (POST /im/send {to, message}).
-    // The server answers e2ee_required for a person, and then the block says why it can't.
+    // ── end-to-end encrypted DMs ──
+    // A project can't keep keys safe (its storage is shared with everything else that runs on that site), so it never has any. The
+    // encrypted DMs window (nookara.cc/chat/keys, ember-client src/keyhelper) holds them: it is Ember on nookara.cc, with the same keys,
+    // unlocked the same way. The person allows this site in it once; then it seals what goes out and opens what comes in, and only the
+    // envelope or the text comes back here. DMs with bots, and with people who haven't set up encrypted DMs, stay plain text.
+    _keysListen() {
+      if (this._keysListening || typeof window === 'undefined') return;
+      this._keysListening = true;
+      window.addEventListener('message', (e) => {
+        // only the window this project opened, on nookara.cc
+        if (e.origin !== SERVER_HTTP || !this._keysWin || e.source !== this._keysWin) return;
+        const d = e.data;
+        if (!d || d.nk !== 'keys') return;
+        if (d.op === 'state') { this._keysState = d.state === 'ready' && d.approved === false ? 'needs_approval' : d.state; return; }
+        if (d.op !== 'reply') return;
+        if (d.state) this._keysState = d.state === 'ready' && d.approved === false ? 'needs_approval' : d.state;
+        const p = this._keysReqs.get(d.id);
+        if (p) { this._keysReqs.delete(d.id); clearTimeout(p.t); p.resolve(d); }
+      });
+    }
+    _keysOpen() {
+      if (this._keysWin && !this._keysWin.closed) return this._keysWin;
+      this._keysListen();
+      this._keysWin = window.open(`${SERVER_HTTP}/chat/keys`, 'nookara_keys', 'popup,width=460,height=640,toolbar=no,menubar=no,location=no,scrollbars=yes,resizable=yes');
+      this._keysState = this._keysWin ? 'opening' : 'blocked';
+      return this._keysWin;
+    }
+    _keysSend(msg, timeout) {
+      const id = ++this._keysSeq;
+      return new Promise((resolve) => {
+        const t = setTimeout(() => { this._keysReqs.delete(id); resolve({ error: 'timeout' }); }, timeout);
+        this._keysReqs.set(id, { resolve, t });
+        try { this._keysWin.postMessage({ nk: 'keys', id, user: this._user || '', ...msg }, SERVER_HTTP); }
+        catch (_) { clearTimeout(t); this._keysReqs.delete(id); resolve({ error: 'window_closed' }); }
+      });
+    }
+    // -> what the window answered ({ enc } / { messages } / { error })
+    async _keysAsk(op, payload) {
+      const win = this._keysOpen();
+      if (!win) return { error: 'popup_blocked' };
+      // the window has to load first: say hello until it answers (up to 20 s)
+      if (!['ready', 'locked', 'needs_approval', 'none', 'signed_out', 'wrong_account'].includes(this._keysState)) {
+        let hi = null;
+        for (let i = 0; i < 40 && !hi; i++) {
+          if (win.closed) { this._keysState = 'closed'; return { error: 'window_closed' }; }
+          const r = await this._keysSend({ op: 'hello' }, 500);
+          if (r.error !== 'timeout') hi = r;
+        }
+        if (!hi) return { error: 'timeout' };
+      }
+      // up to 3.5 minutes: the window waits for the person to unlock and to allow this site
+      const r = await this._keysSend({ op, ...payload }, 210000);
+      if (win.closed) this._keysState = 'closed';
+      return r;
+    }
+    _keysError(code) {
+      const say = {
+        popup_blocked: 'Your browser blocked the encrypted DMs window. Allow popups for this site, or run the "open encrypted DMs window" block from a click.',
+        window_closed: 'The encrypted DMs window was closed. Run "open encrypted DMs window" and keep it open.',
+        timeout: 'The encrypted DMs window did not answer. Unlock it and allow this site, then try again.',
+        signed_out: 'Sign in to Ember on nookara.cc in the encrypted DMs window first.',
+        no_keys_setup: 'Set up encrypted DMs in Ember first, then try again.',
+        e2ee_locked: 'Unlock encrypted DMs in the encrypted DMs window first.',
+        not_approved: 'This site was not allowed to use your encrypted DMs. Allow it in the encrypted DMs window.',
+        wrong_account: 'The encrypted DMs window is signed in to a different account than this project.',
+        bad_key_list: "That person's encryption keys couldn't be checked. Message them in Ember.",
+      };
+      return new Error(say[code] || `Encrypted DMs: ${code}`);
+    }
+    // does this DM have to be sealed? (both of us have keys). A bot, or someone without keys: plain text
+    async _dmNeedsSeal(to) {
+      const mine = await this._http('/im/keys/me').catch(() => ({}));
+      if (!mine.has) return false;
+      const theirs = await this._http(`/im/keys/user/${encodeURIComponent(to)}`).catch(() => ({}));
+      return !!theirs.kid;
+    }
+    async _sendSealed(to, text) {
+      let data = null;
+      for (let fresh = false, tries = 0; tries < 2; tries++, fresh = true) {
+        const r = await this._keysAsk('seal', { to, text, fresh });
+        if (r.error === 'no_keys') return this._http('/im/send', 'POST', { to, message: text }); // they turned out to have none
+        if (r.error) throw this._keysError(r.error);
+        data = await this._http('/im/send', 'POST', { to, enc: r.enc });
+        // the keys sealed to were out of date (a new client or a new key since): once more with fresh ones (as Ember does)
+        if (data.error !== 'stale_keys' && data.error !== 'recipient_no_keys') break;
+      }
+      return data;
+    }
+    // DMs with people who both use encrypted DMs are sealed through the encrypted DMs window; everything else is plain text
     async sendIM({ TO, MSG } = {}) {
       this._requireScope(SCOPES.VMAIL_SEND);
       const to = Scratch.Cast.toString(TO).trim();
       if (!to) throw new Error('Enter who to message.');
+      const text = Scratch.Cast.toString(MSG);
       this._lastActionSuccess = false;
-      const data = await this._http('/im/send', 'POST', { to, message: Scratch.Cast.toString(MSG) });
+      // (asked first so the text of a message that has to be sealed never goes to the server in the clear)
+      let data = (await this._dmNeedsSeal(to)) ? await this._sendSealed(to, text) : await this._http('/im/send', 'POST', { to, message: text });
+      // they set up keys a moment ago: Nookara says so, seal it now
+      if (data.error === 'stale_keys' || data.error === 'e2ee_required') data = await this._sendSealed(to, text);
       this._lastActionOutput = JSON.stringify(data);
-      if (data.error === 'e2ee_required') return this._dmsEncrypted();
+      if (data.error === 'stale_keys') throw new Error("Someone's encryption keys changed. Try again.");
       if (data.error) throw (this._scopeErrorFromData(data) || new Error(data.message || data.error));
       this._lastActionSuccess = !!data.success;
       this._lastIMDelivered = !!data.delivered;
       return data;
+    }
+    openDMKeyWindow() { this._keysOpen(); if (this._keysWin) this._keysAsk('hello', {}).catch(() => {}); }
+    dmKeyWindowState() {
+      if (this._keysWin && this._keysWin.closed) this._keysState = 'closed';
+      return this._keysState;
+    }
+    // sealed DMs -> opened through the window when it is open and unlocked; otherwise { encrypted: true } with the placeholder body.
+    // Never opens the window by itself (reading happens all the time; sending is what asks for it).
+    async _openIMs(list) {
+      const sealed = list.filter(m => m && m.enc);
+      if (!sealed.length) return list;
+      const mark = m => (m && m.enc ? { ...m, encrypted: true } : m);
+      if (this._keysState !== 'ready' || !this._keysWin || this._keysWin.closed) return list.map(mark);
+      const got = new Map();
+      for (let i = 0; i < sealed.length; i += 200) {
+        const r = await this._keysAsk('open', { messages: sealed.slice(i, i + 200) });
+        for (const o of r.messages || []) got.set(String(o.id), o);
+      }
+      return list.map(m => {
+        if (!m || !m.enc) return m;
+        const o = got.get(String(m.id));
+        if (!o || o.state !== 'open') return mark(m);
+        const { enc, ...rest } = m;
+        return { ...rest, body: o.body, encrypted: true, decrypted: true, signature: o.signature, files: o.files };
+      });
+    }
+    _imArrived(m) {
+      this._lastIM = m;
+      this._imUnread++;
+      this._evtMailReceived = true; // old 'when vMail received' hat
+      this._evtIMReceived = true;
+      this._evtIMFromMap[Scratch.Cast.toString(m.from || '').toLowerCase()] = true;
+      if (Array.isArray(this._mail)) this._mail.unshift({ ...m, from_username: m.from, subject: '' });
     }
     lastIMSender()    { return this._lastIM?.from || ''; }
     lastIMContent()   { return this._lastIM?.body || ''; }
@@ -436,7 +563,7 @@
     // answers their CURRENT custom status (looked up first; the server refuses it if it changed or you can't DM them)
     _dmsEncrypted() {
       this._lastActionSuccess = false;
-      throw new Error('Direct messages are end-to-end encrypted now, and a project cannot keep keys safe. People can message each other in Ember. Bots can be messaged from here: DMs with bots are plain text.');
+      throw new Error("Status replies are end-to-end encrypted DMs, which this block can't send yet. Reply in Ember.");
     }
     async replyToStatus() {
       this._requireScope(SCOPES.VMAIL_SEND);
@@ -454,8 +581,8 @@
       this._requireScope(SCOPES.VMAIL_READ);
       const data = await this._http(`/im/with/${encodeURIComponent(Scratch.Cast.toString(USER).trim())}?limit=100`).catch(() => ({}));
       if (data.error) throw (this._scopeErrorFromData(data) || new Error(data.error));
-      // end-to-end encrypted DMs come as sealed envelopes (enc) the project has no keys for: body is only the server's placeholder line
-      return JSON.stringify((data.messages || []).map(m => (m && m.enc ? { ...m, encrypted: true } : m)));
+      // sealed DMs are opened by the encrypted DMs window when it is open and unlocked (encrypted + decrypted: true), else they keep the placeholder
+      return JSON.stringify(await this._openIMs(data.messages || []));
     }
     async getIMConversations() {
       if (!this._authenticated) throw new Error('Not logged in');
