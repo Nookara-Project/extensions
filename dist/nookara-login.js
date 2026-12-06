@@ -24,6 +24,8 @@
       this._ws = null;
       this._wsReady = false;
       this._accountObj = {};
+      this._dmKeys = null;
+      this._dmBundles = new Map();
       this._wsAuthed = false;
       this._username = '';
       this._disabledScopes = 0;
@@ -640,6 +642,8 @@
       this._token = null;
       this._grantedScopes = 0;
       this._user = null;
+      this._dmKeys = null; // (encrypted DMs lock on sign-out)
+      this._dmBundles?.clear();
       this._authenticated = false;
       this._accountObj = {};
       this._username = '';

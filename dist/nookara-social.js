@@ -24,11 +24,13 @@
       this._lastIM = null;
       this._lastIMDelivered = false;
       this._imUnread = 0;
+      this._dmKeys = null;
+      this._dmBundles = new Map();
       this._keysWin = null;
-      this._keysState = 'closed';
       this._keysReqs = new Map();
       this._keysSeq = 0;
       this._keysListening = false;
+      this._dmUnlocking = null;
       this._imPending = new Map();
       this._evtIMReceived = false;
       this._evtIMFromMap = {};
@@ -125,8 +127,11 @@
           { opcode: 'lastIMJson', blockType: Scratch.BlockType.REPORTER, text: 'last DM as JSON' },
           { opcode: 'lastIMStatusReply', blockType: Scratch.BlockType.REPORTER, text: 'status the last DM replied to' },
           { opcode: 'lastIMDelivered', blockType: Scratch.BlockType.BOOLEAN, text: 'last DM delivered?' },
-          { opcode: 'openDMKeyWindow', blockType: Scratch.BlockType.COMMAND, text: 'open encrypted DMs window' },
-          { opcode: 'dmKeyWindowState', blockType: Scratch.BlockType.REPORTER, text: 'encrypted DMs window status' },
+          { opcode: 'unlockDMs', blockType: Scratch.BlockType.COMMAND, text: 'unlock encrypted DMs' },
+          { opcode: 'lockDMs', blockType: Scratch.BlockType.COMMAND, text: 'lock encrypted DMs' },
+          { opcode: 'dmsUnlocked', blockType: Scratch.BlockType.BOOLEAN, text: 'encrypted DMs unlocked?' },
+          { opcode: 'openDMKeyWindow', blockType: Scratch.BlockType.COMMAND, text: 'open encrypted DMs window', hideFromPalette: true },
+          { opcode: 'dmKeyWindowState', blockType: Scratch.BlockType.REPORTER, text: 'encrypted DMs window status', hideFromPalette: true },
           { opcode: 'getIMThread', blockType: Scratch.BlockType.REPORTER, text: 'DMs with [USER] as JSON', arguments: { USER: { type: Scratch.ArgumentType.STRING, defaultValue: 'username' } } },
           { opcode: 'getIMConversations', blockType: Scratch.BlockType.REPORTER, text: 'my DMs as JSON' },
           { opcode: 'getIMUnread', blockType: Scratch.BlockType.REPORTER, text: 'unread DMs' },
@@ -306,7 +311,7 @@
         // Instant Messages
         case 'im_received': {
           const m0 = msg.message || {};
-          if (m0.enc && this._keysState === 'ready') { this._openIMs([m0]).then(([o]) => this._imArrived(o)).catch(() => this._imArrived({ ...m0, encrypted: true })); break; }
+          if (m0.enc && this._dmKeys) { this._openIMs([m0]).then(([o]) => this._imArrived(o)).catch(() => this._imArrived({ ...m0, encrypted: true })); break; }
           this._imArrived(m0.enc ? { ...m0, encrypted: true } : m0);
           break;
         }
@@ -419,10 +424,76 @@
       this._wsSend({ type: 'set_status', status: STATUS });
     }
     // ── end-to-end encrypted DMs ──
-    // A project can't keep keys safe (its storage is shared with everything else that runs on that site), so it never has any. The
-    // encrypted DMs window (nookara.cc/chat/keys, ember-client src/keyhelper) holds them: it is Ember on nookara.cc, with the same keys,
-    // unlocked the same way. The person allows this site in it once; then it seals what goes out and opens what comes in, and only the
-    // envelope or the text comes back here. DMs with bots, and with people who haven't set up encrypted DMs, stay plain text.
+    // A project can't keep keys safe (its storage is shared with everything else that runs on that site), so it never stores any.
+    // "unlock encrypted DMs" opens nookara.cc/chat/keys (ember-client src/keyhelper): the PIN, password or recovery code is typed THERE,
+    // never into the project (already unlocked in Ember on nookara.cc = one click). After the person allows it the window hands the
+    // keys to this page; they're imported as non-extractable keys and kept in memory until the project stops or locks them.
+    // DMs with bots, and with people who haven't set up encrypted DMs, stay plain text. The format is docs/E2EE.md (nke1).
+    _nkeB64(bytes) { const u = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    _nkeUnb64(s) { return Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); }
+    async _nkeWrapKey(priv, pub, eph, kid) {
+      const S = crypto.subtle;
+      const bits = await S.deriveBits({ name: 'ECDH', public: pub }, priv, 256);
+      const base = await S.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+      return S.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: eph, info: new TextEncoder().encode(`nke1 wrap|${kid}`) }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    }
+    async _nkeSeal(secret, encPub, kid) {
+      const S = crypto.subtle, ECDH = { name: 'ECDH', namedCurve: 'P-256' };
+      const eph = await S.generateKey(ECDH, true, ['deriveBits']);
+      const ephRaw = new Uint8Array(await S.exportKey('raw', eph.publicKey));
+      const key = await this._nkeWrapKey(eph.privateKey, await S.importKey('raw', this._nkeUnb64(encPub), ECDH, false, []), ephRaw, kid);
+      const i = crypto.getRandomValues(new Uint8Array(12));
+      return { e: this._nkeB64(ephRaw), i: this._nkeB64(i), w: this._nkeB64(await S.encrypt({ name: 'AES-GCM', iv: i }, key, secret)) };
+    }
+    async _nkeCommit(k) {
+      const key = await crypto.subtle.importKey('raw', k, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      return this._nkeB64(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('nke1 commit')));
+    }
+    _nkeSigInput(from, to, editOf, iv, ct, commit) { return new TextEncoder().encode(`nke1 sig|${from}|${to}|${editOf || 0}|${iv}|${ct}|${commit}`); }
+    async _nkeEncrypt(text, from, to, recipients) {
+      const S = crypto.subtle, k = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await S.importKey('raw', k, 'AES-GCM', false, ['encrypt']);
+      const body = new TextEncoder().encode(JSON.stringify({ t: text, n: this._nkeB64(crypto.getRandomValues(new Uint8Array(8))) }));
+      const ct = this._nkeB64(await S.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(`nke1|${from}|${to}`) }, key, body));
+      const ivS = this._nkeB64(iv), commit = await this._nkeCommit(k), wraps = {};
+      for (const r of recipients) if (!wraps[r.kid]) wraps[r.kid] = await this._nkeSeal(k, r.enc_pub, r.kid);
+      const sig = this._nkeB64(await S.sign({ name: 'ECDSA', hash: 'SHA-256' }, this._dmKeys.sigPriv, this._nkeSigInput(from, to, 0, ivS, ct, commit)));
+      return { v: 1, ct, iv: ivS, commit, sig, signer: this._dmKeys.kid, wraps };
+    }
+    // -> the text, or null when this key can't open it
+    async _nkeOpen(m) {
+      const S = crypto.subtle, enc = m.enc, w = enc?.wraps?.[this._dmKeys.kid];
+      if (!w) return null;
+      try {
+        const ephRaw = this._nkeUnb64(w.e);
+        const wk = await this._nkeWrapKey(this._dmKeys.encPriv, await S.importKey('raw', ephRaw, { name: 'ECDH', namedCurve: 'P-256' }, false, []), ephRaw, this._dmKeys.kid);
+        const k = new Uint8Array(await S.decrypt({ name: 'AES-GCM', iv: this._nkeUnb64(w.i) }, wk, this._nkeUnb64(w.w)));
+        if ((await this._nkeCommit(k)) !== enc.commit) return null;
+        const key = await S.importKey('raw', k, 'AES-GCM', false, ['decrypt']);
+        const plain = await S.decrypt({ name: 'AES-GCM', iv: this._nkeUnb64(enc.iv), additionalData: new TextEncoder().encode(`nke1|${m.from_id}|${m.to_id}`) }, key, this._nkeUnb64(enc.ct));
+        return JSON.parse(new TextDecoder().decode(plain));
+      } catch (_) { return null; }
+    }
+    async _nkeVerify(sigPub, sigS, text) {
+      try { const k = await crypto.subtle.importKey('raw', this._nkeUnb64(sigPub), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']); return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, this._nkeUnb64(sigS), typeof text === 'string' ? new TextEncoder().encode(text) : text); }
+      catch (_) { return false; }
+    }
+    // someone's public keys: { b } or { none: true }. The list of their linked clients has to be signed by their key, or Nookara could add a reader.
+    async _dmBundle(username, fresh = false) {
+      const key = String(username).toLowerCase(), hit = this._dmBundles.get(key);
+      if (hit && !fresh && Date.now() - hit.at < 10 * 60 * 1000) return hit;
+      const b = await this._http(`/im/keys/user/${encodeURIComponent(username)}`).catch(() => ({ error: 'offline' }));
+      if (b.error === 'no_keys') { const none = { at: Date.now(), none: true }; this._dmBundles.set(key, none); return none; }
+      if (b.error || !b.kid) throw new Error(b.message || b.error || 'keys_failed');
+      const doc = b.clients || { seq: 0, list: [] };
+      const text = `nke1 clients|${b.user_id}|${b.kid}|${doc.seq}|${(doc.list || []).map(c => [c.kid, c.enc_pub, c.sig_pub, encodeURIComponent(c.label || ''), c.app || '', c.added_at || 0, c.revoked_at || 0].join(',')).join(';')}`;
+      if (doc.list?.length && !(await this._nkeVerify(b.sig_pub, b.clients_sig, text))) throw new Error("That person's encryption keys couldn't be checked. Message them in Ember.");
+      const v = { at: Date.now(), b };
+      this._dmBundles.set(key, v);
+      return v;
+    }
+    _dmActive(b) { return [{ kid: b.kid, enc_pub: b.enc_pub }, ...((b.clients?.list || []).filter(c => !c.revoked_at).map(c => ({ kid: c.kid, enc_pub: c.enc_pub })))]; }
+    // the unlock window
     _keysListen() {
       if (this._keysListening || typeof window === 'undefined') return;
       this._keysListening = true;
@@ -430,20 +501,10 @@
         // only the window this project opened, on nookara.cc
         if (e.origin !== SERVER_HTTP || !this._keysWin || e.source !== this._keysWin) return;
         const d = e.data;
-        if (!d || d.nk !== 'keys') return;
-        if (d.op === 'state') { this._keysState = d.state === 'ready' && d.approved === false ? 'needs_approval' : d.state; return; }
-        if (d.op !== 'reply') return;
-        if (d.state) this._keysState = d.state === 'ready' && d.approved === false ? 'needs_approval' : d.state;
+        if (!d || d.nk !== 'keys' || d.op !== 'reply') return;
         const p = this._keysReqs.get(d.id);
         if (p) { this._keysReqs.delete(d.id); clearTimeout(p.t); p.resolve(d); }
       });
-    }
-    _keysOpen() {
-      if (this._keysWin && !this._keysWin.closed) return this._keysWin;
-      this._keysListen();
-      this._keysWin = window.open(`${SERVER_HTTP}/chat/keys`, 'nookara_keys', 'popup,width=460,height=640,toolbar=no,menubar=no,location=no,scrollbars=yes,resizable=yes');
-      this._keysState = this._keysWin ? 'opening' : 'blocked';
-      return this._keysWin;
     }
     _keysSend(msg, timeout) {
       const id = ++this._keysSeq;
@@ -454,39 +515,54 @@
         catch (_) { clearTimeout(t); this._keysReqs.delete(id); resolve({ error: 'window_closed' }); }
       });
     }
-    // -> what the window answered ({ enc } / { messages } / { error })
-    async _keysAsk(op, payload) {
-      const win = this._keysOpen();
-      if (!win) return { error: 'popup_blocked' };
-      // the window has to load first: say hello until it answers (up to 20 s)
-      if (!['ready', 'locked', 'needs_approval', 'none', 'signed_out', 'wrong_account'].includes(this._keysState)) {
-        let hi = null;
-        for (let i = 0; i < 40 && !hi; i++) {
-          if (win.closed) { this._keysState = 'closed'; return { error: 'window_closed' }; }
-          const r = await this._keysSend({ op: 'hello' }, 500);
-          if (r.error !== 'timeout') hi = r;
-        }
-        if (!hi) return { error: 'timeout' };
-      }
-      // up to 3.5 minutes: the window waits for the person to unlock and to allow this site
-      const r = await this._keysSend({ op, ...payload }, 210000);
-      if (win.closed) this._keysState = 'closed';
-      return r;
-    }
-    _keysError(code) {
+    _dmError(code) {
       const say = {
-        popup_blocked: 'Your browser blocked the encrypted DMs window. Allow popups for this site, or run the "open encrypted DMs window" block from a click.',
-        window_closed: 'The encrypted DMs window was closed. Run "open encrypted DMs window" and keep it open.',
-        timeout: 'The encrypted DMs window did not answer. Unlock it and allow this site, then try again.',
-        signed_out: 'Sign in to Ember on nookara.cc in the encrypted DMs window first.',
-        no_keys_setup: 'Set up encrypted DMs in Ember first, then try again.',
-        e2ee_locked: 'Unlock encrypted DMs in the encrypted DMs window first.',
-        not_approved: 'This site was not allowed to use your encrypted DMs. Allow it in the encrypted DMs window.',
-        wrong_account: 'The encrypted DMs window is signed in to a different account than this project.',
-        bad_key_list: "That person's encryption keys couldn't be checked. Message them in Ember.",
+        popup_blocked: 'Your browser blocked the unlock window. Allow popups for this site, or run "unlock encrypted DMs" from a click.',
+        window_closed: 'The unlock window was closed before it finished.',
+        timeout: 'The unlock window did not answer in time. Try "unlock encrypted DMs" again.',
+        not_approved: 'Unlocking encrypted DMs was refused in the unlock window.',
+        wrong_account: 'The unlock window is signed in to a different account than this project.',
+        e2ee_locked: 'Encrypted DMs are locked. Run "unlock encrypted DMs" first.',
+        keys_changed: 'Your encryption keys changed. Run "unlock encrypted DMs" again.',
       };
       return new Error(say[code] || `Encrypted DMs: ${code}`);
     }
+    // opens the window, waits for the person (up to 5 minutes), keeps the keys
+    async unlockDMs() {
+      if (!this._authenticated) throw new Error('Not logged in');
+      if (this._dmKeys) return;
+      if (this._dmUnlocking) return this._dmUnlocking;
+      this._dmUnlocking = (async () => {
+        this._keysListen();
+        if (!this._keysWin || this._keysWin.closed) this._keysWin = window.open(`${SERVER_HTTP}/chat/keys`, 'nookara_keys', 'popup,width=460,height=620,toolbar=no,menubar=no,location=no,scrollbars=yes,resizable=yes');
+        const win = this._keysWin;
+        if (!win) throw this._dmError('popup_blocked');
+        let hi = null;
+        for (let i = 0; i < 40 && !hi; i++) {
+          if (win.closed) throw this._dmError('window_closed');
+          const r = await this._keysSend({ op: 'hello' }, 500);
+          if (r.error !== 'timeout') hi = r;
+        }
+        if (!hi) throw this._dmError('timeout');
+        const r = await this._keysSend({ op: 'keys' }, 300000);
+        if (r.error) throw this._dmError(r.error);
+        const k = r.keys || {};
+        if (!this._user || String(k.user).toLowerCase() !== String(this._user).toLowerCase()) throw this._dmError('wrong_account');
+        const S = crypto.subtle;
+        this._dmKeys = {
+          user: k.user, user_id: String(k.user_id), kid: k.kid, enc_pub: k.enc_pub, sig_pub: k.sig_pub,
+          encPriv: await S.importKey('jwk', k.enc_priv, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']),
+          sigPriv: await S.importKey('jwk', k.sig_priv, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']),
+        };
+        this._dmBundles.clear();
+      })().finally(() => { this._dmUnlocking = null; });
+      return this._dmUnlocking;
+    }
+    lockDMs() { this._dmKeys = null; this._dmBundles.clear(); }
+    dmsUnlocked() { return !!this._dmKeys; }
+    // (2.3.1 names, kept for projects that used them)
+    openDMKeyWindow() { return this.unlockDMs(); }
+    dmKeyWindowState() { return this._dmKeys ? 'ready' : 'locked'; }
     // does this DM have to be sealed? (both of us have keys). A bot, or someone without keys: plain text
     async _dmNeedsSeal(to) {
       const mine = await this._http('/im/keys/me').catch(() => ({}));
@@ -495,18 +571,22 @@
       return !!theirs.kid;
     }
     async _sendSealed(to, text) {
+      if (!this._dmKeys) await this.unlockDMs();
       let data = null;
-      for (let fresh = false, tries = 0; tries < 2; tries++, fresh = true) {
-        const r = await this._keysAsk('seal', { to, text, fresh });
-        if (r.error === 'no_keys') return this._http('/im/send', 'POST', { to, message: text }); // they turned out to have none
-        if (r.error) throw this._keysError(r.error);
-        data = await this._http('/im/send', 'POST', { to, enc: r.enc });
+      for (let tries = 0; tries < 2; tries++) {
+        const fresh = tries > 0;
+        const them = await this._dmBundle(to, fresh);
+        if (them.none) return this._http('/im/send', 'POST', { to, message: text }); // they turned out to have none
+        const mine = await this._dmBundle(this._user, fresh);
+        if (mine.none || mine.b.kid !== this._dmKeys.kid) { this.lockDMs(); throw this._dmError('keys_changed'); }
+        const enc = await this._nkeEncrypt(text, this._dmKeys.user_id, them.b.user_id, [...this._dmActive(them.b), ...this._dmActive(mine.b)]);
+        data = await this._http('/im/send', 'POST', { to, enc });
         // the keys sealed to were out of date (a new client or a new key since): once more with fresh ones (as Ember does)
         if (data.error !== 'stale_keys' && data.error !== 'recipient_no_keys') break;
       }
       return data;
     }
-    // DMs with people who both use encrypted DMs are sealed through the encrypted DMs window; everything else is plain text
+    // DMs with people who both use encrypted DMs are sealed here with the unlocked keys; everything else is plain text
     async sendIM({ TO, MSG } = {}) {
       this._requireScope(SCOPES.VMAIL_SEND);
       const to = Scratch.Cast.toString(TO).trim();
@@ -524,30 +604,27 @@
       this._lastIMDelivered = !!data.delivered;
       return data;
     }
-    openDMKeyWindow() { this._keysOpen(); if (this._keysWin) this._keysAsk('hello', {}).catch(() => {}); }
-    dmKeyWindowState() {
-      if (this._keysWin && this._keysWin.closed) this._keysState = 'closed';
-      return this._keysState;
-    }
-    // sealed DMs -> opened through the window when it is open and unlocked; otherwise { encrypted: true } with the placeholder body.
-    // Never opens the window by itself (reading happens all the time; sending is what asks for it).
+    // sealed DMs -> opened when encrypted DMs are unlocked (encrypted + decrypted: true, signature valid / invalid / unknown);
+    // otherwise { encrypted: true } with the placeholder body. Reading never opens the unlock window by itself.
     async _openIMs(list) {
-      const sealed = list.filter(m => m && m.enc);
-      if (!sealed.length) return list;
       const mark = m => (m && m.enc ? { ...m, encrypted: true } : m);
-      if (this._keysState !== 'ready' || !this._keysWin || this._keysWin.closed) return list.map(mark);
-      const got = new Map();
-      for (let i = 0; i < sealed.length; i += 200) {
-        const r = await this._keysAsk('open', { messages: sealed.slice(i, i + 200) });
-        for (const o of r.messages || []) got.set(String(o.id), o);
-      }
-      return list.map(m => {
-        if (!m || !m.enc) return m;
-        const o = got.get(String(m.id));
-        if (!o || o.state !== 'open') return mark(m);
+      if (!this._dmKeys) return list.map(mark);
+      const out = [];
+      for (const m of list) {
+        if (!m || !m.enc) { out.push(m); continue; }
+        const p = await this._nkeOpen(m);
+        if (!p) { out.push(mark(m)); continue; }
+        let signature = 'none';
+        if (m.enc.sig) {
+          const sender = String(m.from_id) === this._dmKeys.user_id ? this._user : m.from;
+          const b = (await this._dmBundle(sender).catch(() => null))?.b;
+          const pub = !b ? null : b.kid === m.enc.signer ? b.sig_pub : ((b.clients?.list || []).find(c => c.kid === m.enc.signer) || (b.past || []).find(c => c.kid === m.enc.signer))?.sig_pub;
+          signature = !pub ? 'unknown' : (await this._nkeVerify(pub, m.enc.sig, this._nkeSigInput(m.from_id, m.to_id, m.edited_at ? m.id : 0, m.enc.iv, m.enc.ct, m.enc.commit))) ? 'valid' : 'invalid';
+        }
         const { enc, ...rest } = m;
-        return { ...rest, body: o.body, encrypted: true, decrypted: true, signature: o.signature, files: o.files };
-      });
+        out.push({ ...rest, body: String(p.t ?? ''), encrypted: true, decrypted: true, signature });
+      }
+      return out;
     }
     _imArrived(m) {
       this._lastIM = m;
@@ -581,7 +658,7 @@
       this._requireScope(SCOPES.VMAIL_READ);
       const data = await this._http(`/im/with/${encodeURIComponent(Scratch.Cast.toString(USER).trim())}?limit=100`).catch(() => ({}));
       if (data.error) throw (this._scopeErrorFromData(data) || new Error(data.error));
-      // sealed DMs are opened by the encrypted DMs window when it is open and unlocked (encrypted + decrypted: true), else they keep the placeholder
+      // sealed DMs are opened when encrypted DMs are unlocked (encrypted + decrypted: true), else they keep the placeholder
       return JSON.stringify(await this._openIMs(data.messages || []));
     }
     async getIMConversations() {
