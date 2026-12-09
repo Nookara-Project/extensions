@@ -196,6 +196,7 @@ const TEXT = {
   badgeCount: 'badge count',
   hasBadge: 'have badge [BADGE]?',
   badgeInfo: 'badge [BADGE] info',
+  badgeLevel: 'level of badge [BADGE]',
 
   // voice
   bfJoinVoiceChannel: 'join voice channel [CHANNEL] in server [SERVER]',

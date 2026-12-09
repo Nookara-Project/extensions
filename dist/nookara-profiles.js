@@ -82,6 +82,7 @@
           { opcode: 'badgeCount', blockType: Scratch.BlockType.REPORTER, text: 'badge count' },
           { opcode: 'hasBadge', blockType: Scratch.BlockType.BOOLEAN, text: 'have badge [BADGE]?', arguments: { BADGE: { type: Scratch.ArgumentType.STRING, defaultValue: 'Community Developer' } } },
           { opcode: 'badgeInfo', blockType: Scratch.BlockType.REPORTER, text: 'badge [BADGE] info', arguments: { BADGE: { type: Scratch.ArgumentType.STRING, defaultValue: 'Community Developer' } } },
+          { opcode: 'badgeLevel', blockType: Scratch.BlockType.REPORTER, text: 'level of badge [BADGE]', arguments: { BADGE: { type: Scratch.ArgumentType.STRING, defaultValue: 'Account age' } } },
       ];
       if (!this._coreApi()) blocks.unshift({ func: '_addCore', blockType: Scratch.BlockType.BUTTON, text: 'Add Nookara Login' });
       return {
@@ -190,8 +191,18 @@
     }
     whenNewLoginDetected()    { const v = this._evtNewLogin;       this._evtNewLogin = false;       return v; }
     badgesLoaded()  { return this._badges.length > 0; }
+    // a badge by its name, or an evolving one by its family name or slug too ("Account age", account_age)
+    _findBadge(BADGE) {
+      const want = Scratch.Cast.toString(BADGE).trim();
+      const low = want.toLowerCase();
+      return this._badges.find(b => b.name === want) || this._badges.find(b => [b.name, b.family, b.slug].some(x => x && String(x).toLowerCase() === low)) || null;
+    }
     hasBadge({ BADGE }) {
-      return this._badges.some(b => b.name === BADGE);
+      return !!this._findBadge(BADGE);
+    }
+    badgeLevel({ BADGE }) {
+      const b = this._findBadge(BADGE);
+      return b ? (Number(b.level) || 1) : 0;
     }
     allBadges()         { if (!this._authenticated) throw new Error('Not logged in'); return JSON.stringify(this._badges); }
     badgeCount()        { if (!this._authenticated) throw new Error('Not logged in'); return this._badges.length; }
@@ -274,7 +285,7 @@
       return 'hyperfocus://play/' + encodeURIComponent(g ? g.id : Scratch.Cast.toString(GAME).trim());
     }
     badgeInfo({ BADGE }) {
-      const b = this._badges.find(x => x.name === BADGE);
+      const b = this._findBadge(BADGE);
       return b ? JSON.stringify(b) : '';
     }
     async _pollLoginHistory() {

@@ -32,6 +32,11 @@ node check.js
 - `check.js` runs the blocks of the old extension and the split ones against the same fake server and compares results and requests. It also checks missing-core errors, load order, socket frames, logout and the project converter. Blocks that wait on a popup or a real socket reply are only checked to exist.
 - Commit the rebuilt `dist/` and `migrate/block-map.json`.
 
+## Evolving badges (2.4.0)
+
+- Account age, Pro streak and credits are one badge each that levels up. `level of account badge [BADGE]` gives its level (0 if you don't have it).
+- `account owns badge [BADGE]?` and `details for account badge [BADGE]` also take the badge's name (`Account age`, `Pro streak`, `Credits`) or slug (`account_age`, `pro`, `credits`), not only the current level's name. The details JSON has `level`, `max_level` and `progress`.
+
 ## Polls, forums and dynamic channels (2.3.0)
 
 - Polls: send one, vote, read it, who voted, end it. Event `chat_poll`.

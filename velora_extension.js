@@ -6,7 +6,7 @@
   const SERVER_HTTP = 'https://nookara.cc';
   const SERVER_WS   = 'wss://nookara.cc';
   const EXT_ID      = 'velora';
-  const EXTENSION_VERSION = '2.3.0';
+  const EXTENSION_VERSION = '2.4.0';
 
   // copy pasted from auth.js's SCOPES obj, gotta keep these two in sync by hand
   // since this file can't just require() the server code lol
@@ -529,6 +529,9 @@
           { opcode: 'badgeCount',       blockType: Scratch.BlockType.REPORTER,text: "number of account badges" },
           { opcode: 'hasBadge',         blockType: Scratch.BlockType.BOOLEAN, text: "account owns badge [BADGE]?", arguments: { BADGE: { type: Scratch.ArgumentType.STRING, defaultValue: 'Community Developer' } } },
           { opcode: 'badgeInfo',        blockType: Scratch.BlockType.REPORTER,text: "details for account badge [BADGE]", arguments: { BADGE: { type: Scratch.ArgumentType.STRING, defaultValue: 'Community Developer' } } },
+          // evolving badges (2.4.0): account age, Pro streak and credits level up. BADGE can be the level's name, the badge's
+          // name ("Account age", "Pro streak", "Credits") or its slug (account_age, pro, credits)
+          { opcode: 'badgeLevel',       blockType: Scratch.BlockType.REPORTER,text: "level of account badge [BADGE]", arguments: { BADGE: { type: Scratch.ArgumentType.STRING, defaultValue: 'Account age' } } },
 
           // the old peer-to-peer call blocks - replaced by Nookara Voice below, hidden
           // so they stop showing up but projects that already use them still load
@@ -1317,8 +1320,20 @@
       return this._onlinePlayers.some(p => p.username === USER);
     }
 
+    // a badge by its name, or an evolving one by its family name or slug too ("Account age", account_age)
+    _findBadge(BADGE) {
+      const want = Scratch.Cast.toString(BADGE).trim();
+      const low = want.toLowerCase();
+      return this._badges.find(b => b.name === want) || this._badges.find(b => [b.name, b.family, b.slug].some(x => x && String(x).toLowerCase() === low)) || null;
+    }
+
     hasBadge({ BADGE }) {
-      return this._badges.some(b => b.name === BADGE);
+      return !!this._findBadge(BADGE);
+    }
+
+    badgeLevel({ BADGE }) {
+      const b = this._findBadge(BADGE);
+      return b ? (Number(b.level) || 1) : 0;
     }
 
     keyExists({ KEY }) {
@@ -2726,7 +2741,7 @@
     }
 
     badgeInfo({ BADGE }) {
-      const b = this._badges.find(x => x.name === BADGE);
+      const b = this._findBadge(BADGE);
       return b ? JSON.stringify(b) : '';
     }
 
